@@ -14,14 +14,14 @@ Completion below counts a feature only when marked VERIFIED in the master checkl
 
 | Area | Verified / tracked | Completion |
 |---|---:|---:|
-| Public routes and content | 18 / 28 | 64.3% |
+| Public routes and content | 20 / 28 | 71.4% |
 | Additional treatment services | 1 / 1 | 100.0% |
 | 3D and interaction | 5 / 12 | 41.7% |
-| Booking | 9 / 11 | 81.8% |
-| Admin and CMS | 7 / 18 | 38.9% |
+| Booking | 10 / 11 | 90.9% |
+| Admin and CMS | 17 / 18 | 94.4% |
 | Database, security and privacy | 8 / 10 | 80.0% |
 | Performance, accessibility and release | 3 / 13 | 23.1% |
-| **Overall** | **51 / 93** | **54.8%** |
+| **Overall** | **64 / 93** | **68.8%** |
 
 Counts use 93 individually tracked requirements in `MASTER_FEATURE_CHECKLIST.md`; the “verified” numerator includes only VERIFIED. Three new rows cover homepage/SEO management, media upload and additional advertised services from the newly supplied development brief. Page route existence is counted separately from page-content completeness. The full evidence and status of each item are in the checklist and linked audit reports.
 
@@ -49,7 +49,7 @@ Counts use 93 individually tracked requirements in `MASTER_FEATURE_CHECKLIST.md`
 - Single cold local browser sample: DOM ready 816 ms, first byte 90 ms, first contentful paint 840 ms, load event 1030 ms, 31 resource entries, ~518,807 transfer bytes. `/api/treatments` returned 200 in 9 ms in one local sample. These are local, single-sample readings, not production SLAs.
 - No Lighthouse CLI/runner was available; no Lighthouse score is claimed.
 - Fresh Playwright production-preview checks of the about and treatment-detail routes had no console errors or warnings, and the stylesheet and treatment illustration loaded. A prior browser context retained old CSS chunk requests across a rebuild; closing that context cleared them. The unauthenticated admin `/api/auth/me` 401 is expected access control.
-- `npm run lint` is not configured. There is no `.git` directory, so repository history/commit exposure review could not be performed.
+- `npm run lint` is not configured. A later read-only scan found one local Git commit and no remote; see the latest release update below for the credential-history finding and resulting blocker.
 
 ## Critical and high-priority work completed in this audit
 
@@ -73,7 +73,7 @@ This audit used a local development environment and disposable data. It did not 
 
 ## Implementation sprint update - 11 December 2026
 
-The verified numerator is now **51/93 (54.8%)**. The checklist marks the eight distinct treatment visual mappings and braces/aligner GLBs VERIFIED based on Playwright route, asset and canvas evidence. Other visual features remain PARTIAL unless directly exercised.
+The latest verified numerator is **67/93 (72.0%)**. Prior work verified ADM-02, ADM-07, ADM-09, BK-11, ADM-10 through ADM-14, ADM-16/17, PUB-22/27 and OPS-08. The latest interaction pass verified 3D-07 and 3D-11 with browser evidence. OPS-05 and OPS-06 remain PARTIAL; OPS-03 remains PARTIAL after its authenticated admin viewport matrix was extended. Details and limits are in `TESTING_REPORT.md` and `MASTER_FEATURE_CHECKLIST.md`.
 
 - Local Blender created fifteen GLBs and fifteen WebP fallbacks. The editable Blender source is `apps/web/public/models/smilix-dental-models.blend`; the GLBs total 3,157,132 bytes (largest 570,440 bytes) and the fallbacks total 333,394 bytes (largest 41,900 bytes).
 - Playwright loaded mapped GLBs on all eight treatment routes. It checked Brackets hotspot text, reduced-motion WebP fallbacks with no canvas, no horizontal overflow at 390/768/1440 px, and a desktop homepage capture after the banner crop change.
@@ -82,3 +82,7 @@ The verified numerator is now **51/93 (54.8%)**. The checklist marks the eight d
 - `npm.cmd run typecheck`, `npm.cmd test` (1 passing validation suite), `node scripts/integration.mjs`, and `npm.cmd run build` passed sequentially. The production build generated all 14 Next.js routes. A final CSS-only desktop crop adjustment was followed by a successful production rebuild.
 
 The media store currently writes to local disk, so durable production storage remains a blocker. No Lighthouse runner, production MongoDB, real device or clinical reviewer was available. Models and brand banner are illustrative and remain subject to client/medical approval. No deployment or Meshy generation occurred.
+
+## Latest release gate update — 13 December 2026
+
+The verified count is **67/93 (72.0%)**. A values-redacted scan of local commit `8da4a7c` found populated Cloudinary API key/secret and MongoDB URI configuration fields. No values were emitted. Treat affected credentials as exposed: the owner must revoke/rotate them and arrange approved history cleanup before sharing or deployment. No remote is configured, and `.git` is read-only in this workspace, so history was not rewritten. Production remains NOT READY. Current test evidence and external blockers are in `TESTING_REPORT.md`, `MASTER_FEATURE_CHECKLIST.md`, and `PRODUCTION_READINESS_REPORT.md`.

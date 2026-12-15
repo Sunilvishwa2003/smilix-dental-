@@ -1,0 +1,26 @@
+[
+  {
+    "width": 390,
+    "src": "http://127.0.0.1:3198/assets/models/hero-tooth.webp",
+    "display": [
+      287.8125,
+      318.515625
+    ],
+    "contained": true,
+    "fit": "contain",
+    "bannerLoaded": true,
+    "overflow": false
+  },
+  {
+    "width": 1280,
+    "src": "http://127.0.0.1:3198/assets/models/hero-tooth-wide.webp",
+    "display": [
+      483.4375,
+      412.125
+    ],
+    "contained": true,
+    "fit": "contain",
+    "bannerLoaded": true,
+    "overflow": false
+  }
+]

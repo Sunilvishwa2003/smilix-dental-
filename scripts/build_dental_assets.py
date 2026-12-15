@@ -1,6 +1,8 @@
 import bpy
 import math
 import os
+import sys
+import runpy
 from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -165,8 +167,64 @@ def arch_points(count=10, spacing=.34, y_scale=.13):
 
 # 01 — standalone hero molar: anatomically recognizable crown, three tapered roots.
 hero=collection('01 | Hero porcelain tooth')
-loft('Hero tooth | glazed crown',crown_profile(0),porcelain,hero,lobes=.15)
-roots(hero,'Hero tooth',porcelain)
+def hero_molar(col):
+    # Rounded rectangular crown. Concentric rings continue across the chewing
+    # surface so the four cusps and the grooves between them form one mesh.
+    vertices, faces = [], []
+    count = 80
+    rings = [(0.12,-.29),(.62,-.23),(.77,-.09),(.83,.08),
+             (.94,.27),(1,.48),(1,.64),(.97,.74)]
+    rings += [(r/32,.75) for r in range(30,0,-1)]
+    for radius, height in rings:
+        for k in range(count):
+            angle = math.tau*k/count
+            u,v = math.cos(angle),math.sin(angle)
+            x = radius*.90*math.copysign(abs(u)**.70,u)
+            y = radius*.78*math.copysign(abs(v)**.74,v)
+            z = height
+            if height >= .64:
+                relief = sum(h*math.exp(-((x-cx)/.34)**2-((y-cy)/.32)**2)
+                             for cx,cy,h in [(-.44,-.36,.38),(.43,-.34,.33),
+                                             (-.40,.34,.32),(.41,.32,.28)])
+                z += relief - .035*math.exp(-((x-.06*math.sin(5*y))/.10)**2)
+            vertices.append((x,y,z))
+    for j in range(len(rings)-1):
+        for k in range(count):
+            i=j*count+k
+            n=j*count+(k+1)%count
+            faces.append((i,n,n+count,i+count))
+    faces.extend([tuple(reversed(range(count))),tuple(range(len(vertices)-count,len(vertices)))])
+    mesh=bpy.data.meshes.new('Molar chewing surface')
+    mesh.from_pydata(vertices,[],faces)
+    obj=bpy.data.objects.new('Hero molar',mesh)
+    col.objects.link(obj)
+    # Merge curved, divergent roots at the cervical neck to avoid visible seams.
+    for x,y,depth,flare in [(-.34,-.20,1.33,-.28),(.38,-.18,1.16,.24),(.01,.32,1.23,-.08)]:
+        profile=[]
+        for k in range(25):
+            t=k/24
+            width=.40*(1-t)**.66+.015
+            profile.append((.16-depth*t,width,width*.87,
+                            x+flare*t+.055*math.sin(math.pi*t),y*(1+.75*t)))
+        loft('Molar root',list(reversed(profile)),porcelain,col,segments=32)
+    bpy.ops.object.select_all(action='DESELECT')
+    for part in col.objects: part.select_set(True)
+    bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.join()
+    obj.data.remesh_voxel_size=.029
+    bpy.ops.object.voxel_remesh()
+    smooth=obj.modifiers.new('Blend root junctions','SMOOTH')
+    smooth.factor=.75
+    smooth.iterations=7
+    bpy.ops.object.modifier_apply(modifier=smooth.name)
+    simplify=obj.modifiers.new('Web mesh','DECIMATE')
+    simplify.ratio=.20
+    bpy.ops.object.modifier_apply(modifier=simplify.name)
+    obj.data.materials.clear()
+    enamel=mat('Hero | warm ivory enamel',(.94,.88,.76),roughness=.27,coat=.26)
+    obj.data.materials.append(enamel)
+    for face in obj.data.polygons: face.use_smooth=True
+hero_molar(hero)
 
 # 02 — exploded dental implant, independently named parts with animation-ready origins.
 implant=collection('02 | Dental implant explorer')
@@ -213,11 +271,15 @@ for face in restoration.data.polygons: face.use_smooth=True
 extraction=collection('06 | Tooth extraction education')
 loft('Extraction | molar crown',crown_profile(0),porcelain,extraction,lobes=.15); roots(extraction,'Extraction | molar',porcelain)
 for side in [-1,1]:
-    points=[(side*.78,-.62,-.28),(side*.56,-.72,-.05),(side*.22,-.74,.17),(side*.18,-.76,.48),(side*.42,-.72,.78)]
+    points=[(1.10+side*.30,0,-1.05),(1.10+side*.24,0,-.63),(1.10+side*.12,0,-.20),(1.10,side*.03,.12)]
     curve=bpy.data.curves.new('Extraction | forceps arm','CURVE'); curve.dimensions='3D'; curve.bevel_depth=.055; curve.bevel_resolution=5
     spline=curve.splines.new('BEZIER'); spline.bezier_points.add(len(points)-1)
     for point,co in zip(spline.bezier_points,points): point.co=co; point.handle_left_type='AUTO'; point.handle_right_type='AUTO'
     obj=bpy.data.objects.new('Extraction | forceps arm '+str(side),curve); extraction.objects.link(obj); obj.data.materials.append(steel)
+
+    tube(f'Extraction | forceps beak {side}', [(1.10,side*.03,.12),(1.10+side*.12,0,.24),(1.10+side*.17,0,.43),(1.10+side*.11,0,.55)],.043,steel,extraction)
+hinge = cylinder('Extraction | forceps hinge',.096,.15,(1.10,0,.12),titanium,extraction,bevel=.01)
+hinge.rotation_euler.x = math.pi/2
 
 # 07 — fixed orthodontic braces with a contoured arch, brackets and continuous wire.
 braces=collection('07 | Fixed orthodontic braces')
@@ -249,7 +311,7 @@ for arch_name,z in [('Upper',.55),('Lower',-.90)]:
     for i,(x,y) in enumerate(pts):
         arch_crown(f'Denture | {arch_name.lower()} tooth {i+1}',denture,x,y-.01,z+.04,sx=.39,sy=.52,sz=.34,material=porcelain,lobes=.12)
 
-# 10 — diode laser console, handpiece, flexible cable and visible guide beam.
+# 10 — diode laser console, handpiece, flexible cable and ceramic tip.
 laser=collection('10 | Dental laser equipment')
 rounded_box('Laser | rolling console shell',(0,.10,.05),(.90,.54,1.32),porcelain,laser,.10)
 rounded_box('Laser | front display bezel',(0,-.185,.42),(.62,.065,.40),titanium,laser,.035)
@@ -261,7 +323,6 @@ for i,x in enumerate([-.29,.29]): sphere(f'Laser | caster {i+1}',(x,.10,-1.18),(
 tube('Laser | flexible handpiece cable',[(.36,-.13,.14),(.63,-.33,-.08),(.68,-.52,.10),(.48,-.62,.32)],.045,steel,laser)
 tube('Laser | angled handpiece',[(.47,-.62,.32),(.31,-.72,.50),(.12,-.78,.68)],.075,titanium,laser)
 cylinder('Laser | ceramic handpiece tip',.035,.17,(.08,-.79,.75),porcelain,laser,vertices=32,bevel=.012)
-tube('Laser | visible guide beam',[(.08,-.79,.83),(.08,-.79,1.02)],.012,laser_light,laser,2)
 
 # 11 — primary molar cross-section with broad crown, short roots and pulp chamber.
 pediatric=collection('11 | Pediatric tooth anatomy')
@@ -282,6 +343,10 @@ for i,(x,label) in enumerate([(-.98,'sickle scaler'),(0,'periodontal curette'),(
     shaft=[(x,0,.48),(x+(.08 if i!=1 else -.05),-.03,.66),(x+(.15 if i!=1 else -.16),-.06,.82)]
     tube(f'Cleaning | {label} shank',shaft,.035,steel,cleaning,3)
     tip=shaft[-1]; tube(f'Cleaning | {label} working tip',[tip,(tip[0]+.05,tip[1]-.02,tip[2]+.10),(tip[0]+.10,tip[1]-.025,tip[2]+.14)],.018,steel,cleaning,2)
+
+tube('Cleaning | tooth segment base',[(-1.97,.1,.14),(-1.76,.06,.16),(-1.54,.04,.14)],.13,gum,cleaning)
+for index, x in enumerate([-1.91,-1.61]):
+    arch_crown(f'Cleaning | tooth segment {index+1}',cleaning,x,.08,.16,sx=.34,sy=.44,sz=.27)
 
 # 13 — illustrative shade comparison and a cool-light whitening handpiece.
 whitening=collection('13 | Teeth whitening visualization')
@@ -343,15 +408,13 @@ def export_collection(col, basename):
     return path
 
 asset_sets=[(hero,'hero-tooth'),(implant,'dental-implant'),(anatomy,'tooth-anatomy'),(restorative,'crowns-bridges'),(filling,'tooth-filling'),(extraction,'tooth-extraction'),(braces,'dental-braces'),(aligner,'clear-aligner'),(denture,'complete-denture'),(laser,'laser-equipment'),(pediatric,'pediatric-anatomy'),(cleaning,'scaling-instruments'),(whitening,'teeth-whitening'),(chair,'dental-chair'),(instruments,'exam-instruments')]
+selected = set(sys.argv[sys.argv.index('--')+1:]) if '--' in sys.argv else set()
 for col, name in asset_sets:
-    scene.render.filepath=os.path.join(FALLBACK_DIR,name+'.webp')
-    # Render with only the target collection visible; studio lights and camera stay available.
-    for c, _ in asset_sets: c.hide_render=(c != col)
-    bpy.ops.render.render(write_still=True)
-    export_collection(col,name)
-    for c, _ in asset_sets: c.hide_render=False
+    if not selected or name in selected:
+        export_collection(col,name)
+bpy.context.preferences.filepaths.save_version = 0
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ASSET_DIR,'smilix-dental-models.blend'), compress=True)
 
-blend_path=os.path.join(ASSET_DIR,'smilix-dental-models.blend')
-bpy.ops.wm.save_as_mainfile(filepath=blend_path)
-names=[name for _,name in asset_sets]
-print('SMILIX_ASSET_RESULT', {'blend':blend_path,'models':[os.path.join(ASSET_DIR,n+'.glb') for n in names],'fallbacks':[os.path.join(FALLBACK_DIR,n+'.webp') for n in names]})
+# Keep full builds reproducible with the same framing as selective fallback renders.
+if not selected:
+    runpy.run_path(os.path.join(ROOT, 'scripts', 'render_dental_asset_fallbacks.py'))

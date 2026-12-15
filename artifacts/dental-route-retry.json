@@ -1,0 +1,84 @@
+[
+  {
+    "route": "root-canal",
+    "glbs": [
+      [
+        "tooth-anatomy.glb",
+        200
+      ],
+      [
+        "laser-equipment.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 2
+  },
+  {
+    "route": "tooth-extraction",
+    "glbs": [
+      [
+        "exam-instruments.glb",
+        200
+      ],
+      [
+        "tooth-extraction.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 2
+  },
+  {
+    "route": "cosmetic-dentistry",
+    "glbs": [
+      [
+        "tooth-filling.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 1
+  },
+  {
+    "route": "smile-makeover",
+    "glbs": [
+      [
+        "crowns-bridges.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 1
+  },
+  {
+    "route": "kids-dentistry",
+    "glbs": [
+      [
+        "dental-chair.glb",
+        200
+      ],
+      [
+        "pediatric-anatomy.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 2
+  },
+  {
+    "route": "teeth-whitening",
+    "glbs": [
+      [
+        "scaling-instruments.glb",
+        200
+      ],
+      [
+        "teeth-whitening.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 2
+  }
+]

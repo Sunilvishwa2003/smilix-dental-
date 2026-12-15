@@ -5,6 +5,7 @@ This implementation checklist describes existing work. For requirement-by-requir
 - [x] Monorepo, MongoDB Mongoose schemas, indexes and development seed baseline
 - [x] Eight treatment route slugs, responsive public pages and treatment details
 - [x] Three.js / React Three Fiber scenes with static fallback; implant hotspot and reduced-motion behavior verified
+- [x] Dental 3D asset pack deliverables present: 15 named model collections in `smilix-dental-models.blend`, 15 GLBs, 15 square 1024px WebP fallbacks, a 1600×900 hero render, and `ASSET_MANIFEST.json`; Blender 5.0.1 clean-scene import and mesh-normal checks recorded for all GLBs
 - [x] Five-step appointment flow, validation, Asia/Kolkata timezone, persistence and active-slot uniqueness
 - [x] Admin login/API authorization, appointment search/filter/status/calendar/details APIs
 - [x] Protected CMS API baseline and management views
@@ -22,7 +23,11 @@ This implementation checklist describes existing work. For requirement-by-requir
 - [ ] Persistent media upload/library, image replacement and deletion (requires storage provider)
 - [ ] Full authenticated admin responsive/accessibility review; dashboard and calendar-open layouts passed seven viewport widths after mobile flex-wrap fix, but all CMS forms/dialogs and screen-reader/contrast checks remain
 - [ ] Approved clinic details, clinicians, medical content, photographs and testimonials
-- [ ] Reviewed compressed anatomical 3D models and premium motion specification
+- [x] Rebuilt the extraction forceps, cleaning segment and neutral laser illustration. Regenerated the three corresponding fallbacks and verified the geometry after Blender import.
+- [x] Verified the website hero motion and implant explode/reset controls, desktop and mobile hero image selection, and reduced-motion fallbacks across all treatment routes.
+- [ ] Clinical and client approval of the draft dental illustrations.
 - [ ] Live SMTP test, production MongoDB, backups/restore, Lighthouse and penetration tests
 - [ ] Client approval and production readiness gates before deployment
 
+
+- [x] Replaced the bulb-shaped homepage model with a sculpted molar and refreshed both hero fallbacks. Desktop visual evidence is in `artifacts/hero-molar-site.png`.

@@ -1,0 +1,113 @@
+[
+  {
+    "route": "dental-implants",
+    "glbs": [
+      [
+        "dental-implant.glb",
+        200
+      ],
+      [
+        "complete-denture.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "explodeChanged": true,
+    "explodeAfterReset": "false",
+    "canvases": 2
+  },
+  {
+    "route": "braces-aligners",
+    "glbs": [
+      [
+        "dental-braces.glb",
+        200
+      ],
+      [
+        "clear-aligner.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 2
+  },
+  {
+    "route": "root-canal",
+    "glbs": [
+      [
+        "tooth-anatomy.glb",
+        200
+      ]
+    ],
+    "errors": [
+      "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.section').filter({ has: locator('.model-panel') }).nth(1).locator('canvas') to be visible\u001b[22m\n"
+    ]
+  },
+  {
+    "route": "teeth-whitening",
+    "glbs": [
+      [
+        "teeth-whitening.glb",
+        200
+      ],
+      [
+        "scaling-instruments.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 2
+  },
+  {
+    "route": "tooth-extraction",
+    "glbs": [
+      [
+        "tooth-extraction.glb",
+        200
+      ],
+      [
+        "exam-instruments.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 2
+  },
+  {
+    "route": "cosmetic-dentistry",
+    "glbs": [
+      [
+        "tooth-filling.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 1
+  },
+  {
+    "route": "kids-dentistry",
+    "glbs": [
+      [
+        "pediatric-anatomy.glb",
+        200
+      ],
+      [
+        "dental-chair.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 2
+  },
+  {
+    "route": "smile-makeover",
+    "glbs": [
+      [
+        "crowns-bridges.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvases": 1
+  }
+]

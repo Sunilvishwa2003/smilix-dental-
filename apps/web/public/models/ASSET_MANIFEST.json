@@ -1,0 +1,401 @@
+{
+  "pack": "Smilix Dental 3D assets",
+  "reviewStatus": "Draft; clinical and client review required",
+  "exportVerification": "Blender 5.0.1 re-imported all 15 GLBs. Object names, mesh bounds, material properties and normal checks are recorded in the re-import report.",
+  "assets": [
+    {
+      "id": "hero-tooth",
+      "model": "hero-tooth.glb",
+      "fallback": "../assets/models/hero-tooth.webp",
+      "wideHero": "../assets/models/hero-tooth-wide.webp",
+      "page": "Homepage hero",
+      "replaces": "hero-tooth.glb + hero-tooth.webp (already mapped)",
+      "parts": [
+        "Hero molar (single continuous crown and three roots)"
+      ],
+      "animationClips": [],
+      "notes": "Gentle float/rotation is implemented in the website viewer, not embedded in the GLB.",
+      "modelBytes": 150712,
+      "fallbackBytes": 19748,
+      "wideHeroBytes": 19110,
+      "collection": "01 | Hero porcelain tooth",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "wideHeroDimensions": [
+        1600,
+        900
+      ],
+      "verifiedRoute": "/",
+      "browserCheck": "Revised molar loaded in the desktop homepage viewer (HTTP 200). Screenshot: artifacts/hero-molar-site.png. Square and wide renders regenerated."
+    },
+    {
+      "id": "dental-implant",
+      "model": "dental-implant.glb",
+      "fallback": "../assets/models/dental-implant.webp",
+      "page": "Dental Implants",
+      "replaces": "dental-implant.glb + dental-implant.webp (already mapped)",
+      "parts": [
+        "Crown",
+        "Abutment",
+        "Fixture core",
+        "Gold collar",
+        "Helical thread",
+        "Apical tip"
+      ],
+      "animationClips": [],
+      "notes": "Website exploded-view interaction is separate from GLB animation clips.",
+      "modelBytes": 206476,
+      "fallbackBytes": 20634,
+      "collection": "02 | Dental implant explorer",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/dental-implants",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "root-canal",
+      "model": "tooth-anatomy.glb",
+      "fallback": "../assets/models/tooth-anatomy.webp",
+      "page": "Root Canal Treatment",
+      "replaces": "tooth-anatomy.glb + tooth-anatomy.webp (already mapped)",
+      "parts": [
+        "Enamel",
+        "Dentin",
+        "Pulp chamber and canals",
+        "Gingival reference"
+      ],
+      "animationClips": [],
+      "modelBytes": 73524,
+      "fallbackBytes": 23940,
+      "collection": "03 | Tooth anatomy cross section",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/root-canal",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "crowns-bridges",
+      "model": "crowns-bridges.glb",
+      "fallback": "../assets/models/crowns-bridges.webp",
+      "page": "Smile Makeover",
+      "replaces": "crowns-bridges.glb + crowns-bridges.webp (already mapped)",
+      "parts": [
+        "Left abutment crown",
+        "Pontic",
+        "Right abutment crown",
+        "Ceramic connectors"
+      ],
+      "animationClips": [],
+      "modelBytes": 58832,
+      "fallbackBytes": 21744,
+      "collection": "04 | Crowns and bridge",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/smile-makeover",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "tooth-filling",
+      "model": "tooth-filling.glb",
+      "fallback": "../assets/models/tooth-filling.webp",
+      "page": "Cosmetic Dentistry (supporting restoration)",
+      "replaces": "tooth-filling.glb + tooth-filling.webp (already mapped)",
+      "parts": [
+        "Prepared cavity",
+        "Composite restoration",
+        "Tooth roots"
+      ],
+      "animationClips": [],
+      "modelBytes": 148712,
+      "fallbackBytes": 20504,
+      "collection": "05 | Tooth filling",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/cosmetic-dentistry",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "tooth-extraction",
+      "model": "tooth-extraction.glb",
+      "fallback": "../assets/models/tooth-extraction.webp",
+      "page": "Tooth Extraction",
+      "replaces": "tooth-extraction.glb + tooth-extraction.webp (already mapped)",
+      "parts": [
+        "Molar crown",
+        "Tooth roots",
+        "Forceps arms",
+        "Forceps hinge",
+        "Paired forceps beaks"
+      ],
+      "animationClips": [],
+      "notes": "Forceps sit beside the molar. All forceps meshes share the existing forceps hotspot.",
+      "modelBytes": 161228,
+      "fallbackBytes": 27654,
+      "collection": "06 | Tooth extraction education",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/tooth-extraction",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "metal-braces",
+      "model": "dental-braces.glb",
+      "fallback": "../assets/models/dental-braces.webp",
+      "page": "Braces & Aligners",
+      "replaces": "dental-braces.glb + dental-braces.webp (already mapped)",
+      "parts": [
+        "Brackets",
+        "Archwire",
+        "Tooth row",
+        "Gingival arch"
+      ],
+      "animationClips": [],
+      "modelBytes": 570440,
+      "fallbackBytes": 26568,
+      "collection": "07 | Fixed orthodontic braces",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/braces-aligners",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "clear-aligner",
+      "model": "clear-aligner.glb",
+      "fallback": "../assets/models/clear-aligner.webp",
+      "page": "Braces & Aligners",
+      "replaces": "clear-aligner.glb + clear-aligner.webp (already mapped)",
+      "parts": [
+        "Clear shell",
+        "Underlying teeth",
+        "Gingival arch"
+      ],
+      "animationClips": [],
+      "notes": "The outer shell is visible on the teal viewer background. Its inner edge has low contrast over enamel.",
+      "modelBytes": 252236,
+      "fallbackBytes": 27758,
+      "collection": "08 | Transparent clear aligner",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/braces-aligners",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "dentures",
+      "model": "complete-denture.glb",
+      "fallback": "../assets/models/complete-denture.webp",
+      "page": "Dental Implants (supporting visual)",
+      "replaces": "complete-denture.glb + complete-denture.webp (already mapped)",
+      "parts": [
+        "Upper denture",
+        "Acrylic base",
+        "Lower denture"
+      ],
+      "animationClips": [],
+      "modelBytes": 403552,
+      "fallbackBytes": 35500,
+      "collection": "09 | Complete dentures",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/dental-implants",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "laser-dentistry",
+      "model": "laser-equipment.glb",
+      "fallback": "../assets/models/laser-equipment.webp",
+      "page": "Supporting service/facility visual",
+      "replaces": "laser-equipment.glb + laser-equipment.webp (already mapped)",
+      "parts": [
+        "Console",
+        "Handpiece",
+        "Ceramic tip"
+      ],
+      "animationClips": [],
+      "notes": "Neutral equipment pose with the ceramic tip exposed.",
+      "modelBytes": 205016,
+      "fallbackBytes": 20048,
+      "collection": "10 | Dental laser equipment",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/root-canal",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "kids-dentistry",
+      "model": "pediatric-anatomy.glb",
+      "fallback": "../assets/models/pediatric-anatomy.webp",
+      "page": "Kids Dentistry",
+      "replaces": "pediatric-anatomy.glb + pediatric-anatomy.webp (already mapped)",
+      "parts": [
+        "Enamel",
+        "Dentin and roots",
+        "Pulp chamber"
+      ],
+      "animationClips": [],
+      "modelBytes": 63600,
+      "fallbackBytes": 26682,
+      "collection": "11 | Pediatric tooth anatomy",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/kids-dentistry",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "teeth-cleaning",
+      "model": "scaling-instruments.glb",
+      "fallback": "../assets/models/scaling-instruments.webp",
+      "page": "Supporting service/facility visual",
+      "replaces": "scaling-instruments.glb + scaling-instruments.webp (already mapped)",
+      "parts": [
+        "Sickle scaler",
+        "Periodontal curette",
+        "Ultrasonic scaler",
+        "Two-tooth gingival segment"
+      ],
+      "animationClips": [],
+      "notes": "A separate tooth segment sits beside the sickle scaler.",
+      "modelBytes": 364324,
+      "fallbackBytes": 18488,
+      "collection": "12 | Cleaning and scaling tools",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/teeth-whitening",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "teeth-whitening",
+      "model": "teeth-whitening.glb",
+      "fallback": "../assets/models/teeth-whitening.webp",
+      "page": "Teeth Whitening",
+      "replaces": "teeth-whitening.glb + teeth-whitening.webp (already mapped)",
+      "parts": [
+        "Warmer reference",
+        "Lighter reference",
+        "Cool-light head"
+      ],
+      "animationClips": [],
+      "modelBytes": 91076,
+      "fallbackBytes": 26172,
+      "collection": "13 | Teeth whitening visualization",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/teeth-whitening",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "dental-chair",
+      "model": "dental-chair.glb",
+      "fallback": "../assets/models/dental-chair.webp",
+      "page": "Supporting service/facility visual",
+      "replaces": "dental-chair.glb + dental-chair.webp (already mapped)",
+      "parts": [
+        "Headrest and back",
+        "Seat and arms",
+        "Lift base and footrest",
+        "Examination lamp"
+      ],
+      "animationClips": [],
+      "modelBytes": 275784,
+      "fallbackBytes": 27424,
+      "collection": "14 | Modern dental treatment chair",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/kids-dentistry",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    },
+    {
+      "id": "dental-instruments",
+      "model": "exam-instruments.glb",
+      "fallback": "../assets/models/exam-instruments.webp",
+      "page": "Supporting service/facility visual",
+      "replaces": "exam-instruments.glb + exam-instruments.webp (already mapped)",
+      "parts": [
+        "Mouth mirror",
+        "Dental explorer",
+        "Cotton pliers"
+      ],
+      "animationClips": [],
+      "modelBytes": 333768,
+      "fallbackBytes": 19674,
+      "collection": "15 | Dental examination instruments",
+      "reviewStatus": "Draft; clinical/client review required",
+      "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
+      "fallbackDimensions": [
+        1024,
+        1024
+      ],
+      "verifiedRoute": "/treatments/tooth-extraction",
+      "browserCheck": "GLB returned HTTP 200 and the WebP displayed on the mapped route in Edge."
+    }
+  ],
+  "blendSource": "smilix-dental-models.blend",
+  "reimportReport": "../../../../artifacts/dental_asset_reimport_report.json",
+  "animationClips": "No embedded GLB clips; homepage float and implant explode are website viewer interactions.",
+  "sizeNote": "Largest GLB: 570440 bytes; approximately the 570 KB reference size.",
+  "sourceFileCount": 1,
+  "sourceCollections": 15,
+  "postRenderBrowserCheck": "Passed on localhost in Edge with repository fallback content. All 15 GLBs and 16 WebPs mapped and displayed. See TESTING_REPORT.md.",
+  "glbExportsRegenerated": true,
+  "regeneratedModels": [
+    "tooth-extraction.glb",
+    "laser-equipment.glb",
+    "scaling-instruments.glb",
+    "hero-tooth.glb"
+  ]
+}

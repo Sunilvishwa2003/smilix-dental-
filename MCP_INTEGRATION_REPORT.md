@@ -20,7 +20,7 @@ Available tool namespaces in this session: `mcp__blender`, `mcp__codex_apps`, `m
 | Blender local | Blender 5.0.1 executable found and run locally | Ran `scripts/build_dental_assets.py` after extending the geometry/material builders | Editable `smilix-dental-models.blend`; fifteen optimized GLBs (3.16 MB total, 570 KB largest) and fifteen WebP fallbacks (333 KB total, 42 KB largest). All eight treatment routes loaded their mapped assets via Playwright. Local source script remains editable. |
 | Meshy | Authenticated Free account; no generation or downloads performed | `get_balance` executed | 100 credits and 10 of 10 free-period downloads available; Free downloads are limited to untextured Meshy 6 Lite. Meshy lists 5 credits for Meshy 6 Lite geometry; its Free outputs are CC BY 4.0 and can be used commercially with attribution according to the [Free plan terms](https://help.meshy.ai/en/articles/15696428-what-is-included-on-the-free-plan) and [Terms of Use](https://www.meshy.ai/terms-of-use). Its [marketplace/selling guidance](https://help.meshy.ai/en/articles/16102951-can-you-publish-or-sell-meshy-models-on-marketplaces) uses conflicting non-commercial language, so the license is not treated as cleared for this client project. No credits or downloads were used. |
 | MongoDB | No MongoDB MCP tool was exposed | None | Local app connection and integration tests used instead; no read-only MCP inspection. |
-| GitHub | Tools exposed through Codex Apps; account/repository authentication not checked for this task | None | No repository target was selected and no GitHub changes were made. Workspace also has no `.git` directory, so local history could not be reviewed. |
+| GitHub | Tools exposed through Codex Apps; account/repository authentication not checked for this task | None | No repository target was selected and no GitHub changes were made. Local Git was inspected read-only: one local commit exists and no remote is configured. A values-redacted commit scan found populated Cloudinary key/secret and Mongo URI settings in the first commit; values were not emitted. History mutation was not attempted because `.git` is read-only. |
 
 ## Assessment
 
@@ -30,7 +30,7 @@ MCPs supported current API documentation, local browser verification and prior d
 
 | MCP | Tools actually executed this sprint | Contribution / evidence |
 |---|---|---|
-| Context7 | Resolved and queried Cloudinary Node SDK docs (upload streams, image/raw resources, private downloads, optimized delivery and search/delete); Helmet docs (Express middleware, headers and dev HSTS); Next.js 16 docs (`headers()`); Mongoose 9 migration notes; Nodemailer 10 SMTP/security/type guidance | Informed Cloudinary upload/delivery, API/frontend security headers and dependency security upgrades. No Cloudinary account APIs were called; credentials were unavailable. |
+| Context7 | Resolved and queried Cloudinary Node SDK docs (upload streams, image/raw resources, private downloads, optimized delivery, search/delete and authenticated ping); Helmet docs (Express middleware, headers and dev HSTS); Next.js 16 docs (`headers()`); Mongoose 9 migration notes; Nodemailer 10 SMTP/security/type guidance | Informed Cloudinary upload/delivery, API/frontend security headers and dependency security upgrades. A later direct SDK ping is recorded below; no media mutation was requested. |
 | Playwright | Authenticated local admin; uploaded/removed a private WebP draft; created/removed an inactive CMS treatment; verified logout and protected API denial; checked homepage overflow at seven CSS viewport sizes; sampled local navigation/API time and response headers | Confirmed local app behavior. Media provider was local, not Cloudinary. Viewports were simulated and Lighthouse was not run. End-of-check console state: 0 errors and 0 warnings (2 informational messages). |
 | MotionSites, Stitch, Figma, Blender, Meshy, Graphify, MongoDB MCP | Not called again during this implementation pass | Previous connectivity/authentication findings above remain the latest results; no new service state is inferred. |
 
@@ -38,4 +38,38 @@ Context7 was consulted before code using new library APIs. Dependency installati
 
 ## Cloudinary verification check — 12 December 2026
 
-Playwright previously loaded the bundled local `/models/dental-implant.glb` (HTTP 200), rendered one R3F canvas and loaded its WebP fallback (natural width 1117). The current isolated compatibility check passed the WebP/GLB local-provider path, including admin preview, draft privacy, Mongo metadata, approval delivery, mixed-provider retrieval, reference protection and cleanup. The test used `CLOUDINARY_FOLDER=smilix-media-test` but nonfunctional placeholder credentials and made no external calls. No credentials were present in process variables or `apps/api/.env`; populated `.env.example` fields were scrubbed without use. The dry-run reconciler stopped at its credential guard before connecting; remote orphan count is unknown. No external account or patient data was accessed.
+Playwright previously loaded the bundled local `/models/dental-implant.glb` (HTTP 200), rendered one R3F canvas and loaded its WebP fallback (natural width 1117). The isolated compatibility check passed the WebP/GLB local-provider path, including admin preview, draft privacy, Mongo metadata, approval delivery, mixed-provider retrieval, reference protection and cleanup. The test used `CLOUDINARY_FOLDER=smilix-media-test` with nonfunctional placeholder credentials and made no external calls. On a later retry, the configured Mongo target answered a read-only ping and the Cloudinary SDK authenticated ping returned `status: ok`; no media mutation was performed. The live orphan count and media-provider upload/delivery/cleanup workflows remain unverified. Populated `.env.example` fields were scrubbed without use; rotate those values if genuine. No patient data was accessed.
+
+## Browser and provider retry - 12 December 2026
+
+| MCP / tool | Executed result | Contribution / limitation |
+|---|---|---|
+| Playwright MCP | `browser_navigate` and `browser_run_code_unsafe` against the local Next.js development server; 112 route/viewport checks at seven widths and reduced-motion emulation | All checked public routes returned HTTP 200 with no horizontal overflow. Viewports are simulated; clinician detail/admin were not included in this matrix. |
+| Cloudinary SDK (configured locally) | Read-only authenticated ping attempted; OS returned `EACCES`. Isolated upload test attempted the first WebP; after error normalization, API returned safe HTTP 502. | External provider access is blocked by network policy in this execution environment. No remote object was accepted and no remote reconciliation result is claimed. |
+| Lighthouse | `npm ls lighthouse --depth=0` showed no installed runner | No install/network action; Lighthouse score unavailable. |
+
+## Accessibility and motion sprint — 12 December 2026
+
+| MCP | Tools actually executed | Contribution / evidence |
+|---|---|---|
+| Playwright | Local browser navigation and scripted interaction with public booking, authenticated admin appointments, CMS empty sections, gallery modal, homepage, gallery and implant treatment. Emulated keyboard-only interaction, `390x844` viewport with touch/coarse pointer, and `prefers-reduced-motion`. Captured console messages after the layout metadata fix. | Verified keyboard booking, visible focus, field error association, admin search/pagination/details focus return, selected loading/empty/error/retry states, modal keyboard/touch behavior, and normal/reduced motion. No physical-device or screen-reader claim. |
+| Context7 | Resolved `/vercel/next.js` and queried the Next.js App Router smooth-scroll behavior warning and correct document attribute | Applied `data-scroll-behavior="smooth"` to the root `<html>` element; subsequent Playwright console check reported zero warnings/errors. |
+| Axe/Lighthouse | Availability checked via local package inventory (`npm ls @axe-core/playwright axe-core lighthouse --depth=0`) | Neither Axe nor Lighthouse runner is installed. No score or automated accessibility scan is claimed. |
+
+No MotionSites, Figma, Stitch, Blender, Meshy, Graphify or MongoDB MCP action was required for this sprint. ADM-18 was not re-executed; the most recent live Cloudinary attempt remains blocked by OS network `EACCES`, as described above.
+
+## Remaining 3D interactions and admin responsiveness — 13 December 2026
+
+| MCP | Tools actually executed | Contribution / evidence |
+|---|---|---|
+| Playwright | `browser_navigate`, `browser_snapshot`, `browser_evaluate`, `browser_emulate_media`, `browser_network_requests`, and `browser_run_code_unsafe` against the local isolated fixture app | Confirmed eight treatment pages rendered canvases, mapped GLB requests returned HTTP 200, hotspots/pause/resume/zoom/reset worked, and desktop drag changed the paused root-canal rendering. Reduced-motion at 390px had no canvas; static fallback hotspot/zoom/reset and booking links passed. Authenticated admin search/pagination/details and seven simulated widths were checked; the initial 320px overflow was reproduced and rechecked after the CSS fix. |
+| Local Mongo fixture helper | `scripts/admin-appointments-fixtures.mjs` | Created a unique local synthetic DB, admin, treatment and 48 appointments on isolated web/API ports. Helper timeout cleanup confirmed the DB, media and Next dev output were removed. SMTP/Cloudinary were disabled. |
+| Axe/Lighthouse | Local package inventory rechecked | `@axe-core/playwright`, `axe-core`, and `lighthouse` are not installed; no automated Axe scan or Lighthouse score is claimed. |
+
+The legacy `scripts/integration.mjs` was inspected and not executed because it requires `smilix_development` and creates appointment fixtures in that DB. No external-service MCP action was performed. Separately, the local CLI live test `node scripts/cloudinary-live-check.mjs` was executed against its dedicated localhost DB and `smilix-media-test` folder. The API returned the safe provider-unavailable block on the first WebP upload; no remote object was accepted. Test DB cleanup completed. Since upload did not pass, preview/approval/delivery/deletion and orphan dry-run were not executed. SMTP environment-key presence was checked without printing values; no SMTP variables were configured. No Cloudinary secret values were captured in this report.
+
+Context7 resolved and queried Mongoose 9 connection lifecycle docs before adding the standalone administrator bootstrap. Its disposable local DB test passed creation, password-hash verification, existing-admin refusal and cleanup. No hosted connection was attempted.
+
+## Secret-history check — 13 December 2026
+
+Read-only local commit scan of `8da4a7c` detected populated `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, and `MONGODB_URI` fields in committed configuration. No credential values were printed or copied into reports. The current `.env.example` has safe placeholders, and no Git remote is configured. `.git` is explicitly read-only in this workspace, so no history rewrite was attempted. Treat affected credentials as exposed; owner rotation/revocation and approved history purge are mandatory before any sharing or deployment. This is a release blocker.

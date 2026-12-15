@@ -3,7 +3,9 @@ export type Treatment = { _id: string; slug: string; name: string; summary: stri
 export type Doctor = { _id: string; name: string; qualification?: string; experience?: string; specialization?: string; availability?: string[]; sample?: boolean };
 export type PublicSiteSettings = { heroImage?: string; mobileHeroImage?: string; seoTitle?: string; seoDescription?: string };
 export async function getPublic<T>(path: string, fallback: T): Promise<T> {
-  try { const res = await fetch(`${API}${path}`, { next: { revalidate: 60 } }); return res.ok ? await res.json() : fallback; } catch { return fallback; }
+  // CMS publication and approval changes must take effect immediately, including
+  // unpublishing content that should no longer be public.
+  try { const res = await fetch(`${API}${path}`, { cache: 'no-store' }); return res.ok ? await res.json() : fallback; } catch { return fallback; }
 }
 export const sampleTreatments: Treatment[] = [
   ['dental-implants','Dental Implants','Restore the function and confidence of your smile.'],

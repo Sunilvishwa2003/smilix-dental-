@@ -103,7 +103,9 @@ app.get('/api/site-settings', async (_req, res) => {
   res.json(settings || {});
 });
 app.get('/api/gallery', async (_req, res) => res.json(await Gallery.find({ approved: true }).select('title category image').lean()));
-app.get('/api/testimonials', async (_req, res) => res.json(await Testimonial.find({ active: true, verified: true }).select('quote attribution').lean()));
+// Require explicit permission and source evidence, and exact `withdrawn:false`
+// so legacy records that predate these fields cannot leak onto the public site.
+app.get('/api/testimonials', async (_req, res) => res.json(await Testimonial.find({ active: true, verified: true, permissionToPublish: true, withdrawn: false }).select('quote attribution').lean()));
 app.get('/api/appointments/availability', async (req, res) => {
   const date = String(req.query.date || '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw fail(400, 'Valid date required');
@@ -355,7 +357,9 @@ app.post('/api/admin/media', sameOrigin, mediaUploadLimit, mediaBinary, async (r
   if (mediaProvider === 'cloudinary') {
     const resourceType = type.mime.startsWith('image/') ? 'image' : 'raw';
     const providerId = `${cloudinaryFolder}/${randomUUID()}`;
-    const uploaded = await cloudinaryUpload(req.body, resourceType, providerId, type.extension);
+    let uploaded: import('cloudinary').UploadApiResponse;
+    try { uploaded = await cloudinaryUpload(req.body, resourceType, providerId, type.extension); }
+    catch { throw fail(502, 'Media provider is temporarily unavailable'); }
     try {
       const item = await MediaAsset.create({ originalName, mimeType:type.mime, size:req.body.length, altText, approved:false, provider:'cloudinary', providerId:uploaded.public_id, providerResourceType:resourceType, providerFormat:uploaded.format || type.extension });
       return res.status(201).json(item);
@@ -400,12 +404,22 @@ app.delete('/api/admin/gallery/:id', sameOrigin, async (req, res) => {
   if (!item) throw fail(404, 'Image not found');
   res.json({ ok: true });
 });
-const testimonialEdit = z.object({ quote: z.string().trim().min(10).max(500), attribution: z.string().trim().min(2).max(100), verified: z.boolean().optional(), active: z.boolean().optional() });
+const testimonialEdit = z.object({ quote: z.string().trim().max(500).optional(), attribution: z.string().trim().max(100).optional(), verified: z.boolean().optional(), active: z.boolean().optional(), permissionToPublish: z.boolean().optional(), provenance: z.string().trim().max(200).optional(), withdrawn: z.boolean().optional() });
+function validateTestimonialPublication(input: { quote?: string | null; attribution?: string | null; verified?: boolean; active?: boolean; permissionToPublish?: boolean; provenance?: string | null; withdrawn?: boolean }) {
+  if (input.active !== true || input.verified !== true || input.withdrawn === true) return;
+  if (!input.permissionToPublish || (input.quote || '').trim().length < 10 || (input.attribution || '').trim().length < 2 || !(input.provenance || '').trim()) {
+    throw fail(400, 'Publishing requires a quote, attribution, confirmed permission, and provenance');
+  }
+}
 app.get('/api/admin/testimonials', async (_req, res) => res.json(await Testimonial.find().lean()));
-app.post('/api/admin/testimonials', sameOrigin, async (req, res) => res.status(201).json(await Testimonial.create(parse(testimonialEdit, req.body))));
+app.post('/api/admin/testimonials', sameOrigin, async (req, res) => { const input = parse(testimonialEdit, req.body); validateTestimonialPublication(input); res.status(201).json(await Testimonial.create(input)); });
 app.patch('/api/admin/testimonials/:id', sameOrigin, async (req, res) => {
   if (!safe(req.params.id)) throw fail(404, 'Testimonial not found');
-  const item = await Testimonial.findByIdAndUpdate(req.params.id, parse(testimonialEdit.partial(), req.body), { returnDocument: 'after', runValidators: true });
+  const changes = parse(testimonialEdit.partial(), req.body);
+  const current = await Testimonial.findById(req.params.id).lean();
+  if (!current) throw fail(404, 'Testimonial not found');
+  validateTestimonialPublication({ ...current, ...changes });
+  const item = await Testimonial.findByIdAndUpdate(req.params.id, changes, { returnDocument: 'after', runValidators: true });
   if (!item) throw fail(404, 'Testimonial not found'); res.json(item);
 });
 app.delete('/api/admin/testimonials/:id', sameOrigin, async (req, res) => {

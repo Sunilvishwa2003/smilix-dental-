@@ -38,3 +38,13 @@ Fifteen GLBs total 3.16 MB; the largest is 570 KB. Fifteen WebP fallbacks total 
 5. Run keyboard/focus, screen reader, contrast and failure-state audits. Verify the no-WebGL fallback separately from reduced motion.
 
 Feature-level evidence/statuses are in `MASTER_FEATURE_CHECKLIST.md` under PUB, 3D and OPS IDs.
+
+## Interaction follow-up — 13 December 2026
+
+An isolated local Playwright pass tested all eight treatment routes. Each first interactive model rendered a canvas, exposed three accessible part buttons, and responded to hotspot selection, rotation pause/resume, zoom and reset. Network requests for the mapped GLB assets returned HTTP 200. With animation paused, a desktop drag on the root-canal canvas changed the rendered pixels.
+
+Reduced-motion behavior was retested at a simulated 390×844 touch viewport. The root-canal scene used its static WebP with no canvas; selecting a labeled hotspot updated a live description, zoom changed scale, and reset restored the image and cleared selection. Appointment links remained available and the page did not overflow. The fallback controls avoid reintroducing rotation in reduced-motion mode.
+
+The authenticated admin matrix with 48 synthetic appointment fixtures exposed a 4px overflow at 320px: the treatment filter select widened to the long option label. Adding `min-width:0; max-width:100%` to admin filter inputs/selects fixed it. After the fix, admin document width stayed within viewport width at 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels; search, pagination and dialog focus return passed at 320px. This remains simulated browser evidence. Dynamic clinician detail, all CMS editor states at each width, physical hardware/GPU, forced WebGL failure and manual screen-reader/contrast checks remain open.
+
+Selected browser contrast measurements found `--muted` text at 4.16:1 and section-counter text at 2.67:1 on the pale teal section surface. Updated both to `#586f7c`. Measured rendered pairs afterward included home intro 5.11:1, treatment-card copy 5.28:1, about hero copy 4.80:1, footer copy 8.12:1, and the large CTA accent 4.50:1. The hero uses a photographic gradient, so this sampling does not certify its every pixel; run a full contrast tool/manual review when one is available.

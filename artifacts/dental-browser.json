@@ -1,0 +1,262 @@
+[
+  {
+    "route": "",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "hero": "http://127.0.0.1:3198/assets/models/hero-tooth-wide.webp",
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "dental-implants",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "images": [
+      [
+        "dental-implant.webp",
+        1024,
+        500
+      ],
+      [
+        "complete-denture.webp",
+        1024,
+        500
+      ]
+    ],
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "root-canal",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "images": [
+      [
+        "tooth-anatomy.webp",
+        1024,
+        500
+      ],
+      [
+        "laser-equipment.webp",
+        1024,
+        500
+      ]
+    ],
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "braces-aligners",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "images": [
+      [
+        "dental-braces.webp",
+        1024,
+        500
+      ],
+      [
+        "clear-aligner.webp",
+        1024,
+        500
+      ]
+    ],
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "teeth-whitening",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "images": [
+      [
+        "teeth-whitening.webp",
+        1024,
+        500
+      ],
+      [
+        "scaling-instruments.webp",
+        1024,
+        500
+      ]
+    ],
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "smile-makeover",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "images": [
+      [
+        "crowns-bridges.webp",
+        1024,
+        500
+      ]
+    ],
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "cosmetic-dentistry",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "images": [
+      [
+        "tooth-filling.webp",
+        1024,
+        500
+      ]
+    ],
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "kids-dentistry",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "images": [
+      [
+        "pediatric-anatomy.webp",
+        1024,
+        500
+      ],
+      [
+        "dental-chair.webp",
+        1024,
+        500
+      ]
+    ],
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "tooth-extraction",
+    "reduced": true,
+    "glbs": [],
+    "errors": [],
+    "images": [
+      [
+        "tooth-extraction.webp",
+        1024,
+        500
+      ],
+      [
+        "exam-instruments.webp",
+        1024,
+        500
+      ]
+    ],
+    "canvasCount": 0,
+    "overflow": false
+  },
+  {
+    "route": "",
+    "reduced": false,
+    "glbs": [
+      [
+        "hero-tooth.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "heroMoved": true,
+    "overflow": false
+  },
+  {
+    "route": "dental-implants",
+    "reduced": false,
+    "glbs": [],
+    "errors": [
+      "locator.scrollIntoViewIfNeeded: Element is not attached to the DOM\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - re"
+    ]
+  },
+  {
+    "route": "root-canal",
+    "reduced": false,
+    "glbs": [],
+    "errors": [
+      "locator.scrollIntoViewIfNeeded: Element is not attached to the DOM\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - re"
+    ]
+  },
+  {
+    "route": "braces-aligners",
+    "reduced": false,
+    "glbs": [
+      [
+        "dental-braces.glb",
+        200
+      ],
+      [
+        "clear-aligner.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvasCount": 2,
+    "overflow": false
+  },
+  {
+    "route": "teeth-whitening",
+    "reduced": false,
+    "glbs": [
+      [
+        "teeth-whitening.glb",
+        200
+      ],
+      [
+        "scaling-instruments.glb",
+        200
+      ]
+    ],
+    "errors": [],
+    "canvasCount": 2,
+    "overflow": false
+  },
+  {
+    "route": "smile-makeover",
+    "reduced": false,
+    "glbs": [],
+    "errors": [
+      "locator.scrollIntoViewIfNeeded: Element is not attached to the DOM\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+    ]
+  },
+  {
+    "route": "cosmetic-dentistry",
+    "reduced": false,
+    "glbs": [],
+    "errors": [
+      "locator.scrollIntoViewIfNeeded: Element is not attached to the DOM\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - re"
+    ]
+  },
+  {
+    "route": "kids-dentistry",
+    "reduced": false,
+    "glbs": [],
+    "errors": [
+      "locator.scrollIntoViewIfNeeded: Element is not attached to the DOM\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+    ]
+  },
+  {
+    "route": "tooth-extraction",
+    "reduced": false,
+    "glbs": [],
+    "errors": [
+      "locator.scrollIntoViewIfNeeded: Element is not attached to the DOM\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+    ]
+  },
+  {
+    "mobileHero": "http://127.0.0.1:3198/assets/models/hero-tooth.webp",
+    "overflow": false,
+    "background": "url(\"/assets/smilix-hero-banner.webp\")",
+    "width": 287.8125
+  }
+]
