@@ -1,5 +1,6 @@
 node_modules
 .next
+apps/web/.next-asset-check/
 dist
 .env
 .env.local

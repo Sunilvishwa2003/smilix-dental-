@@ -99,7 +99,7 @@ app.get('/api/clinic-settings', async (_req, res) => {
   res.json(settings || {});
 });
 app.get('/api/site-settings', async (_req, res) => {
-  const settings = await SiteSettings.findOne({ key: 'site', approved: true }).select('heroImage mobileHeroImage seoTitle seoDescription -_id').lean();
+  const settings = await SiteSettings.findOne({ key: 'site', approved: true }).select('heroImage mobileHeroImage seoTitle seoDescription mission vision -_id').lean();
   res.json(settings || {});
 });
 app.get('/api/gallery', async (_req, res) => res.json(await Gallery.find({ approved: true }).select('title category image').lean()));
@@ -276,7 +276,7 @@ app.delete('/api/admin/doctors/:id', sameOrigin, async (req, res) => {
 const settingsEdit = z.object({ address: z.string().trim().max(300).optional(), phone: z.string().trim().max(30).optional(), email: z.email().or(z.literal('')).optional(), whatsapp: optionalHttpsUrl, openingHours: z.string().trim().max(300).optional(), mapUrl: optionalHttpsUrl, availableDays: z.array(z.number().int().min(0).max(6)).max(7).optional(), slots: z.array(z.string().regex(/^\d{2}:\d{2}$/)).max(48).optional(), approved: z.boolean().optional() });
 app.get('/api/admin/clinic-settings', async (_req, res) => res.json(await ClinicSettings.findOne({ key: 'clinic' }).lean() || {}));
 app.patch('/api/admin/clinic-settings', sameOrigin, async (req, res) => res.json(await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: parse(settingsEdit, req.body) }, { upsert: true, returnDocument: 'after', runValidators: true })));
-const siteSettingsEdit = z.object({ heroImage: optionalLocalAsset, mobileHeroImage: optionalLocalAsset, seoTitle: z.string().trim().max(100).optional(), seoDescription: z.string().trim().max(300).optional(), approved: z.boolean().optional() });
+const siteSettingsEdit = z.object({ heroImage: optionalLocalAsset, mobileHeroImage: optionalLocalAsset, seoTitle: z.string().trim().max(100).optional(), seoDescription: z.string().trim().max(300).optional(), mission: z.string().trim().max(1000).optional(), vision: z.string().trim().max(1000).optional(), approved: z.boolean().optional() });
 app.get('/api/admin/site-settings', async (_req, res) => res.json(await SiteSettings.findOne({ key: 'site' }).lean() || {}));
 app.patch('/api/admin/site-settings', sameOrigin, async (req, res) => res.json(await SiteSettings.findOneAndUpdate({ key: 'site' }, { $set: parse(siteSettingsEdit, req.body) }, { upsert: true, returnDocument: 'after', runValidators: true })));
 app.get('/api/admin/contact', async (_req, res) => res.json(await ContactEnquiry.find().sort({ createdAt: -1 }).limit(100).lean()));

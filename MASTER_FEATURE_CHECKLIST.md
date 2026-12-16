@@ -1,13 +1,13 @@
 | OPS-03 | Full seven-width route matrix | PARTIAL | Playwright checked 16 public templates at all seven widths (112 navigations) and authenticated admin with 48 fixtures at all seven widths; search/pagination/details passed at 320px after filter overflow fix | Dynamic clinician detail, other admin/editor states and real-device checks remain | P1 |
 
-**Audit date:** 13 December 2026. **Status key:** VERIFIED = directly exercised with passing evidence; PARTIAL = implementation exists but incomplete or verification is incomplete; NOT IMPLEMENTED = requirement absent; BLOCKED = client approval, credentials, external service, or unavailable tool is required. Completion counts VERIFIED only. The retained 93-item baseline is now **67/93 (72.0%)**. In the latest local browser batch, 3D-07 and 3D-11 passed their recorded interaction and motion criteria; OPS-08 remains verified, while OPS-05 and OPS-06 remain PARTIAL.
+**Audit date:** 15 December 2026. **Status key:** VERIFIED = directly exercised with passing evidence; PARTIAL = implementation exists but incomplete or verification is incomplete; NOT IMPLEMENTED = requirement absent; BLOCKED = client approval, credentials, external service, or unavailable tool is required. Completion counts VERIFIED only. The retained 93-item baseline is now **68/93 (73.1%)**. In the latest local browser batch, 3D-07 and 3D-11 passed their recorded interaction and motion criteria; OPS-08 remains verified, while OPS-05 and OPS-06 remain PARTIAL.
 
 ## Public pages and content (20/28 verified)
 
 | ID | Feature | Status | Testing / evidence | Issue / required improvement | Priority |
 |---|---|---|---|---|---|
 | PUB-01 | Home route | VERIFIED | Playwright route/title | Content checklist below remains incomplete | P2 |
-| PUB-02 | About route | VERIFIED | Playwright route/title | Approved clinic details withheld | P2 |
+| PUB-02 | About route | VERIFIED | About page rebuilt and rendered at 320, 390, 768, 1024 and 1440 px; sections, image decode and appointment CTA checked in Playwright; desktop/mobile screenshots saved | Approved clinic/facility photograph, doctor records and mission/vision publication await approval | P2 |
 | PUB-03 | Treatment listing route | VERIFIED | Playwright route/title | Verify content completeness and medical review | P2 |
 | PUB-04 | Dental implants detail route | VERIFIED | Playwright route/title | Shared generic molar art | P2 |
 | PUB-05 | Root canal detail route | VERIFIED | Playwright route/title | Shared generic molar art | P2 |
@@ -24,9 +24,9 @@
 | PUB-16 | Contact route | VERIFIED | Playwright route and API integration | Public contact details remain withheld | P1 |
 | PUB-17 | Privacy notice route | VERIFIED | Playwright route/title; consent link exists | Client/legal review still required | P1 |
 | PUB-18 | Home introduction | PARTIAL | Home visual review | Extend approved hospital introduction | P2 |
-| PUB-19 | Featured treatment content | PARTIAL | Home treatment section exists | Replace generic glyph cards with approved art | P2 |
+| PUB-19 | Featured treatment content | VERIFIED | Shared image-only cards checked on Home and Treatments at 320, 390, 768, 1024 and 1440 px; eight manifest-mapped 1024×1024 WebPs decoded, no View 3D control present, all links reached their expected detail page | Educational assets remain draft until clinical/client review; approved CMS image overrides are retained by the component | P2 |
 | PUB-20 | Doctor introduction on home/about | BLOCKED | Directory is gated | Requires approved identities, qualifications and copy | P2 |
-| PUB-21 | Facilities and technology content | PARTIAL | About route exists | Facility specifics need approved material | P2 |
+| PUB-21 | Facilities and technology content | PARTIAL | About now includes a responsive facilities section and seven linked service groups; API filters photos to approved facility/clinic categories | No approved facility photos or verified descriptions exist; no unsupported equipment claims added | P2 |
 | PUB-22 | Before/after gallery | VERIFIED | Added an accessible range-based shade comparison using the project's generated dental illustration. Playwright confirmed keyboard ArrowRight changes the value, a `hasTouch` mobile context tap changes it from 50 to 79 at 390×844, and no overflow occurs across the seven tested widths. Labels and copy explicitly say the comparison is illustrative, not a patient result. | Use only real before/after images after rights, patient consent and clinical review; the current synthetic asset is not a treatment outcome | P2 |
 | PUB-23 | Verified testimonials | BLOCKED | No approved testimonials | Client must provide verified content/permissions | P2 |
 | PUB-24 | Opening hours and emergency contact | BLOCKED | Gated public settings return empty | Client approval required; no invented values | P1 |

@@ -1,7 +1,7 @@
 export const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 export type Treatment = { _id: string; slug: string; name: string; summary: string; description?: string; image?: string; modelAsset?: string; benefits?: string[]; process?: string[]; faqs?: {question:string;answer:string}[] };
-export type Doctor = { _id: string; name: string; qualification?: string; experience?: string; specialization?: string; availability?: string[]; sample?: boolean };
-export type PublicSiteSettings = { heroImage?: string; mobileHeroImage?: string; seoTitle?: string; seoDescription?: string };
+export type Doctor = { _id: string; name: string; qualification?: string; experience?: string; specialization?: string; availability?: string[]; image?: string; sample?: boolean };
+export type PublicSiteSettings = { heroImage?: string; mobileHeroImage?: string; seoTitle?: string; seoDescription?: string; mission?: string; vision?: string };
 export async function getPublic<T>(path: string, fallback: T): Promise<T> {
   // CMS publication and approval changes must take effect immediately, including
   // unpublishing content that should no longer be public.

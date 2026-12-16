@@ -35,6 +35,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next-media-compat/types/**/*.ts",
+    ".next-media-compat/dev/types/**/*.ts",
     ".next-media-compat/dev/types/**/*.ts"
   ],
   "exclude": [

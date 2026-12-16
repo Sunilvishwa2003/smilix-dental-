@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { API, type Doctor, type Treatment } from '../lib';
 type Data={treatment:string;doctor:string;date:string;time:string;patientName:string;phone:string;email:string;message:string};
-export default function BookingForm({treatments,doctors,initialTreatment='',initialDate='',initialTime=''}:{treatments:Treatment[];doctors:Doctor[];initialTreatment?:string;initialDate?:string;initialTime?:string}){
-  const [step,setStep]=useState(0),[consent,setConsent]=useState(false),[data,setData]=useState<Data>({treatment:initialTreatment,doctor:'',date:initialDate,time:initialTime,patientName:'',phone:'',email:'',message:''});
+export default function BookingForm({treatments,doctors,initialTreatment='',initialDoctor='',initialDate='',initialTime=''}:{treatments:Treatment[];doctors:Doctor[];initialTreatment?:string;initialDoctor?:string;initialDate?:string;initialTime?:string}){
+  const [step,setStep]=useState(0),[consent,setConsent]=useState(false),[data,setData]=useState<Data>({treatment:initialTreatment,doctor:initialDoctor,date:initialDate,time:initialTime,patientName:'',phone:'',email:'',message:''});
   const [slots,setSlots]=useState<string[]>([]),[scheduleApproved,setScheduleApproved]=useState(true),[loading,setLoading]=useState(false),[error,setError]=useState(''),[availabilityError,setAvailabilityError]=useState(false),[availabilityRetry,setAvailabilityRetry]=useState(0),[result,setResult]=useState<{reference:string;date:string;time:string}|null>(null);
   const [touched,setTouched]=useState<Record<string,boolean>>({});
   const headingRef=useRef<HTMLHeadingElement>(null),previousStep=useRef(step);
