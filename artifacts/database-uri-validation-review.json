@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "deployedCommit": "45fa509513623e0b5251b77546ae5581deb58db4",
+  "currentDatabaseUriMatchesDeployed": true,
+  "deployedSrvImplicitTls": "PASS",
+  "deployedMissingDatabaseRejection": "PASS",
+  "validationDefectConfirmed": false,
+  "productionGuardModified": false,
+  "localConfigurationOnly": {
+    "srv": true,
+    "explicitDatabasePresent": false,
+    "productionValidation": "Production MONGODB_URI requires a separate non-local database with verified TLS"
+  },
+  "renderEnvironmentInspected": false,
+  "networkConnectionsMade": 0
+}

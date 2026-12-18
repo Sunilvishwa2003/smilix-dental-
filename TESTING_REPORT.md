@@ -1,5 +1,13 @@
 # Testing report
 
+## Deployed databaseUri validation review — 18 December 2026
+
+Inspected config.ts using git show at 45fa509513623e0b5251b77546ae5581deb58db4. Current databaseUri function matches that revision. Executed its transpiled function without network access: valid synthetic SRV URI with explicit smilix_internship database and implicit TLS passes; missing database produces the exact reported isolation/TLS error. No implicit-SRV-TLS validation defect confirmed, so production config.ts is unchanged.
+
+Exact error branches in production: any host matching localhost/subdomain.localhost, normalized 127.* IPv4, 0.0.0.0, IPv6 :: or ::1, or ::ffff: prefix; empty decoded database path; database matching /^(admin|local|test)$|development|(^|[_-])(demo|test|qa)([_-]|$)/i; or the URI query matching disabled tls/ssl, enabled tlsInsecure/tlsAllowInvalidCertificates/tlsAllowInvalidHostnames, or disabled sslValidate. Standard mongodb without explicit tls=true/ssl=true throws a different error. Invalid scheme, missing URI and malformed host/database also have distinct errors.
+
+Focused regression file database-uri.test.ts adds 4 tests spanning allowed SRV implicit TLS, exact rejection branches, standard TLS and distinct errors. API suite: 23 passed, 0 failed. API typecheck and build passed. Local secret-safe metadata check: SRV=true, explicit database=false; reproduces the deployed guard failure. Render environment itself was not inspected, and no credentials/full URI were printed. Correct Render MONGODB_URI by inserting /smilix_internship after the actual Atlas hostname and before any query; retain encoded credentials, verified TLS and NODE_ENV=production. No live data read/write, deployment, credential rotation or preview changes. Evidence: artifacts/database-uri-validation-review.json. Checklist remains 69 VERIFIED / 13 PARTIAL / 11 BLOCKED.
+
 ## Reported Render build failure — 18 December 2026
 
 User-supplied hosted log for commit f012672e6b7ff2476911a4095560b6fe954dab09: API TypeScript build passed, then root `npm run build` also invoked Next.js and failed on missing production NEXT_PUBLIC_API_URL. The Render service used `npm install && npm run build`, which differs from the existing API-only render.yaml. This is a hosted build-command mismatch; API health/database connectivity were not reached or verified by that log.
