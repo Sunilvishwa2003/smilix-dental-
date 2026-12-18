@@ -1,5 +1,27 @@
 # Testing report
 
+## Homepage molar and hero — 2026-12-18
+
+- PASS — Blender 5.0.1 re-imported the rebuilt hero GLB as one mesh with finite unit normals. See artifacts/dental_asset_reimport_report.json. Regenerated both WebP sizes.
+- PASS — Playwright with local Chrome at 320, 390, 768, 1024 and 1440 px. Document width matched each viewport. No console or page errors observed. Hero links pointed to /appointment and /treatments. The 768 and 1440 views mounted WebGL, mobile loaded the square render and reduced motion at 1024 loaded the wide render. Screenshots in artifacts/smile-{width}.jpg.
+- PASS — Web typecheck and scripts/production-config-check.mjs including the production web build.
+- Client and clinical review pending. No deployment or change to approval status.
+
+## Smilix website import into Atlas
+
+The dedicated smilix_internship database had zero records in the six content collections and no administrators. The importer in scripts/import-smilix-site.mjs passed --verify-local on a disposable database (removed), then --dry-run and --apply against Atlas. Run with node --import tsx after building the API. Readback confirmed 57 private records and a repeat comparison found zero pending inserts. Existing matching records are skipped. No admin, patient, enquiry, review or booking records were added.
+
+| Collection | Drafts | Basis |
+|---|---:|---|
+| Treatments | 13 | Existing image-based educational guides mapped to the service menu and specialities. The site lists braces and aligners separately. The app combines them and retains its smile makeover guide. Clinical review pending. |
+| Doctors | 7 | https://smilix.in/our-dentist/ including the clinical director. No invented availability or credentials. |
+| Site content | 16 | One founder, five journey steps from prior supplied material and ten titles with MP4 links from https://smilix.in/video-gallery/ in page order. |
+| Gallery | 19 | Five source references from https://smilix.in/smile-gallery/ and fourteen local educational illustrations. Review captions and permissions before publication. |
+| Site settings | 1 | About summary in SEO description based on https://smilix.in/about-us/ and proposed mission and vision. The About introduction remains static. |
+| Clinic settings | 1 | Private contact drafts from https://smilix.in/contact-us/ and supplied references. No schedule approved. |
+
+All fifteen remote media HEAD requests returned 200 with expected MIME types. Playback, editorial pairing and permissions remain for review. Local asset paths exist. Render health returned 200 ok and the six public content endpoints returned 200 with empty arrays or objects. No public activation. Hosted admin review requires first administrator setup.
+
 ## Deployed databaseUri validation review — 18 December 2026
 
 Inspected config.ts using git show at 45fa509513623e0b5251b77546ae5581deb58db4. Current databaseUri function matches that revision. Executed its transpiled function without network access: valid synthetic SRV URI with explicit smilix_internship database and implicit TLS passes; missing database produces the exact reported isolation/TLS error. No implicit-SRV-TLS validation defect confirmed, so production config.ts is unchanged.

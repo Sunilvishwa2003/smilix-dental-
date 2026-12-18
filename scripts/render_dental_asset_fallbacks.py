@@ -54,14 +54,26 @@ for collection_name, basename in ASSETS:
         coords.extend(obj.matrix_world @ Vector(corner) for corner in obj.bound_box)
     if not coords:
         raise RuntimeError("Empty asset collection: " + collection_name)
-    inv = rotation.inverted()
+    camera.rotation_euler = rotation.to_euler()
+    if basename == "hero-tooth":
+        camera.rotation_euler = (1.25, 0, .16)
+        coords = [obj.matrix_world @ v.co for obj in target.all_objects if obj.type == 'MESH' for v in obj.data.vertices]
+    view_direction = camera.rotation_euler.to_matrix() @ Vector((0,0,1))
+    inv = camera.rotation_euler.to_matrix().inverted()
     projected = [inv @ point for point in coords]
     projected_center = Vector((
         (min(p.x for p in projected) + max(p.x for p in projected)) / 2,
         (min(p.y for p in projected) + max(p.y for p in projected)) / 2,
         (min(p.z for p in projected) + max(p.z for p in projected)) / 2,
     ))
-    center = rotation @ projected_center
+    center = camera.rotation_euler.to_matrix() @ projected_center
+    if basename == "hero-tooth":
+        bpy.ops.object.light_add(type='AREA', location=center + Vector((-1,-4,-2)))
+        fill = bpy.context.object
+        fill.rotation_euler = (center - fill.location).to_track_quat('-Z', 'Y').to_euler()
+        fill.data.energy = 280
+        fill.data.size = 5
+        fill.data.color = (.85, .96, 1)
     projected = [p - projected_center for p in projected]
     span_x = max(p.x for p in projected) - min(p.x for p in projected)
     span_y = max(p.y for p in projected) - min(p.y for p in projected)
@@ -81,6 +93,7 @@ for collection_name, basename in ASSETS:
         scene.render.filepath = os.path.join(OUT, "hero-tooth-wide.webp")
         bpy.ops.render.render(write_still=True)
         print("DENTAL_FALLBACK_RENDER", "hero-tooth-wide", scene.render.filepath, 1600, 900)
+        bpy.data.objects.remove(fill, do_unlink=True)
         scene.render.resolution_x = 1024
         scene.render.resolution_y = 1024
 

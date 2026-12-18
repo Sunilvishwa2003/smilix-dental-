@@ -1,5 +1,9 @@
 # Master feature checklist
 
+Homepage hero refreshed and checked at five widths on 2026-12-18. See the molar section in TESTING_REPORT.md. Clinical and client review remain pending. No status changes.
+
+Atlas content import verified in TESTING_REPORT.md. The 57 unpublished records await review. Hosted administrator setup, clinical and client approvals remain open. No requirement status changed.
+
 Vercel Services configuration prepared for review; see VERCEL_SERVICES_GUIDE.md and latest TESTING_REPORT.md. No statuses promoted: local CLI blocked by Windows symlink permission; hosted routing/bindings and owner confirmation pending. Totals remain 69 VERIFIED / 13 PARTIAL / 11 BLOCKED.
 
 Current deployment budget is INR 0 internship demo only: FREE_DEPLOYMENT_GUIDE.md supersedes paid staging. Free-only config, no queued email, first-party gateway and loss-safe retries are locally tested. Original production counts remain 69 VERIFIED / 13 PARTIAL / 11 BLOCKED / 0 NOT STARTED; paid worker/email requirements are not demo prerequisites or automatically verified.

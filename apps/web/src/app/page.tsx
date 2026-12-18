@@ -21,13 +21,27 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const treatments = await getPublic<Treatment[]>('/api/treatments',sampleTreatments);
   const testimonials = await getPublic<{_id:string;quote:string;attribution:string}[]>('/api/testimonials',[]);
-  const siteSettings = await getPublic<PublicSiteSettings>('/api/site-settings',{ heroImage:'/assets/smilix-hero-banner.webp' });
+  const siteSettings = await getPublic<PublicSiteSettings>('/api/site-settings',{});
   const heroStyle = {
-    '--hero-image':`url("${siteSettings.heroImage||'/assets/smilix-hero-banner.webp'}")`,
-    '--hero-image-mobile':siteSettings.mobileHeroImage?`url("${siteSettings.mobileHeroImage}")`:undefined,
+    '--hero-image':siteSettings.heroImage && siteSettings.heroImage !== '/assets/smilix-hero-banner.webp' ?`url("${siteSettings.heroImage}")`:undefined,
+    '--hero-image-mobile':siteSettings.mobileHeroImage && siteSettings.mobileHeroImage !== '/assets/smilix-hero-banner.webp' ?`url("${siteSettings.mobileHeroImage}")`:undefined,
   } as CSSProperties;
   return <><PublicDataNotice paths={['/api/site-settings', '/api/treatments', '/api/doctors', '/api/site-content', '/api/testimonials']} href="/"/>
-    <section className="hero" style={heroStyle}><div className="hero-copy"><div className="eyebrow"><span className="pulse"/> A NEW STANDARD OF DENTAL CARE</div><h1>Feel good<br/>about your <em>smile.</em></h1><p>Modern dentistry with a personal touch. Explore expert-led care in a space designed to put you at ease.</p><div className="hero-actions"><Link className="button" href="/appointment">Book an appointment <ArrowRight size={18}/></Link><Link className="text-link" href="/treatments">Explore treatments <ArrowRight size={18}/></Link></div><div className="hero-note"><span className="note-star">✳</span><span>Care begins with a conversation.<small>Thoughtful care, centered on you</small></span></div></div><div className="hero-visual"><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><ToothScene/><div className="scene-label label-top"><span>01 / THE ART OF CARE</span><strong>Every smile has a story.</strong></div><div className="scene-label label-bottom"><span>DENTAL MODEL</span><strong>Drag when interactive ↗</strong></div></div><div className="hero-side">SMILIX · DENTAL</div></section>
+    <section className="smile-hero" style={heroStyle} aria-labelledby="smile-heading">
+      <div className="smile-copy">
+        <div className="smile-eyebrow">Smilix Dental Hospital</div>
+        <h1 id="smile-heading">Feel good <br/>about your <br/><em>smile.</em></h1>
+        <p>From your first check-up to a new smile, we?ll walk you through your options and plan your care together.</p>
+        <div className="smile-actions">
+          <Link className="button" href="/appointment">Book an appointment <ArrowRight size={18}/></Link>
+          <Link className="text-link" href="/treatments">Explore treatments <ArrowRight size={17}/></Link>
+        </div>
+      </div>
+      <div className="smile-art">
+        <div className="smile-halo" aria-hidden="true"><i/><i/></div>
+        <ToothScene/>
+      </div>
+    </section>
     <BookingPreview treatments={treatments}/>
     <section className="intro section"><div className="section-kicker">WELCOME TO SMILIX <span>01 / 05</span></div><div className="intro-grid"><h2>Care that sees<br/><em>the whole you.</em></h2><div><p>We believe dental care should feel clear, calm and personal. From the first conversation to follow-up care, every step is shaped around your needs.</p><Link className="text-link" href="/about">Discover our approach <ArrowRight size={18}/></Link></div></div><div className="value-row"><div><HeartPulse/><strong>Person-first care</strong><span>Time to listen and explain.</span></div><div><ShieldCheck/><strong>Thoughtful planning</strong><span>Clear options at every step.</span></div><div><Sparkles/><strong>Modern techniques</strong><span>Contemporary tools and methods.</span></div></div></section>
     <section className="treatments-section section"><div className="section-kicker">WHAT WE DO <span>02 / 05</span></div><div className="section-heading"><h2>Care for every<br/><em>kind of smile.</em></h2><Link href="/treatments" className="text-link">All treatments <ArrowRight size={18}/></Link></div><TreatmentCards items={treatments}/></section>

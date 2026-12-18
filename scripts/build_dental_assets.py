@@ -165,28 +165,31 @@ def arch_points(count=10, spacing=.34, y_scale=.13):
         points.append((x,abs(x)**1.7*y_scale))
     return points
 
-# 01 — standalone hero molar: anatomically recognizable crown, three tapered roots.
+# 01 — standalone hero molar: anatomically recognizable crown, two tapered roots.
 hero=collection('01 | Hero porcelain tooth')
 def hero_molar(col):
     # Rounded rectangular crown. Concentric rings continue across the chewing
     # surface so the four cusps and the grooves between them form one mesh.
     vertices, faces = [], []
-    count = 80
-    rings = [(0.12,-.29),(.62,-.23),(.77,-.09),(.83,.08),
-             (.94,.27),(1,.48),(1,.64),(.97,.74)]
-    rings += [(r/32,.75) for r in range(30,0,-1)]
+    count = 128
+    rings = [(.12,-.32),(.52,-.29),(.73,-.19),(.81,-.05),
+             (.88,.12),(.98,.39),(1,.60),(.98,.76),(.92,.88)]
+    rings += [(r/48,.90) for r in range(43,0,-1)]
     for radius, height in rings:
         for k in range(count):
             angle = math.tau*k/count
             u,v = math.cos(angle),math.sin(angle)
-            x = radius*.90*math.copysign(abs(u)**.70,u)
-            y = radius*.78*math.copysign(abs(v)**.74,v)
-            z = height
-            if height >= .64:
-                relief = sum(h*math.exp(-((x-cx)/.34)**2-((y-cy)/.32)**2)
-                             for cx,cy,h in [(-.44,-.36,.38),(.43,-.34,.33),
-                                             (-.40,.34,.32),(.41,.32,.28)])
-                z += relief - .035*math.exp(-((x-.06*math.sin(5*y))/.10)**2)
+            x = radius*.99*math.copysign(abs(u)**.76,u)
+            y = radius*.80*math.copysign(abs(v)**.80,v)
+            # A shallow buccal groove continues down from the central fissure.
+            groove=math.exp(-((x+.06*math.sin(4*y))/.13)**2)
+            blend=max(0,min(1,(height-.20)/.69))
+            y *= 1-.095*groove*blend
+            x *= 1-.035*blend*math.exp(-(y/.17)**2)
+            relief=sum(h*math.exp(-((x-cx)/.39)**2-((y-cy)/.34)**2)
+                       for cx,cy,h in [(-.51,-.42,.34),(.49,-.40,.29),
+                                       (-.49,.40,.31),(.47,.38,.25)])
+            z=height+blend*(relief-.085*groove-.055*math.exp(-((y+.04*math.sin(7*x))/.085)**2))
             vertices.append((x,y,z))
     for j in range(len(rings)-1):
         for k in range(count):
@@ -199,29 +202,36 @@ def hero_molar(col):
     obj=bpy.data.objects.new('Hero molar',mesh)
     col.objects.link(obj)
     # Merge curved, divergent roots at the cervical neck to avoid visible seams.
-    for x,y,depth,flare in [(-.34,-.20,1.33,-.28),(.38,-.18,1.16,.24),(.01,.32,1.23,-.08)]:
+    for side,depth in [(-1,1.57),(1,1.45)]:
         profile=[]
-        for k in range(25):
-            t=k/24
-            width=.40*(1-t)**.66+.015
-            profile.append((.16-depth*t,width,width*.87,
-                            x+flare*t+.055*math.sin(math.pi*t),y*(1+.75*t)))
-        loft('Molar root',list(reversed(profile)),porcelain,col,segments=32)
+        for k in range(49):
+            t=k/48
+            width=.46*(1-t**1.45)**.56+.012
+            center=side*(.35+.37*t+.045*math.sin(math.pi*t))+.07*t*t
+            profile.append((.17-depth*t,width,width*1.33,center,.08*math.sin(4*t+side)))
+        root=loft('Molar root',list(reversed(profile)),porcelain,col,segments=48)
+        # Close both ends before voxel union so the tips stay rounded.
+        import bmesh
+        bm=bmesh.new()
+        bm.from_mesh(root.data)
+        bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary])
+        bm.to_mesh(root.data)
+        bm.free()
     bpy.ops.object.select_all(action='DESELECT')
     for part in col.objects: part.select_set(True)
     bpy.context.view_layer.objects.active=obj
     bpy.ops.object.join()
-    obj.data.remesh_voxel_size=.029
+    obj.data.remesh_voxel_size=.021
     bpy.ops.object.voxel_remesh()
     smooth=obj.modifiers.new('Blend root junctions','SMOOTH')
     smooth.factor=.75
-    smooth.iterations=7
+    smooth.iterations=12
     bpy.ops.object.modifier_apply(modifier=smooth.name)
     simplify=obj.modifiers.new('Web mesh','DECIMATE')
-    simplify.ratio=.20
+    simplify.ratio=.16
     bpy.ops.object.modifier_apply(modifier=simplify.name)
     obj.data.materials.clear()
-    enamel=mat('Hero | warm ivory enamel',(.94,.88,.76),roughness=.27,coat=.26)
+    enamel=mat('Hero | warm ivory enamel',(.93,.96,1),roughness=.31,coat=.20)
     obj.data.materials.append(enamel)
     for face in obj.data.polygons: face.use_smooth=True
 hero_molar(hero)

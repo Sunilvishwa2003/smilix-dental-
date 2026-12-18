@@ -11,13 +11,13 @@
       "page": "Homepage hero",
       "replaces": "hero-tooth.glb + hero-tooth.webp (already mapped)",
       "parts": [
-        "Hero molar (single continuous crown and three roots)"
+        "Hero molar (four rounded cusps and two curved roots)"
       ],
       "animationClips": [],
       "notes": "Gentle float/rotation is implemented in the website viewer, not embedded in the GLB.",
-      "modelBytes": 150712,
-      "fallbackBytes": 19748,
-      "wideHeroBytes": 19110,
+      "modelBytes": 291452,
+      "fallbackBytes": 21444,
+      "wideHeroBytes": 20906,
       "collection": "01 | Hero porcelain tooth",
       "reviewStatus": "Draft; clinical/client review required",
       "reimportStatus": "Imported in clean Blender 5.0.1 scene; finite unit normals passed.",
@@ -30,7 +30,7 @@
         900
       ],
       "verifiedRoute": "/",
-      "browserCheck": "Revised molar loaded in the desktop homepage viewer (HTTP 200). Screenshot: artifacts/hero-molar-site.png. Square and wide renders regenerated."
+      "browserCheck": "Homepage desktop and mobile screenshots: artifacts/smile-1440.jpg and artifacts/smile-390.jpg."
     },
     {
       "id": "dental-implant",
