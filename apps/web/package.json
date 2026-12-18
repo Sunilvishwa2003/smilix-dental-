@@ -1,1 +1,29 @@
-{"name":"@smilix/web","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","typecheck":"tsc --noEmit"},"dependencies":{"@react-three/fiber":"^9.4.0","next":"^16.0.8","react":"^19.2.1","react-dom":"^19.2.1","three":"^0.181.2","lucide-react":"^0.560.0"},"devDependencies":{"@types/node":"^24.10.1","@types/react":"^19.2.7","@types/react-dom":"^19.2.3","@types/three":"^0.181.0","typescript":"^5.9.3"}}
+{
+  "name": "@smilix/web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test public-config.test.mjs security-policy.test.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.4.0",
+    "next": "^16.0.8",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "three": "^0.181.2",
+    "lucide-react": "^0.560.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.181.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

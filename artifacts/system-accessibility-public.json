@@ -1,0 +1,208 @@
+[
+  {
+    "scope": "/",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 18
+      },
+      {
+        "id": "video-caption",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "scope": "/about",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "scope": "/treatments",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/treatments/dental-implants",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/treatments/root-canal",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/treatments/teeth-whitening",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/treatments/braces-aligners",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/treatments/smile-makeover",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/treatments/kids-dentistry",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/treatments/cosmetic-dentistry",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/treatments/tooth-extraction",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/doctors",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 7
+      }
+    ]
+  },
+  {
+    "scope": "/doctors/6b23e3d0fe280d3e8b2885f4",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "scope": "/gallery",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 4
+      },
+      {
+        "id": "video-caption",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "scope": "/appointment",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/contact",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "scope": "/privacy",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "scope": "/not-a-page",
+    "version": "4.10.3",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "count": 2
+      }
+    ]
+  }
+]

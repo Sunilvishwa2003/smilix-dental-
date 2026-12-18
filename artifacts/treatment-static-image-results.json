@@ -1,0 +1,595 @@
+{
+  "rows": [
+    {
+      "slug": "dental-implants",
+      "width": 320,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-implant.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "dental-implants",
+      "width": 390,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-implant.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "dental-implants",
+      "width": 768,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-implant.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "dental-implants",
+      "width": 1024,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-implant.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "dental-implants",
+      "width": 1440,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-implant.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "root-canal",
+      "width": 320,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "root-canal",
+      "width": 390,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "root-canal",
+      "width": 768,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "root-canal",
+      "width": 1024,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "root-canal",
+      "width": 1440,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "teeth-whitening",
+      "width": 320,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/teeth-whitening.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "teeth-whitening",
+      "width": 390,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/teeth-whitening.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "teeth-whitening",
+      "width": 768,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/teeth-whitening.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "teeth-whitening",
+      "width": 1024,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/teeth-whitening.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "teeth-whitening",
+      "width": 1440,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/teeth-whitening.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "braces-aligners",
+      "width": 320,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-braces.webp",
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/models/clear-aligner.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "braces-aligners",
+      "width": 390,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-braces.webp",
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/models/clear-aligner.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "braces-aligners",
+      "width": 768,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-braces.webp",
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/models/clear-aligner.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "braces-aligners",
+      "width": 1024,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-braces.webp",
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/models/clear-aligner.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "braces-aligners",
+      "width": 1440,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/dental-braces.webp",
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "src": "/assets/models/clear-aligner.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "smile-makeover",
+      "width": 320,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/crowns-bridges.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "smile-makeover",
+      "width": 390,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/crowns-bridges.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "smile-makeover",
+      "width": 768,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/crowns-bridges.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "smile-makeover",
+      "width": 1024,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/crowns-bridges.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "smile-makeover",
+      "width": 1440,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/crowns-bridges.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "kids-dentistry",
+      "width": 320,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/pediatric-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "kids-dentistry",
+      "width": 390,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/pediatric-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "kids-dentistry",
+      "width": 768,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/pediatric-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "kids-dentistry",
+      "width": 1024,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/pediatric-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "kids-dentistry",
+      "width": 1440,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/pediatric-anatomy.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "cosmetic-dentistry",
+      "width": 320,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-filling.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "cosmetic-dentistry",
+      "width": 390,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-filling.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "cosmetic-dentistry",
+      "width": 768,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-filling.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "cosmetic-dentistry",
+      "width": 1024,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-filling.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "cosmetic-dentistry",
+      "width": 1440,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-filling.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "tooth-extraction",
+      "width": 320,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-extraction.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "tooth-extraction",
+      "width": 390,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-extraction.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "tooth-extraction",
+      "width": 768,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-extraction.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "tooth-extraction",
+      "width": 1024,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-extraction.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    },
+    {
+      "slug": "tooth-extraction",
+      "width": 1440,
+      "overflow": false,
+      "images": [
+        {
+          "src": "/assets/models/tooth-extraction.webp",
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "canvases": 0,
+      "controls": false
+    }
+  ],
+  "errors": [],
+  "glbs": [],
+  "booking": [{"slug":"dental-implants","href":"/appointment?treatment=6b236bca2b4a1448c242a9e0","selected":"6b236bca2b4a1448c242a9e0","pass":true},{"slug":"root-canal","href":"/appointment?treatment=6b236bca2b4a1448c242a9e1","selected":"6b236bca2b4a1448c242a9e1","pass":true},{"slug":"teeth-whitening","href":"/appointment?treatment=6b236bca2b4a1448c242a9e2","selected":"6b236bca2b4a1448c242a9e2","pass":true},{"slug":"braces-aligners","href":"/appointment?treatment=6b236bca2b4a1448c242a9e3","selected":"6b236bca2b4a1448c242a9e3","pass":true},{"slug":"smile-makeover","href":"/appointment?treatment=6b236bca2b4a1448c242a9e4","selected":"6b236bca2b4a1448c242a9e4","pass":true},{"slug":"kids-dentistry","href":"/appointment?treatment=6b236bca2b4a1448c242a9e5","selected":"6b236bca2b4a1448c242a9e5","pass":true},{"slug":"cosmetic-dentistry","href":"/appointment?treatment=6b236bca2b4a1448c242a9e6","selected":"6b236bca2b4a1448c242a9e6","pass":true},{"slug":"tooth-extraction","href":"/appointment?treatment=6b236bca2b4a1448c242a9e7","selected":"6b236bca2b4a1448c242a9e7","pass":true}],
+  "cms": {"approvedUpload":true,"savedAfterRefresh":true,"publicOverrideDecoded":true,"legacyModelControlAbsent":true},
+  "bracesLayoutRerun": {"widths":[320,390,768,1024,1440],"overflow":false,"twoColumnsAbove700":true},
+  "consoleErrorCheck": "No errors on public detail pages; expected unauthenticated /auth/me 401 before fixture admin login"
+}

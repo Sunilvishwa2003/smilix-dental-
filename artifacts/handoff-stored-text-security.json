@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Two treatment text surfaces only; not a full stored-XSS audit",
+  "checks": [
+    {
+      "route": "/treatments",
+      "noInjectedElements": true,
+      "noExecution": true,
+      "literalPayloadVisible": true
+    },
+    {
+      "route": "/treatments/dental-implants",
+      "noInjectedElements": true,
+      "noExecution": true,
+      "literalPayloadVisible": true
+    }
+  ]
+}

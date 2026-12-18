@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "phase": "admin-demo",
+  "widths": [
+    {
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "pagination": {
+    "pages": 3,
+    "first": 20,
+    "second": 20,
+    "duplicateReferences": 0,
+    "filterResetsPage": true,
+    "pending": 12
+  },
+  "searchMatches": 2,
+  "dashboard": {
+    "total": 50,
+    "pending": 12,
+    "confirmed": 12,
+    "completed": 15,
+    "cancelled": 11
+  },
+  "enquiries": {
+    "status": 200,
+    "total": 20,
+    "items": 10
+  }
+}

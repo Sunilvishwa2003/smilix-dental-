@@ -190,12 +190,12 @@ try {
     await Promise.race([new Promise(resolve => api.once('exit', resolve)), sleep(5000)]);
     if (api.exitCode === null) api.kill('SIGKILL');
   }
-  const cleanup = await mongoose.connect(isolatedUri).then(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
-    return true;
-  }).catch(async () => { await mongoose.disconnect().catch(() => {}); return false; });
+  await mongoose.disconnect().catch(()=>{});
+  const cleanupClient=new mongoose.mongo.MongoClient(isolatedUri);
+  let cleanup=false;
+  try{await cleanupClient.connect();await cleanupClient.db(dbName).dropDatabase();cleanup=!(await cleanupClient.db('admin').admin().listDatabases()).databases.some(d=>d.name===dbName)}finally{await cleanupClient.close()}
   const { rm } = await import('node:fs/promises');
-  await rm(path.resolve('apps/api', mediaDir), { recursive: true, force: true });
+  const cleanupMedia=path.resolve('apps/api',mediaDir);assert.ok(cleanupMedia.startsWith(path.resolve('apps/api/data')+path.sep));
+  await rm(cleanupMedia, { recursive: true, force: true });
   if (!cleanup) throw new Error('Could not drop isolated media compatibility database');
 }

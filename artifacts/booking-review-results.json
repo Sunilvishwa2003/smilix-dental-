@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-17",
+  "environment": "Disposable local MongoDB; isolated API 4022 and web 3022; no real appointments accessed",
+  "layouts": {
+    "rows": [
+      {
+        "width": 320,
+        "step": 1,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "1Treatment"
+      },
+      {
+        "width": 320,
+        "step": 2,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "2Doctor",
+        "headingFocused": true
+      },
+      {
+        "width": 320,
+        "step": 3,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "3Date & time"
+      },
+      {
+        "width": 320,
+        "step": 4,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "4Details"
+      },
+      {
+        "width": 320,
+        "step": 5,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "5Review"
+      },
+      {
+        "width": 390,
+        "step": 1,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "1Treatment"
+      },
+      {
+        "width": 390,
+        "step": 2,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "2Doctor",
+        "headingFocused": true
+      },
+      {
+        "width": 390,
+        "step": 3,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "3Date & time"
+      },
+      {
+        "width": 390,
+        "step": 4,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "4Details"
+      },
+      {
+        "width": 390,
+        "step": 5,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "5Review"
+      },
+      {
+        "width": 768,
+        "step": 1,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "1Treatment"
+      },
+      {
+        "width": 768,
+        "step": 2,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "2Doctor",
+        "headingFocused": true
+      },
+      {
+        "width": 768,
+        "step": 3,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "3Date & time"
+      },
+      {
+        "width": 768,
+        "step": 4,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "4Details"
+      },
+      {
+        "width": 768,
+        "step": 5,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "5Review"
+      },
+      {
+        "width": 1024,
+        "step": 1,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "1Treatment"
+      },
+      {
+        "width": 1024,
+        "step": 2,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "2Doctor",
+        "headingFocused": true
+      },
+      {
+        "width": 1024,
+        "step": 3,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "3Date & time"
+      },
+      {
+        "width": 1024,
+        "step": 4,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "4Details"
+      },
+      {
+        "width": 1024,
+        "step": 5,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "5Review"
+      },
+      {
+        "width": 1440,
+        "step": 1,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "1Treatment"
+      },
+      {
+        "width": 1440,
+        "step": 2,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "2Doctor",
+        "headingFocused": true
+      },
+      {
+        "width": 1440,
+        "step": 3,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "3Date & time"
+      },
+      {
+        "width": 1440,
+        "step": 4,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "4Details"
+      },
+      {
+        "width": 1440,
+        "step": 5,
+        "overflow": false,
+        "keyboardContinue": true,
+        "progress": "5Review"
+      }
+    ],
+    "errors": []
+  },
+  "staleAndValidation": [
+    {
+      "kind": "doctors",
+      "label": "invalid",
+      "notice": true,
+      "doctorBlank": true,
+      "apiStatus": 400
+    },
+    {
+      "kind": "doctors",
+      "label": "inactive",
+      "notice": true,
+      "doctorBlank": true,
+      "apiStatus": 400
+    },
+    {
+      "kind": "doctors",
+      "label": "unapproved",
+      "notice": true,
+      "doctorBlank": true,
+      "apiStatus": 400
+    },
+    {
+      "kind": "doctors",
+      "label": "sample",
+      "notice": true,
+      "doctorBlank": true,
+      "apiStatus": 400
+    },
+    {
+      "kind": "doctors",
+      "label": "deleted",
+      "notice": true,
+      "doctorBlank": true,
+      "apiStatus": 400
+    },
+    {
+      "kind": "treatments",
+      "label": "invalid",
+      "notice": true,
+      "doctorBlank": true,
+      "apiStatus": 400
+    },
+    {
+      "kind": "treatments",
+      "label": "inactive",
+      "notice": true,
+      "doctorBlank": true,
+      "apiStatus": 400
+    },
+    {
+      "kind": "treatments",
+      "label": "deleted",
+      "notice": true,
+      "doctorBlank": true,
+      "apiStatus": 400
+    },
+    {
+      "kind": "validation",
+      "label": "noConsent",
+      "apiStatus": 400
+    },
+    {
+      "kind": "validation",
+      "label": "pastDate",
+      "apiStatus": 400
+    },
+    {
+      "kind": "validation",
+      "label": "badTime",
+      "apiStatus": 400
+    },
+    {
+      "kind": "validation",
+      "label": "invalidCalendar",
+      "apiStatus": 400
+    },
+    {
+      "kind": "validation",
+      "label": "invalidPhone",
+      "apiStatus": 400
+    },
+    {
+      "kind": "validation",
+      "label": "invalidEmail",
+      "apiStatus": 400
+    }
+  ],
+  "browserScenarios": {
+    "treatmentAndDoctorPreselection": "PASS",
+    "backPreservesSelection": "PASS",
+    "pastDateBlocked": "PASS",
+    "configuredMondayAvailableTuesdayEmpty": "PASS",
+    "availabilityLoading": "PASS",
+    "availability503ThenRetry": "PASS",
+    "invalidFieldsWithVisibleErrors": 3,
+    "consentRequired": "PASS",
+    "submission503ThenRetry": "PASS",
+    "rapidDoubleClickPostCount": 1,
+    "real409Recovery": "PASS; occupied slot removed, details/message/consent preserved, recovered submission succeeded",
+    "staleDoctorAfterReview": "PASS; choices refreshed, clinician excluded, patient details retained, successful recovery without doctor",
+    "receiptDetails": "PASS; reference/treatment/optional doctor/date/time/pending/timezone",
+    "keyboard": "PASS; Tab focused Continue, Enter advanced; step heading focus observed",
+    "availabilityRetryClearsError": "PASS fresh disposable fixture rerun",
+    "availabilityDoctorRejection": "PASS unavailable-clinician explanation and optional doctor recovery"
+  },
+  "database": {
+    "matchedReceipts": [
+      "SMX-20261217-0FDF05DAC694",
+      "SMX-20261217-7A22C502F1F3",
+      "SMX-20261217-7AE56CBB851B"
+    ],
+    "matchingTreatment": true,
+    "matchingDoctorOrAbsent": true,
+    "matchingDatesAndTimes": true,
+    "pending": true,
+    "consentTimestamp": true,
+    "totalRecords": 4,
+    "expectedRecords": "3 browser submissions plus 1 deliberate slot occupier",
+    "rejectedRequestsCreatedRecords": false
+  },
+  "screenshots": [
+    "booking-reviewed-1440.png",
+    "booking-reviewed-390.png"
+  ],
+  "limitations": [
+    "SMTP disabled in fixture; email delivery not tested or claimed",
+    "Manual screen-reader and physical-device checks remain open"
+  ],
+  "checks": {
+    "tests": "4/4 PASS",
+    "typecheck": "PASS final sequential API/web typecheck",
+    "build": "PASS final production API/web build (14 pages)"
+  },
+  "quickContactLayout": {
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "overflow": false,
+    "position": "static",
+    "redundantBookingShortcutHidden": true
+  },
+  "cleanup": {
+    "fixtureDatabasesRemaining": 0,
+    "fixturePortsStopped": [
+      3022,
+      4022
+    ],
+    "normalApiHealth": 200,
+    "normalAppointmentPreview": 200,
+    "temporaryProductionOutputRemoved": true
+  }
+}

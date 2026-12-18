@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "mode": "Offline dry-run in isolated manifest-only directory; no dependency install or live node_modules mutation",
+  "command": "npm ci --include=dev --dry-run --ignore-scripts --offline --cache .cache",
+  "cleanup": true,
+  "exitCode": 0
+}

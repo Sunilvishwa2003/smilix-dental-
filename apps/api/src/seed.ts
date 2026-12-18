@@ -2,9 +2,10 @@ import 'dotenv/config';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { Admin, ClinicSettings, Doctor, Treatment } from './models.js';
+import {assertDevelopmentSeedTarget} from './config.js';
 
-if (!process.env.MONGODB_URI || !/development|localhost|127\.0\.0\.1/.test(process.env.MONGODB_URI)) throw new Error('Seed only a development database');
-await mongoose.connect(process.env.MONGODB_URI);
+assertDevelopmentSeedTarget(process.env);
+await mongoose.connect(process.env.MONGODB_URI!);
 const entries = [
   ['dental-implants','Dental Implants','A long-term option for replacing missing teeth.'],
   ['root-canal','Root Canal Treatment','Care intended to preserve a tooth affected by infection.'],
@@ -27,7 +28,7 @@ for (const [slug, name] of draftServices) await Treatment.updateOne({ slug }, { 
 await Doctor.updateOne({ name: 'Sample clinician' }, { $setOnInsert: { name: 'Sample clinician', qualification: 'Profile awaiting client approval', experience: 'Not provided', specialization: 'General dentistry', availability: ['Sample schedule: Monday–Saturday'], availableDays: [1,2,3,4,5,6], sample: true, active: true } }, { upsert: true });
 await ClinicSettings.updateOne({ key: 'clinic' }, { $setOnInsert: { key: 'clinic', approved: false, availableDays: [1,2,3,4,5,6], slots: ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'] } }, { upsert: true });
 if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.length >= 12) {
-  await Admin.updateOne({ email: process.env.ADMIN_EMAIL.toLowerCase() }, { $set: { passwordHash: await bcrypt.hash(process.env.ADMIN_PASSWORD, 12) } }, { upsert: true });
+  await Admin.updateOne({ email: process.env.ADMIN_EMAIL.toLowerCase() }, { $setOnInsert: { passwordHash: await bcrypt.hash(process.env.ADMIN_PASSWORD, 12) } }, { upsert: true, timestamps:false });
 }
 await mongoose.disconnect();
 console.log('Development sample data seeded');

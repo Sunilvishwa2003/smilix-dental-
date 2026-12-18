@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "phase": "public-demo",
+  "widths": [
+    {
+      "width": 320,
+      "cards": 13,
+      "decodedImages": 13,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "cards": 13,
+      "decodedImages": 13,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "cards": 13,
+      "decodedImages": 13,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "cards": 13,
+      "decodedImages": 13,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "cards": 13,
+      "decodedImages": 13,
+      "overflow": false
+    }
+  ],
+  "details": [
+    {
+      "slug": "braces-aligners",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "cosmetic-dentistry",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "crowns-bridges",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "dental-implants",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "dentures",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "kids-dentistry",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "laser-dentistry",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "root-canal",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "smile-makeover",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "teeth-cleaning",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "teeth-whitening",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "tooth-extraction",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    },
+    {
+      "slug": "tooth-fillings",
+      "status": 200,
+      "image": true,
+      "bookingLink": true
+    }
+  ],
+  "runtimeErrors": 0,
+  "glbRequests": 0,
+  "galleryImages": 15,
+  "journeySteps": 5,
+  "testimonialsPublic": 0,
+  "videosPublic": 0
+}

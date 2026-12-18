@@ -1,1 +1,27 @@
-{"name":"smilix-hospital","private":true,"workspaces":["apps/web","apps/api"],"scripts":{"dev":"concurrently \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"","build":"npm run build -w apps/api && npm run build -w apps/web","typecheck":"npm run typecheck -w apps/api && npm run typecheck -w apps/web","test":"npm run test -w apps/api"},"devDependencies":{"concurrently":"^9.2.1"}}
+{
+  "name": "smilix-hospital",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev-local.mjs",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
+    "test": "npm run test -w apps/api && npm run test -w apps/web",
+    "dev:local": "node scripts/dev-local.mjs",
+    "dev:configured": "concurrently \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "admin:reset-local": "node scripts/reset-local-admin.mjs",
+    "demo:seed": "node --import tsx scripts/seed-demo.mjs",
+    "demo:start": "node scripts/dev-demo.mjs",
+    "demo:cleanup": "node --import tsx scripts/seed-demo.mjs --cleanup --apply",
+    "demo:stop": "node scripts/stop-demo.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

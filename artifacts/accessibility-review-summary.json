@@ -1,0 +1,24 @@
+{
+  "starting": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "ending": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "uniqueRequirements": 93,
+  "newlyPromoted": [],
+  "axeVersion": "4.10.3",
+  "finalAxeAudits": 35,
+  "finalViolations": 0,
+  "responsiveChecks": 75,
+  "databaseAssertions": "PASS",
+  "screenReader": "NOT PERFORMED",
+  "nativeZoom": "NOT VERIFIED",
+  "testVideo": "Disposable MDN flower clip only",
+  "cleanup": "PASS: zero audit databases, isolated outputs and test processes removed",
+  "normalPreview": "localhost:3000, API health 4000/200"
+}

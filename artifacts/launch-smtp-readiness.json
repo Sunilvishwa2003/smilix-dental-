@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "missing": [
+    "SMTP_HOST",
+    "SMTP_FROM",
+    "SMTP_USER",
+    "SMTP_PASSWORD",
+    "SMTP_TEST_RECIPIENT"
+  ],
+  "sent": false,
+  "note": "Presence check only; no designated-recipient delivery or authorization inferred."
+}

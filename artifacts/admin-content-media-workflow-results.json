@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-17",
+  "startingVerified": 68,
+  "endingVerified": 69,
+  "requirementCount": 93,
+  "environment": {
+    "database": "smilix_admin_cms_1797490011781",
+    "web": 3022,
+    "api": 4022,
+    "patientData": "synthetic only",
+    "paginationDatabase": "smilix_admin_cms_1797491307325"
+  },
+  "content": {
+    "treatment": {
+      "create": true,
+      "edit": true,
+      "persist": true,
+      "publish": true,
+      "unpublish": true,
+      "delete": true
+    },
+    "doctor": {
+      "create": true,
+      "edit": true,
+      "persist": true,
+      "publish": true,
+      "unpublish": true,
+      "delete": true
+    },
+    "gallery": {
+      "create": true,
+      "edit": true,
+      "persist": true,
+      "publish": true,
+      "unpublish": true,
+      "delete": true
+    },
+    "leadership": {
+      "create": true,
+      "edit": true,
+      "persist": true,
+      "publish": true,
+      "unpublish": true,
+      "delete": true
+    },
+    "journey": {
+      "create": true,
+      "edit": true,
+      "persist": true,
+      "publish": true,
+      "unpublish": true,
+      "delete": true
+    },
+    "video": {
+      "create": true,
+      "edit": true,
+      "persist": true,
+      "delete": true,
+      "missingSourcePublicationRejected": true,
+      "positivePublication": "BLOCKED: no approved usable video source supplied; URL left empty"
+    },
+    "duplicateSavePosts": 1,
+    "duplicateDeletesPerEntry": 1,
+    "failedSavePreservedValues": true,
+    "loadRetry": true,
+    "deletedEntryFocus": "Initially failed; fixed ordering and rerun passed",
+    "appointmentReferencedDeletion": {
+      "treatment": 409,
+      "doctor": 409
+    },
+    "imageOnlyTreatmentAndBooking": "Preserved; approved CMS override decoded and treatment CTA retained ID"
+  },
+  "testimonials": {
+    "dateRequired": true,
+    "datePersists": true,
+    "privatePublicJsonKeys": [
+      "_id",
+      "quote",
+      "attribution"
+    ],
+    "legacyWithoutDatePrivate": true,
+    "withdrawalRemovesHomepage": true,
+    "withdrawalClearsActiveAndPermission": true,
+    "syntheticOnly": true
+  },
+  "media": {
+    "localUpload": true,
+    "draftPublic404": true,
+    "anonymousPreview401": true,
+    "adminPreview": true,
+    "brokenPreviewRetry": true,
+    "approvedDelivery": true,
+    "assignment": true,
+    "replacement": true,
+    "protectedDelete409": true,
+    "unlinkedDelete404After": true,
+    "library503Retry": true,
+    "localProviderCompatibility": true,
+    "cloudinary": {
+      "authenticatedPing": true,
+      "webpAndGlbUpload": true,
+      "draftPrivacy": true,
+      "preview": true,
+      "metadata": true,
+      "approvalDelivery": true,
+      "replacement": true,
+      "protectedDeletion": true,
+      "dryRunReconciliation": true,
+      "providerCleanup": true,
+      "fix": "Raw approved GLB delivery uses the authenticated private download path; test accepts optimized image formats",
+      "initialFailures": [
+        "Sandbox network EACCES; authorized check succeeded",
+        "Hard-coded WebP assertion failed for optimized image format; corrected",
+        "Approved raw GLB delivery 502; application delivery path fixed, live rerun passed"
+      ]
+    }
+  },
+  "enquiries": {
+    "publicContactSubmission": true,
+    "inboxDetails": true,
+    "pagination": {
+      "verifiedRows": 23,
+      "sizes": [
+        10,
+        10,
+        3
+      ],
+      "unique": 23,
+      "pages": 3,
+      "responseSynchronizedRerun": true
+    },
+    "search": true,
+    "searchResetsPage": true,
+    "persistentDeletion": true,
+    "rapidDeleteRequests": 1,
+    "deleteFailureVisibleInDialog": true,
+    "deleteAndListRetry": true,
+    "focusTrapAndReturn": true
+  },
+  "settings": {
+    "clinicAndHomepagePersistence": true,
+    "draftHidden": true,
+    "approvedPublic": true,
+    "unpublishedNextRequest": true,
+    "socialLinks": 3,
+    "invalidSocial400": true,
+    "bookingSchedulePreserved": {
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "slots": [
+        "10:00",
+        "11:00"
+      ]
+    },
+    "privateTreatmentGalleryAndHeroImageAssignment400": true
+  },
+  "responsive": {
+    "mediaLoadRetry": true,
+    "rows": [
+      {
+        "section": "media",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "section": "media",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "section": "media",
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "section": "media",
+        "width": 1024,
+        "overflow": false
+      },
+      {
+        "section": "media",
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "section": "settings",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "section": "settings",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "section": "settings",
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "section": "settings",
+        "width": 1024,
+        "overflow": false
+      },
+      {
+        "section": "settings",
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "section": "content",
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "section": "content",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "section": "content",
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "section": "content",
+        "width": 1024,
+        "overflow": false
+      },
+      {
+        "section": "content",
+        "width": 1440,
+        "overflow": false
+      }
+    ]
+  },
+  "enquiryDialogWidths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "enquiryDialogOverflow": false,
+  "enquiryFocusTrapAndRestoration": true,
+  "keyboardCmsTabs": true,
+  "editorCloseAndDeleteFocus": true,
+  "screenshots": [
+    "admin-media-1440.png",
+    "admin-media-390.png"
+  ],
+  "status": "PASS; video positive publication/playback blocked pending approved usable source",
+  "checks": {
+    "sequentialTypecheck": "PASS",
+    "apiTests": "5/5 PASS",
+    "productionBuild": "PASS 14 pages",
+    "cloudinaryLive": "PASS",
+    "localCompatibility": "PASS",
+    "afterCleanupTypecheck": "PASS"
+  },
+  "cleanup": {
+    "fixtureDatabasesRemaining": 0,
+    "fixturePortsStopped": [
+      3022,
+      4022,
+      4024,
+      4027,
+      4017
+    ],
+    "cmsFixtureLaunchersRemaining": 0,
+    "temporaryProductionOutputRemoved": true,
+    "cloudinaryTestImagesRemaining": 0,
+    "cloudinaryTestRawAssetsRemaining": 0
+  },
+  "remaining": [
+    "Approved usable video sources for positive publication/playback",
+    "Real client/clinical approval",
+    "Manual screen-reader/physical-device/staging checks",
+    "Owner credential rotation"
+  ]
+}

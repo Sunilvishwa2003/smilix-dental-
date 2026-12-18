@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "mode": "local capture only",
+  "checks": {
+    "savedPending": true,
+    "providerAccepted": true,
+    "receiptBeforeSmtpAcceptance": true,
+    "safePendingTemplate": true,
+    "smtpFailureRetainsAppointment": true,
+    "noDuplicateBookingOrPermanentFailureRetry": true
+  },
+  "cleanup": true,
+  "deliveryEvidence": false
+}

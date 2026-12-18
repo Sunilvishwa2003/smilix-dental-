@@ -12,14 +12,18 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
-import nodemailer from 'nodemailer';
-import { Admin, Appointment, AppointmentSlot, AuditLog, ClinicSettings, ContactEnquiry, Doctor, Treatment, Gallery, Testimonial, SiteSettings, MediaAsset } from './models.js';
-import { adminAppointmentInput, appointmentInput, contactInput, kolkataNow, loginInput, slots, validSlot } from './validation.js';
+import { readApiConfig, DEMO_BATCH, adminCookieOptions } from './config.js';
+import { notificationQueueStatus } from './notification-outbox.js';
+import {assertProductionDataClean} from './production-data.js';
+import {submissionIdentity,sameSubmission} from './submission.js';
+import { SiteContent, Admin, Appointment, AppointmentSlot, AuditLog, ClinicSettings, ContactEnquiry, Doctor, Treatment, Gallery, Testimonial, SiteSettings, MediaAsset } from './models.js';
+import { adminAppointmentInput, appointmentInput, contactInput, kolkataNow, loginInput, slots, validSlot, testimonialPublishable, validVideoUrl } from './validation.js';
 
+const config = readApiConfig(process.env);
 const app = express();
-const origin = process.env.WEB_ORIGIN || 'http://localhost:3000';
-const secret = process.env.JWT_SECRET;
-const mediaProvider = process.env.MEDIA_STORAGE_PROVIDER || (process.env.NODE_ENV === 'production' ? 'cloudinary' : 'local');
+// Only clearly labelled synthetic clinicians opt into the isolated demonstration.
+const doctorPublication = config.demo ? {active:true,approved:true,$or:[{sample:false},{sample:true,seedBatch:DEMO_BATCH,seedKey:/^clinician-/}]} : {active:true,approved:true,sample:false};
+const {origin, secret, mediaProvider, proxyHops} = config;
 if (!['local','cloudinary'].includes(mediaProvider)) throw new Error('MEDIA_STORAGE_PROVIDER must be local or cloudinary');
 const cloudinaryFolder = process.env.CLOUDINARY_FOLDER || 'smilix-media';
 if (!/^[A-Za-z0-9_-]{1,64}$/.test(cloudinaryFolder)) throw new Error('CLOUDINARY_FOLDER must be a single alphanumeric folder name');
@@ -31,8 +35,6 @@ const cloudinaryConfig = cloudinary.config({
 });
 const cloudinaryReady = Boolean(cloudinaryConfig.cloud_name && cloudinaryConfig.api_key && cloudinaryConfig.api_secret);
 if (mediaProvider === 'cloudinary' && !cloudinaryReady) throw new Error('Cloudinary media storage is selected but CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET are not configured');
-const proxyHops = process.env.TRUST_PROXY_HOPS === undefined ? (process.env.NODE_ENV === 'production' ? 1 : 0) : Number(process.env.TRUST_PROXY_HOPS);
-if (!Number.isInteger(proxyHops) || proxyHops < 0 || proxyHops > 5) throw new Error('TRUST_PROXY_HOPS must be an integer from 0 to 5');
 app.set('trust proxy', proxyHops);
 app.disable('x-powered-by');
 app.use(helmet({ strictTransportSecurity: process.env.NODE_ENV === 'production' ? undefined : false }));
@@ -56,7 +58,7 @@ async function schedule(date: string, doctorId?: string) {
   let doctorDays = allowedDays;
   if (doctorId) {
     if (!safe(doctorId)) throw fail(400, 'Doctor unavailable');
-    const doctor = await Doctor.findOne({ _id: doctorId, active: true, approved: true, sample: false }).lean();
+    const doctor = await Doctor.findOne({ _id: doctorId, ...doctorPublication }).lean();
     if (!doctor) throw fail(400, 'Doctor unavailable');
     if (doctor.availableDays?.length) doctorDays = doctor.availableDays;
   }
@@ -80,22 +82,23 @@ function parse<T>(schema: { safeParse: (data: unknown) => { success: boolean; da
   if (!result.success) throw fail(400, 'Invalid input');
   return result.data as T;
 }
-app.get('/api/health', (_req, res) => { const ready = mongoose.connection.readyState === 1; res.status(ready ? 200 : 503).json({ status: ready ? 'ok' : 'database-unavailable' }); });
+app.get('/api/health', (_req, res) => { const ready = mongoose.connection.readyState === 1; res.status(ready ? 200 : 503).json({ status: ready ? 'ok' : 'database-unavailable', demonstration:config.demo, bookingNotifications:config.emailEnabled?'configured':'disabled' }); });
 app.get('/api/treatments', async (_req, res) => res.json(await Treatment.find({ active: true }).sort({ name: 1 }).lean()));
 app.get('/api/treatments/:slug', async (req, res) => {
   const item = await Treatment.findOne({ slug: req.params.slug, active: true }).lean();
   if (!item) throw fail(404, 'Treatment not found');
   res.json(item);
 });
-app.get('/api/doctors', async (_req, res) => res.json(await Doctor.find({ active: true, approved: true, sample: false }).lean()));
+const publicDoctorFields = 'name role category qualification experience specialization biography availability availableDays image';
+app.get('/api/doctors', async (_req, res) => res.json(await Doctor.find(doctorPublication).select(publicDoctorFields).sort({ name: 1 }).lean()));
 app.get('/api/doctors/:id', async (req, res) => {
   if (!safe(req.params.id)) throw fail(404, 'Doctor not found');
-  const item = await Doctor.findOne({ _id: req.params.id, active: true, approved: true, sample: false }).lean();
+  const item = await Doctor.findOne({ _id: req.params.id, ...doctorPublication }).select(publicDoctorFields).lean();
   if (!item) throw fail(404, 'Doctor not found');
   res.json(item);
 });
 app.get('/api/clinic-settings', async (_req, res) => {
-  const settings = await ClinicSettings.findOne({ key: 'clinic', approved: true }).select('address phone email whatsapp openingHours mapUrl -_id').lean();
+  const settings = await ClinicSettings.findOne({ key: 'clinic', approved: true }).select('address phone email whatsapp openingHours emergencyInstructions mapUrl displayedEmail tagline timezone facebookUrl instagramUrl youtubeUrl -_id').lean();
   res.json(settings || {});
 });
 app.get('/api/site-settings', async (_req, res) => {
@@ -105,7 +108,7 @@ app.get('/api/site-settings', async (_req, res) => {
 app.get('/api/gallery', async (_req, res) => res.json(await Gallery.find({ approved: true }).select('title category image').lean()));
 // Require explicit permission and source evidence, and exact `withdrawn:false`
 // so legacy records that predate these fields cannot leak onto the public site.
-app.get('/api/testimonials', async (_req, res) => res.json(await Testimonial.find({ active: true, verified: true, permissionToPublish: true, withdrawn: false }).select('quote attribution').lean()));
+app.get('/api/testimonials', async (_req, res) => { const items=await Testimonial.find({ active:true,verified:true,permissionToPublish:true,withdrawn:false }).lean(); res.json(items.filter(item=>testimonialPublishable(item)).map(item=>({_id:item._id,quote:item.quote,attribution:item.attribution}))); });
 app.get('/api/appointments/availability', async (req, res) => {
   const date = String(req.query.date || '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw fail(400, 'Valid date required');
@@ -117,25 +120,25 @@ app.get('/api/appointments/availability', async (req, res) => {
 });
 app.post('/api/appointments', sameOrigin, async (req, res) => {
   const input = parse(appointmentInput, req.body);
+  const identity=submissionIdentity(req.headers['idempotency-key'],input);
+  const receipt=(item:{reference:string;date:string;time:string;status:string})=>res.status(201).json({reference:item.reference,date:item.date,time:item.time,status:item.status});
+  if(identity.submissionKey){const existing=await Appointment.findOne({submissionKey:identity.submissionKey}).lean();if(existing){sameSubmission(existing,identity);return receipt(existing)}}
   const available = await schedule(input.date, input.doctor);
   if (process.env.NODE_ENV === 'production' && !available.approved) throw fail(503, 'Clinic schedule is awaiting approval');
   if (!available.times.includes(input.time)) throw fail(400, 'Choose a future available slot');
   const treatment = await Treatment.exists({ _id: input.treatment, active: true });
   if (!treatment) throw fail(400, 'Treatment unavailable');
-  if (input.doctor && !await Doctor.exists({ _id: input.doctor, active: true, approved: true, sample: false })) throw fail(400, 'Doctor unavailable');
+  if (input.doctor && !await Doctor.exists({ _id: input.doctor, ...doctorPublication })) throw fail(400, 'Doctor unavailable');
   const reference = `SMX-${kolkataNow().date.replaceAll('-', '')}-${randomBytes(6).toString('hex').toUpperCase()}`;
-  const appointment = await Appointment.create({ ...input, privacyConsentAt: new Date(), reference, status: 'pending', history: [{ status: 'pending', at: new Date(), by: 'patient' }] });
-  if (process.env.SMTP_HOST && process.env.SMTP_FROM) {
-    try {
-      const transport = nodemailer.createTransport({ host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT) || 587, secure: Number(process.env.SMTP_PORT) === 465, auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } : undefined });
-      await transport.sendMail({ from: process.env.SMTP_FROM, to: input.email, subject: `Smilix appointment request ${reference}`, text: `We received your appointment request ${reference} for ${input.date} at ${input.time} Asia/Kolkata. It is pending confirmation by the clinic.` });
-    } catch { console.error('Appointment acknowledgement email failed'); }
-  }
-  res.status(201).json({ reference: appointment.reference, date: appointment.date, time: appointment.time, status: appointment.status });
+  try{const appointment = await Appointment.create({ ...input,...identity, privacyConsentAt: new Date(), reference, status: 'pending', history: [{ status: 'pending', at: new Date(), by: 'patient' }], acknowledgement: {status: config.emailEnabled ? 'queued' : 'not-configured',attempts:0,nextAttemptAt:config.emailEnabled?new Date():undefined} });
+  return receipt(appointment);
+  }catch(error){if(identity.submissionKey&&(error as {code?:number}).code===11000){const existing=await Appointment.findOne({submissionKey:identity.submissionKey}).lean();if(existing){sameSubmission(existing,identity);return receipt(existing)}}throw error}
 });
 app.post('/api/contact', sameOrigin, async (req, res) => {
   const input = parse(contactInput, req.body);
-  await ContactEnquiry.create(input);
+  const identity=submissionIdentity(req.headers['idempotency-key'],input);
+  if(identity.submissionKey){const existing=await ContactEnquiry.findOne({submissionKey:identity.submissionKey}).lean();if(existing){sameSubmission(existing,identity);return res.status(201).json({message:'Enquiry received'})}}
+  try{await ContactEnquiry.create({...input,...identity})}catch(error){if(!identity.submissionKey||(error as {code?:number}).code!==11000)throw error;const existing=await ContactEnquiry.findOne({submissionKey:identity.submissionKey}).lean();if(!existing)throw error;sameSubmission(existing,identity)}
   res.status(201).json({ message: 'Enquiry received' });
 });
 app.post('/api/auth/login', sameOrigin, async (req, res) => {
@@ -145,10 +148,10 @@ app.post('/api/auth/login', sameOrigin, async (req, res) => {
   if (!user || !await bcrypt.compare(input.password, user.passwordHash)) throw fail(401, 'Invalid credentials');
   const token = jwt.sign({ sub: String(user._id), role: 'admin' }, secret, { expiresIn: '8h', algorithm: 'HS256' });
   const production = process.env.NODE_ENV === 'production';
-  res.cookie('smilix_admin', token, { httpOnly: true, secure: production, sameSite: production ? 'none' : 'lax', maxAge: 8 * 3600_000 });
+  res.cookie('smilix_admin', token, { ...adminCookieOptions(production), maxAge: 8 * 3600_000 });
   res.json({ email: user.email });
 });
-app.post('/api/auth/logout', sameOrigin, (_req, res) => { res.clearCookie('smilix_admin'); res.json({ ok: true }); });
+app.post('/api/auth/logout', sameOrigin, (_req, res) => { res.clearCookie('smilix_admin', adminCookieOptions(config.production)); res.json({ ok: true }); });
 app.get('/api/auth/me', admin, async (req, res) => {
   const token = jwt.verify(req.cookies.smilix_admin, secret!) as jwt.JwtPayload;
   const user = await Admin.findById(token.sub).select('email').lean();
@@ -156,6 +159,7 @@ app.get('/api/auth/me', admin, async (req, res) => {
   res.json({ email: user.email });
 });
 app.use('/api/admin', noStore, admin);
+app.get('/api/admin/notifications/status', async (_req,res)=>res.json(await notificationQueueStatus()));
 app.get('/api/admin/dashboard', async (_req, res) => {
   const now = kolkataNow();
   const [total, pending, confirmed, completed, cancelled, today, recent, trend, upcoming] = await Promise.all([
@@ -167,7 +171,7 @@ app.get('/api/admin/dashboard', async (_req, res) => {
   res.json({ total, pending, confirmed, completed, cancelled, today, recent, trend, upcoming });
 });
 app.get('/api/admin/appointments', async (req, res) => {
-  const page = Math.max(1, Math.min(100000, Number(req.query.page) || 1));
+  const page = Math.max(1, Math.min(100000, Math.floor(Number(req.query.page)) || 1));
   const filter: Record<string, unknown> = {};
   if (['pending','confirmed','completed','cancelled'].includes(String(req.query.status))) filter.status = req.query.status;
   if (typeof req.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date)) filter.date = req.query.date;
@@ -175,10 +179,13 @@ app.get('/api/admin/appointments', async (req, res) => {
   if (safe(req.query.doctor)) filter.doctor = req.query.doctor;
   if (typeof req.query.search === 'string' && req.query.search.trim()) {
     const escaped = req.query.search.trim().slice(0, 60).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    filter.$or = [{ patientName: { $regex: escaped, $options: 'i' } }, { phone: { $regex: escaped } }];
+    filter.$or = [{ patientName: { $regex: escaped, $options: 'i' } }, { phone: { $regex: escaped } }, { reference: { $regex: escaped, $options: 'i' } }];
   }
-  const [items, total] = await Promise.all([Appointment.find(filter).sort({ date: -1, time: -1 }).skip((page - 1) * 20).limit(20).populate('treatment', 'name').populate('doctor', 'name').lean(), Appointment.countDocuments(filter)]);
-  res.json({ items, total, page, pages: Math.ceil(total / 20) });
+  const total = await Appointment.countDocuments(filter);
+  const pages = Math.max(1, Math.ceil(total / 20));
+  const currentPage = Math.min(page, pages);
+  const items = await Appointment.find(filter).sort({ date: -1, time: -1, _id: -1 }).skip((currentPage - 1) * 20).limit(20).populate('treatment', 'name').populate('doctor', 'name').lean();
+  res.json({ items, total, page: currentPage, pages });
 });
 app.get('/api/admin/appointments/calendar', async (req, res) => {
   const month = String(req.query.month || '');
@@ -198,7 +205,7 @@ app.post('/api/admin/appointments', sameOrigin, async (req, res) => {
   const input = parse(adminAppointmentInput, req.body);
   if (!(await schedule(input.date, input.doctor)).times.includes(input.time)) throw fail(400, 'Choose a future available slot');
   if (!await Treatment.exists({ _id: input.treatment, active: true })) throw fail(400, 'Treatment unavailable');
-  if (input.doctor && !await Doctor.exists({ _id: input.doctor, active: true, approved: true, sample: false })) throw fail(400, 'Doctor unavailable');
+  if (input.doctor && !await Doctor.exists({ _id: input.doctor, ...doctorPublication })) throw fail(400, 'Doctor unavailable');
   const reference = `SMX-${kolkataNow().date.replaceAll('-', '')}-${randomBytes(6).toString('hex').toUpperCase()}`;
   const item = await Appointment.create({ ...input, reference, status: 'confirmed', history: [{ status: 'confirmed', at: new Date(), by: 'admin' }] });
   await AuditLog.create({ actor: 'admin', action: 'appointment:create', appointment: item._id });
@@ -227,28 +234,28 @@ app.patch('/api/admin/appointments/:id/status', sameOrigin, async (req, res) => 
   if (!transitions[item.status]?.includes(status)) throw fail(409, 'Invalid status transition');
   const now = kolkataNow();
   if (status === 'completed' && (item.date > now.date || item.date === now.date && item.time > now.time)) throw fail(400, 'Cannot complete a future appointment');
-  item.status = status;
-  item.history.push({ status, at: new Date(), by: 'admin' });
-  await item.save();
+  const updated = await Appointment.findOneAndUpdate({ _id: item._id, status: item.status }, { $set: { status }, $push: { history: { status, at: new Date(), by: 'admin' } } }, { returnDocument: 'after', runValidators: true });
+  if (!updated) throw fail(409, 'Appointment changed. Refresh and try again.');
   await AuditLog.create({ actor: 'admin', action: `status:${status}`, appointment: item._id });
-  res.json(item);
+  res.json(updated);
 });
-const localAsset = z.string().regex(/^(?:\/assets\/[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(?:png|jpe?g|webp)|\/api\/media\/[a-f\d]{24})$/i);
+const localAsset = z.string().regex(/^(?:\/assets\/(?:models\/)?[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(?:png|jpe?g|webp)|\/api\/media\/[a-f\d]{24})$/i);
 const optionalLocalAsset = localAsset.or(z.literal('')).optional();
-const treatmentEdit = z.object({ slug: z.string().regex(/^[a-z0-9-]{3,80}$/), name: z.string().trim().min(2).max(100), summary: z.string().trim().min(10).max(400), description: z.string().trim().max(3000).optional(), image: optionalLocalAsset, modelAsset: localAsset.or(z.literal('')).optional(), benefits: z.array(z.string().trim().max(200)).max(10).optional(), process: z.array(z.string().trim().max(200)).max(10).optional(), faqs: z.array(z.object({ question: z.string().trim().max(200), answer: z.string().trim().max(1000) })).max(20).optional(), active: z.boolean().optional() });
+const treatmentEdit = z.object({ slug: z.string().regex(/^[a-z0-9-]{3,80}$/), name: z.string().trim().min(2).max(100), summary: z.string().trim().min(10).max(400), description: z.string().trim().max(3000).optional(), suitability: z.string().trim().max(1500).optional(), limitations: z.string().trim().max(1500).optional(), alternatives: z.string().trim().max(1500).optional(), image: optionalLocalAsset, modelAsset: localAsset.or(z.literal('')).optional(), benefits: z.array(z.string().trim().max(200)).max(10).optional(), process: z.array(z.string().trim().max(200)).max(10).optional(), faqs: z.array(z.object({ question: z.string().trim().max(200), answer: z.string().trim().max(1000) })).max(20).optional(), active: z.boolean().optional() });
 const httpsUrl = z.url().refine(value => {
   try { return new URL(value).protocol === 'https:'; }
   catch { return false; }
 });
 const optionalHttpsUrl = httpsUrl.or(z.literal('')).optional();
 async function validateTreatmentModel(url?:string){if(!url?.startsWith('/api/media/'))return;const id=url.slice('/api/media/'.length);if(!safe(id)||!await MediaAsset.exists({_id:id,approved:true,mimeType:'model/gltf-binary'}))throw fail(400,'Select an approved GLB from the media library');}
-const doctorEdit = z.object({ name: z.string().trim().min(2).max(100), qualification: z.string().trim().max(200).optional(), experience: z.string().trim().max(100).optional(), specialization: z.string().trim().max(150).optional(), availability: z.array(z.string().trim().max(100)).max(14).optional(), availableDays: z.array(z.number().int().min(0).max(6)).max(7).optional(), image: optionalHttpsUrl.or(localAsset).optional(), sample: z.boolean().optional(), approved: z.boolean().optional(), active: z.boolean().optional() });
+const doctorEdit = z.object({ name: z.string().trim().min(2).max(100), role: z.string().trim().max(100).optional(), category: z.string().trim().max(100).optional(), qualification: z.string().trim().max(200).optional(), experience: z.string().trim().max(100).optional(), specialization: z.string().trim().max(150).optional(), biography: z.string().trim().max(3000).optional(), source: z.string().trim().max(300).optional(), availability: z.array(z.string().trim().max(100)).max(14).optional(), availableDays: z.array(z.number().int().min(0).max(6)).max(7).optional(), image: optionalHttpsUrl.or(localAsset).optional(), sample: z.boolean().optional(), approved: z.boolean().optional(), active: z.boolean().optional() });
+async function validateDoctorImage(image?:string){if(!image?.startsWith('/api/media/'))return;const id=image.slice('/api/media/'.length);if(!safe(id)||!await MediaAsset.exists({_id:id,approved:true,mimeType:/^image\//}))throw fail(400,'Select an approved image from the media library');}
 app.get('/api/admin/treatments', async (_req, res) => res.json(await Treatment.find().sort({ name: 1 }).lean()));
-app.post('/api/admin/treatments', sameOrigin, async (req, res) => { const input=parse(treatmentEdit,req.body); await validateTreatmentModel(input.modelAsset); res.status(201).json(await Treatment.create(input)); });
+app.post('/api/admin/treatments', sameOrigin, async (req, res) => { const input=parse(treatmentEdit,req.body); await validateTreatmentModel(input.modelAsset); await validateDoctorImage(input.image); res.status(201).json(await Treatment.create(input)); });
 app.patch('/api/admin/treatments/:id', sameOrigin, async (req, res) => {
   if (!safe(req.params.id)) throw fail(404, 'Treatment not found');
   const changes = parse(treatmentEdit.partial(), req.body);
-  await validateTreatmentModel(changes.modelAsset);
+  await validateTreatmentModel(changes.modelAsset); await validateDoctorImage(changes.image);
   const item = await Treatment.findByIdAndUpdate(req.params.id, changes, { returnDocument: 'after', runValidators: true });
   if (!item) throw fail(404, 'Treatment not found'); res.json(item);
 });
@@ -260,10 +267,11 @@ app.delete('/api/admin/treatments/:id', sameOrigin, async (req, res) => {
   res.json({ ok: true });
 });
 app.get('/api/admin/doctors', async (_req, res) => res.json(await Doctor.find().sort({ name: 1 }).lean()));
-app.post('/api/admin/doctors', sameOrigin, async (req, res) => res.status(201).json(await Doctor.create(parse(doctorEdit, req.body))));
+app.post('/api/admin/doctors', sameOrigin, async (req, res) => { const input=parse(doctorEdit, req.body); await validateDoctorImage(input.image); res.status(201).json(await Doctor.create(input)); });
 app.patch('/api/admin/doctors/:id', sameOrigin, async (req, res) => {
   if (!safe(req.params.id)) throw fail(404, 'Doctor not found');
-  const item = await Doctor.findByIdAndUpdate(req.params.id, parse(doctorEdit.partial(), req.body), { returnDocument: 'after', runValidators: true });
+  const changes=parse(doctorEdit.partial(), req.body); await validateDoctorImage(changes.image);
+  const item = await Doctor.findByIdAndUpdate(req.params.id, changes, { returnDocument: 'after', runValidators: true });
   if (!item) throw fail(404, 'Doctor not found'); res.json(item);
 });
 app.delete('/api/admin/doctors/:id', sameOrigin, async (req, res) => {
@@ -273,13 +281,62 @@ app.delete('/api/admin/doctors/:id', sameOrigin, async (req, res) => {
   if (!item) throw fail(404, 'Doctor not found');
   res.json({ ok: true });
 });
-const settingsEdit = z.object({ address: z.string().trim().max(300).optional(), phone: z.string().trim().max(30).optional(), email: z.email().or(z.literal('')).optional(), whatsapp: optionalHttpsUrl, openingHours: z.string().trim().max(300).optional(), mapUrl: optionalHttpsUrl, availableDays: z.array(z.number().int().min(0).max(6)).max(7).optional(), slots: z.array(z.string().regex(/^\d{2}:\d{2}$/)).max(48).optional(), approved: z.boolean().optional() });
+const googleMapsUrl = z.string().url().max(1000).refine(value => {
+  try { const url = new URL(value); return url.protocol === 'https:' && ['maps.google.com','google.com','www.google.com','maps.app.goo.gl','goo.gl'].includes(url.hostname) && (url.hostname.includes('google.com') ? (url.pathname === '/' || url.pathname.startsWith('/maps')) : true); } catch { return false; }
+}, 'Use an HTTPS Google Maps URL');
+const whatsappUrl = z.string().url().max(500).refine(value => {
+  try { const url = new URL(value); return url.protocol === 'https:' && (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com'); } catch { return false; }
+}, 'Use a wa.me or api.whatsapp.com link');
+const socialUrl=z.string().url().max(500).refine(value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}},'Use an HTTPS social profile URL').or(z.literal('')).optional();
+const settingsEdit = z.object({
+  facebookUrl:socialUrl,instagramUrl:socialUrl,youtubeUrl:socialUrl,
+  displayedEmail: z.email().or(z.literal('')).optional(), tagline: z.string().trim().max(150).optional(), timezone: z.literal('Asia/Kolkata').or(z.literal('')).optional(),
+  screenshotAddress: z.string().trim().max(500).optional(), draftDisplayedEmail: z.email().or(z.literal('')).optional(), draftTagline: z.string().trim().max(150).optional(), draftTimezone: z.literal('Asia/Kolkata').or(z.literal('')).optional(), contentSource: z.string().trim().max(300).optional(),
+  address: z.string().trim().max(300).optional(), phone: z.string().trim().max(30).optional(), email: z.email().or(z.literal('')).optional(), whatsapp: whatsappUrl.or(z.literal('')).optional(),
+  openingHours: z.string().trim().max(300).optional(), emergencyInstructions: z.string().trim().max(1000).optional(), mapUrl: googleMapsUrl.or(z.literal('')).optional(), source: z.preprocess(value => value === '' ? undefined : value, z.string().url().max(500).optional()),
+  draftAddress: z.string().trim().max(300).optional(), draftPhone: z.string().trim().max(30).optional(), draftEmail: z.email().or(z.literal('')).optional(), draftWhatsapp: whatsappUrl.or(z.literal('')).optional(),
+  draftOpeningHours: z.string().trim().max(300).optional(), draftEmergencyInstructions: z.string().trim().max(1000).optional(), draftMapUrl: googleMapsUrl.or(z.literal('')).optional(), draftSource: z.preprocess(value => value === '' ? undefined : value, z.string().url().max(500).optional()), draftReviewNotes: z.array(z.string().trim().max(250)).max(10).optional(),
+  availableDays: z.array(z.number().int().min(0).max(6)).max(7).optional(), slots: z.array(z.string().regex(/^\d{2}:\d{2}$/)).max(48).optional(), approved: z.boolean().optional()
+});
 app.get('/api/admin/clinic-settings', async (_req, res) => res.json(await ClinicSettings.findOne({ key: 'clinic' }).lean() || {}));
-app.patch('/api/admin/clinic-settings', sameOrigin, async (req, res) => res.json(await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: parse(settingsEdit, req.body) }, { upsert: true, returnDocument: 'after', runValidators: true })));
+app.patch('/api/admin/clinic-settings', sameOrigin, async (req, res) => {
+  const input = parse(settingsEdit, req.body);
+  // Saving contact details must not turn an unset booking schedule into empty
+  // arrays. Return the stored shape so the editor also preserves unset fields.
+  const item = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, {
+    $set: input, $setOnInsert: input.approved === undefined ? { approved: false } : {}
+  }, { upsert: true, returnDocument: 'after', runValidators: true, setDefaultsOnInsert: false }).lean();
+  res.json(item);
+});
 const siteSettingsEdit = z.object({ heroImage: optionalLocalAsset, mobileHeroImage: optionalLocalAsset, seoTitle: z.string().trim().max(100).optional(), seoDescription: z.string().trim().max(300).optional(), mission: z.string().trim().max(1000).optional(), vision: z.string().trim().max(1000).optional(), approved: z.boolean().optional() });
 app.get('/api/admin/site-settings', async (_req, res) => res.json(await SiteSettings.findOne({ key: 'site' }).lean() || {}));
-app.patch('/api/admin/site-settings', sameOrigin, async (req, res) => res.json(await SiteSettings.findOneAndUpdate({ key: 'site' }, { $set: parse(siteSettingsEdit, req.body) }, { upsert: true, returnDocument: 'after', runValidators: true })));
-app.get('/api/admin/contact', async (_req, res) => res.json(await ContactEnquiry.find().sort({ createdAt: -1 }).limit(100).lean()));
+app.patch('/api/admin/site-settings', sameOrigin, async (req, res) => {const input=parse(siteSettingsEdit,req.body);await validateDoctorImage(input.heroImage);await validateDoctorImage(input.mobileHeroImage);res.json(await SiteSettings.findOneAndUpdate({key:'site'},{$set:input},{upsert:true,returnDocument:'after',runValidators:true}));});
+const contentEdit = z.object({
+  key: z.string().regex(/^[a-z0-9-]{3,100}$/), kind: z.enum(['leadership','journey','video']),
+  title: z.string().trim().min(2).max(150), role: z.string().trim().max(150).optional(), category: z.string().trim().max(100).optional(),
+  description: z.string().trim().max(2000).optional(), image: optionalLocalAsset, alt: z.string().trim().max(200).optional(),
+  videoUrl: z.string().refine(value=>!value||validVideoUrl(value),'Use an HTTPS MP4 or valid YouTube/Vimeo video URL').optional(),
+  order: z.number().int().min(0).max(1000), approved: z.boolean(), thumbnailApproved: z.boolean(), source: z.string().trim().max(300).optional()
+});
+async function validateContent(input: z.infer<typeof contentEdit>) {
+  await validateDoctorImage(input.image);
+  if(input.approved && input.kind==='video' && (!input.videoUrl || !input.image || !input.thumbnailApproved)) throw fail(400,'Publishing a video requires a valid video source and an approved thumbnail');
+  if(input.approved && input.image && !input.alt) throw fail(400,'Add accessible alt text before publishing');
+}
+app.get('/api/site-content', async (_req,res)=>{const items=await SiteContent.find(config.demo?{$or:[{approved:true},{kind:'journey',seedBatch:DEMO_BATCH}]}:{approved:true}).select('-source -__v').sort({order:1}).lean();const allowed=await Promise.all(items.map(async item=>{if(item.kind!=='video')return true;if(!validVideoUrl(item.videoUrl)||!item.thumbnailApproved||!item.image||!item.alt)return false;return item.image.startsWith('/api/media/')?safe(item.image.slice('/api/media/'.length))&&!!await MediaAsset.exists({_id:item.image.slice('/api/media/'.length),approved:true,mimeType:/^image\//}):item.image.startsWith('/assets/')}));res.json(items.filter((_,index)=>allowed[index]))});
+app.get('/api/admin/site-content', async (_req,res)=>res.json(await SiteContent.find().sort({kind:1,order:1}).lean()));
+app.post('/api/admin/site-content',sameOrigin,async(req,res)=>{const input=parse(contentEdit,req.body);await validateContent(input);res.status(201).json(await SiteContent.create(input))});
+app.patch('/api/admin/site-content/:id',sameOrigin,async(req,res)=>{if(!safe(req.params.id))throw fail(404,'Content not found');const input=parse(contentEdit,req.body);await validateContent(input);const item=await SiteContent.findByIdAndUpdate(req.params.id,input,{returnDocument:'after',runValidators:true});if(!item)throw fail(404,'Content not found');res.json(item)});
+app.delete('/api/admin/site-content/:id',sameOrigin,async(req,res)=>{if(!safe(req.params.id))throw fail(404,'Content not found');if(!await SiteContent.findByIdAndDelete(req.params.id))throw fail(404,'Content not found');res.json({ok:true})});
+app.get('/api/admin/contact', async (req,res)=>{
+  if(req.query.page===undefined)return res.json(await ContactEnquiry.find().sort({createdAt:-1,_id:-1}).limit(100).lean());
+  const page=Math.max(1,Math.floor(Number(req.query.page))||1),search=String(req.query.search||'').trim().slice(0,100).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const filter=search?{$or:[{name:{$regex:search,$options:'i'}},{email:{$regex:search,$options:'i'}},{phone:{$regex:search}}]}:{};
+  const total=await ContactEnquiry.countDocuments(filter),pages=Math.max(1,Math.ceil(total/10)),currentPage=Math.min(page,pages);
+  const items=await ContactEnquiry.find(filter).sort({createdAt:-1,_id:-1}).skip((currentPage-1)*10).limit(10).select('name createdAt').lean();
+  res.json({items,total,pages,page:currentPage});
+});
+app.get('/api/admin/contact/:id',async(req,res)=>{if(!safe(req.params.id))throw fail(404,'Enquiry not found');const item=await ContactEnquiry.findById(req.params.id).lean();if(!item)throw fail(404,'Enquiry not found');res.json(item)});
 app.delete('/api/admin/contact/:id', sameOrigin, async (req, res) => {
   if (!safe(req.params.id)) throw fail(404, 'Enquiry not found');
   const item = await ContactEnquiry.findByIdAndDelete(req.params.id);
@@ -335,7 +392,7 @@ app.get('/api/media/:id', async (req, res) => {
     if (!asset.providerId || !asset.providerResourceType) throw fail(502, 'Cloudinary media metadata is incomplete');
     const optimized = asset.providerResourceType === 'image'
       ? cloudinary.url(asset.providerId, { resource_type: 'image', type: 'authenticated', secure: true, sign_url: true, quality: 'auto', fetch_format: 'auto' })
-      : cloudinary.url(asset.providerId, { resource_type: 'raw', type: 'authenticated', secure: true, sign_url: true, format: asset.providerFormat || 'glb' });
+      : cloudinaryPreview(asset);
     const file = await readCloudinaryAsset(optimized, asset.providerResourceType === 'image' ? 0 : asset.size);
     res.setHeader('Cache-Control','private, no-store'); res.setHeader('Cross-Origin-Resource-Policy','cross-origin'); res.setHeader('X-Content-Type-Options','nosniff');
     return res.type(file.contentType || asset.mimeType).send(file.bytes);
@@ -384,7 +441,7 @@ app.delete('/api/admin/media/:id', sameOrigin, async (req, res) => {
   if (!safe(req.params.id)) throw fail(404, 'Media not found');
   const item = await MediaAsset.findById(req.params.id); if (!item) throw fail(404, 'Media not found');
   const url = `/api/media/${item.id}`;
-  if (await Treatment.exists({ $or:[{image:url},{modelAsset:url}] }) || await Doctor.exists({image:url}) || await Gallery.exists({ image:url }) || await SiteSettings.exists({ $or:[{heroImage:url},{mobileHeroImage:url}] })) throw fail(409, 'Media is still referenced by published or draft content');
+  if (await Treatment.exists({ $or:[{image:url},{modelAsset:url}] }) || await Doctor.exists({image:url}) || await Gallery.exists({ image:url }) || await SiteContent.exists({image:url}) || await SiteSettings.exists({ $or:[{heroImage:url},{mobileHeroImage:url}] })) throw fail(409, 'Media is still referenced by published or draft content');
   if (item.provider === 'cloudinary' && item.providerId && item.providerResourceType) {
     await cloudinary.uploader.destroy(item.providerId, { resource_type:item.providerResourceType, type:'authenticated', invalidate:true });
   }
@@ -392,10 +449,11 @@ app.delete('/api/admin/media/:id', sameOrigin, async (req, res) => {
 });
 const galleryEdit = z.object({ title: z.string().trim().min(2).max(150), category: z.string().trim().min(2).max(80), image: httpsUrl.or(localAsset), approved: z.boolean().optional() });
 app.get('/api/admin/gallery', async (_req, res) => res.json(await Gallery.find().lean()));
-app.post('/api/admin/gallery', sameOrigin, async (req, res) => res.status(201).json(await Gallery.create(parse(galleryEdit, req.body))));
+app.post('/api/admin/gallery', sameOrigin, async (req, res) => {const input=parse(galleryEdit,req.body);await validateDoctorImage(input.image);res.status(201).json(await Gallery.create(input));});
 app.patch('/api/admin/gallery/:id', sameOrigin, async (req, res) => {
   if (!safe(req.params.id)) throw fail(404, 'Image not found');
-  const item = await Gallery.findByIdAndUpdate(req.params.id, parse(galleryEdit.partial(), req.body), { returnDocument: 'after', runValidators: true });
+  const input=parse(galleryEdit.partial(),req.body);await validateDoctorImage(input.image);
+  const item = await Gallery.findByIdAndUpdate(req.params.id, input, { returnDocument: 'after', runValidators: true });
   if (!item) throw fail(404, 'Image not found'); res.json(item);
 });
 app.delete('/api/admin/gallery/:id', sameOrigin, async (req, res) => {
@@ -404,18 +462,16 @@ app.delete('/api/admin/gallery/:id', sameOrigin, async (req, res) => {
   if (!item) throw fail(404, 'Image not found');
   res.json({ ok: true });
 });
-const testimonialEdit = z.object({ quote: z.string().trim().max(500).optional(), attribution: z.string().trim().max(100).optional(), verified: z.boolean().optional(), active: z.boolean().optional(), permissionToPublish: z.boolean().optional(), provenance: z.string().trim().max(200).optional(), withdrawn: z.boolean().optional() });
-function validateTestimonialPublication(input: { quote?: string | null; attribution?: string | null; verified?: boolean; active?: boolean; permissionToPublish?: boolean; provenance?: string | null; withdrawn?: boolean }) {
-  if (input.active !== true || input.verified !== true || input.withdrawn === true) return;
-  if (!input.permissionToPublish || (input.quote || '').trim().length < 10 || (input.attribution || '').trim().length < 2 || !(input.provenance || '').trim()) {
-    throw fail(400, 'Publishing requires a quote, attribution, confirmed permission, and provenance');
-  }
+const testimonialEdit = z.object({ quote: z.string().trim().max(500).optional(), attribution: z.string().trim().max(100).optional(), verified: z.boolean().optional(), active: z.boolean().optional(), permissionToPublish: z.boolean().optional(), provenance: z.string().trim().max(200).optional(), consentDate:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).or(z.literal('')).optional(), withdrawn: z.boolean().optional() });
+function validateTestimonialPublication(input: Parameters<typeof testimonialPublishable>[0]) {
+  if(input.active===true&&input.verified===true&&input.withdrawn!==true&&!testimonialPublishable({...input,withdrawn:input.withdrawn??false}))throw fail(400,'Publishing requires editorial approval, confirmed consent, a valid consent date, quote, attribution and private source reference');
 }
 app.get('/api/admin/testimonials', async (_req, res) => res.json(await Testimonial.find().lean()));
-app.post('/api/admin/testimonials', sameOrigin, async (req, res) => { const input = parse(testimonialEdit, req.body); validateTestimonialPublication(input); res.status(201).json(await Testimonial.create(input)); });
+app.post('/api/admin/testimonials', sameOrigin, async (req, res) => { const input = parse(testimonialEdit, req.body); if(input.withdrawn){input.active=false;input.permissionToPublish=false} validateTestimonialPublication(input); res.status(201).json(await Testimonial.create(input)); });
 app.patch('/api/admin/testimonials/:id', sameOrigin, async (req, res) => {
   if (!safe(req.params.id)) throw fail(404, 'Testimonial not found');
   const changes = parse(testimonialEdit.partial(), req.body);
+  if(changes.withdrawn){changes.active=false;changes.permissionToPublish=false}
   const current = await Testimonial.findById(req.params.id).lean();
   if (!current) throw fail(404, 'Testimonial not found');
   validateTestimonialPublication({ ...current, ...changes });
@@ -430,18 +486,30 @@ app.delete('/api/admin/testimonials/:id', sameOrigin, async (req, res) => {
 });
 app.use((_req, _res, next) => next(fail(404, 'Not found')));
 app.use((error: Error & { status?: number; code?: number }, _req: Request, res: Response, _next: NextFunction) => {
-  if (error.code === 11000) return res.status(409).json({ error: 'This appointment slot is already reserved' });
+  if ((error as Error & {type?:string}).type === 'entity.parse.failed') return res.status(400).json({error:'Invalid JSON input'});
+  if (error.code === 11000) return res.status(409).json({ error: _req.path.includes('/site-content') ? 'A content entry with this key already exists' : 'This appointment slot is already reserved' });
   const status = error.status && error.status >= 400 && error.status < 600 ? error.status : 500;
   res.status(status).json({ error: status === 500 ? 'Internal server error' : error.message });
 });
 
-const uri = process.env.MONGODB_URI;
-if (!uri || !secret || secret.length < 32) throw new Error('Set MONGODB_URI and a JWT_SECRET of at least 32 characters');
+const {uri} = config;
 // Keep index creation ordered so the legacy sparse compound media index is
 // removed before the replacement partial index is built. The API does not
 // listen until every declared index is ready.
 mongoose.set('autoIndex', false);
-await mongoose.connect(uri);
+try {
+  await mongoose.connect(uri, {serverSelectionTimeoutMS:10000});
+} catch {
+  console.error(uri.startsWith('mongodb+srv:')
+    ? 'API startup failed: MongoDB Atlas connection could not be established. Check Atlas network access, cluster availability and TLS/network connectivity. For local development, run npm run dev from the repository root.'
+    : 'API startup failed: MongoDB connection could not be established. Confirm the local MongoDB service is running and MONGODB_URI is correct.');
+  process.exit(1);
+}
+try {
+if(config.production)await assertProductionDataClean();
+// An empty Atlas staging DB has no media namespace yet. Ensure the collection
+// exists before inspecting legacy indexes; this never inserts/publishes data.
+await MediaAsset.createCollection();
 const mediaIndexes = await MediaAsset.collection.indexes();
 const legacyMediaIndex = mediaIndexes.find(index => index.name === 'provider_1_providerId_1'
   && index.sparse === true
@@ -449,9 +517,9 @@ const legacyMediaIndex = mediaIndexes.find(index => index.name === 'provider_1_p
   && !index.partialFilterExpression);
 if (legacyMediaIndex?.name) await MediaAsset.collection.dropIndex(legacyMediaIndex.name);
 await Promise.all([
-  Admin.createIndexes(), Appointment.createIndexes(), AuditLog.createIndexes(),
+  SiteContent.createIndexes(), Admin.createIndexes(), Appointment.createIndexes(), AuditLog.createIndexes(),
   ClinicSettings.createIndexes(), ContactEnquiry.createIndexes(), Doctor.createIndexes(),
   Gallery.createIndexes(), MediaAsset.createIndexes(), SiteSettings.createIndexes(),
   Testimonial.createIndexes(), Treatment.createIndexes(), AppointmentSlot.createIndexes()
-]);
-app.listen(Number(process.env.PORT) || 4000, () => console.log('Smilix API ready'));
+]); } catch(error) { console.error(error instanceof Error&&error.message.startsWith('Production startup refused:')?error.message:'API startup failed: database indexes could not be initialized. Review the migration procedure.'); process.exit(1); }
+app.listen(config.port, config.demo?'127.0.0.1':'0.0.0.0', () => console.log('Smilix API ready'));

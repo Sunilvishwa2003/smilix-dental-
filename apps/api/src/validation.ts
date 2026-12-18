@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const appointmentFields = z.object({
   patientName: z.string().trim().min(2).max(100),
-  phone: z.string().trim().regex(/^\+?[0-9\s-]{10,16}$/),
+  phone: z.string().trim().regex(/^\+?(?=(?:[ -]*\d){10,16}[ -]*$)[0-9 -]{10,16}$/),
   email: z.email().max(254),
   treatment: z.string().regex(/^[a-f\d]{24}$/i),
   doctor: z.string().regex(/^[a-f\d]{24}$/i).optional(),
@@ -25,3 +25,11 @@ export function validSlot(date: string, time: string, allowedSlots = slots) {
   const now = kolkataNow();
   return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date && allowedSlots.includes(time) && (date > now.date || date === now.date && time > now.time);
 }
+
+export function testimonialPublishable(input:{quote?:string|null;attribution?:string|null;verified?:boolean;active?:boolean;permissionToPublish?:boolean;provenance?:string|null;consentDate?:string|null;withdrawn?:boolean},today=kolkataNow().date){
+  const date=input.consentDate||'';
+  const parsed=new Date(`${date}T00:00:00Z`);
+  return input.active===true&&input.verified===true&&input.permissionToPublish===true&&input.withdrawn===false&&(input.quote||'').trim().length>=10&&(input.attribution||'').trim().length>=2&&!!(input.provenance||'').trim()&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(parsed.valueOf())&&parsed.toISOString().slice(0,10)===date&&date<=today;
+}
+
+export function validVideoUrl(value?:string|null){try{if(!value||value.length>2000)return false;const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password)return false;if(/\.mp4$/i.test(u.pathname))return true;const id=/^[A-Za-z0-9_-]{11}$/;if(u.hostname==='youtu.be')return id.test(u.pathname.slice(1));if(['youtube.com','www.youtube.com'].includes(u.hostname))return u.pathname==='/watch'?id.test(u.searchParams.get('v')||''):/^\/(embed|shorts)\/[A-Za-z0-9_-]{11}$/.test(u.pathname);return ['vimeo.com','www.vimeo.com'].includes(u.hostname)&&/^\/\d+$/.test(u.pathname)}catch{return false}}

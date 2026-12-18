@@ -1,0 +1,71 @@
+# UNAPPROVED PAID REFERENCE ONLY ? excluded from the INR 0 internship demo.
+# Do not sync or provision. Source worker is retained for future authorized use.
+# REVIEW ONLY: dedicated staging. Do not sync/provision without owner approval.
+# Paid proposal: two 0.5c-512mb services (~US$14/month compute before extras).
+# Frontend is Vercel; no Render frontend or local persistent-disk requirement.
+previews:
+  generation: "off"
+services:
+  - type: web
+    name: smilix-staging-api
+    runtime: node
+    rootDir: .
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build -w apps/api
+    startCommand: node apps/api/dist/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.x
+      - key: MEDIA_STORAGE_PROVIDER
+        value: cloudinary
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        sync: false
+      - key: BOOKING_EMAIL_ENABLED
+        value: "false"
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: smilix-staging-media
+  - type: worker
+    name: smilix-staging-notifications
+    runtime: node
+    rootDir: .
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build -w apps/api
+    startCommand: node apps/api/dist/notification-worker.js
+    maxShutdownDelaySeconds: 90
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.x
+      # Separate credentials; SAME Atlas staging database as API.
+      - key: MONGODB_URI
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_FROM
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false

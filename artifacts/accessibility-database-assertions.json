@@ -1,0 +1,11 @@
+{
+  "referenceMatches": true,
+  "treatmentMatches": true,
+  "doctorMatches": true,
+  "rescheduleMatches": true,
+  "cancelled": true,
+  "consentRecorded": true,
+  "historyMatches": true,
+  "networkRetryContactStored": true,
+  "deletedEnquiryAbsent": true
+}

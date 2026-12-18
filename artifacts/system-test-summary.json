@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-17",
+  "status": "PASS within recorded local scope",
+  "unitTests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "typecheck": "PASS",
+  "apiIntegration": "PASS: disposable MongoDB",
+  "browserScenarioGroups": 10,
+  "publicRoutes": 17,
+  "treatmentDetailRoutes": 8,
+  "cardWidths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "distinctCardImages": 8,
+  "treatmentGlbRequests": 0,
+  "freshAxeAudits": 27,
+  "axeViolations": 0,
+  "databaseAssertions": "PASS",
+  "localMediaCompatibility": "PASS",
+  "productionBuild": "PASS: 14 generated pages",
+  "isolationPortGuard": "PASS: occupied port refused, zero connections",
+  "cleanup": "PASS: databases/media/test listeners/temporary build output removed",
+  "normalPreview": {
+    "web": 3000,
+    "api": 4000,
+    "health": 200
+  },
+  "requirementTotals": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "newlyPromotedRequirements": [],
+  "notTested": [
+    "Live SMTP delivery",
+    "Production or staging infrastructure and backup restoration",
+    "Manual screen reader",
+    "Physical devices and native browser zoom",
+    "Full security/load audit",
+    "Live Cloudinary round trip not rerun; prior passing evidence retained"
+  ],
+  "applicationDefectsReproduced": 0,
+  "testHarnessCorrections": [
+    "MCP VM disallows dynamic imports: save progress in preview localStorage and collect to artifacts",
+    "Scroll lazy images into view before decode and bound waits",
+    "Use actual Contact confirmation text",
+    "Open review accordion only when closed"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-16",
+  "environment": {
+    "frontendOrigin": "http://localhost:3022",
+    "apiOrigin": "http://localhost:4022",
+    "healthStatus": 200,
+    "database": "disposable local MongoDB fixture",
+    "cleanup": {
+      "enquiriesRemoved": 2,
+      "fixtureDatabaseDropped": true,
+      "fixtureListenersStopped": true,
+      "isolatedNextOutputRemoved": true
+    }
+  },
+  "clinicSettings": {
+    "localReferenceDraftPresent": true,
+    "approvalRemainsFalse": true,
+    "publicContactFieldsRemainBlank": true,
+    "draftSourcePresent": true,
+    "clientReviewNotes": 3,
+    "emergencyInstructionsDraftEmpty": true,
+    "draftPublicResponseKeys": [],
+    "syntheticDraftHidden": true,
+    "syntheticApprovalRendered": true,
+    "editsPersistedAfterReload": true,
+    "unpublishingRemovedPublicDetails": true,
+    "invalidMapHostRejected": 400
+  },
+  "publicContact": {
+    "callLink": "tel: present",
+    "emailLink": "mailto: present",
+    "whatsappLink": "wa.me present",
+    "directionsLink": "Google Maps directions present",
+    "emergencyFallbackVisibleWithoutApprovedText": true,
+    "iframeTitleAccessible": true,
+    "directionsFallbackPresent": true,
+    "mapFrameDesktopPx": [1210, 480],
+    "mapFrameMobile390Px": [344, 320],
+    "googleMapTileRequests": "HTTP 404 in isolated browser; map artwork incomplete; verify approved real location in client browser"
+  },
+  "form": {
+    "labelsPresent": true,
+    "requiredFields": ["name", "email", "message"],
+    "emptyFormNativeValidation": true,
+    "emailInputUsesNativeTypeEmail": true,
+    "malformedEmailValueTest": "not separately asserted in this batch",
+    "simulated503ShowsRetry": true,
+    "retrySucceeded": true,
+    "savedRecordReturnedByAuthenticatedMongoBackedInbox": true,
+    "rapidDoubleClickPostCount": 1,
+    "rapidDoubleClickSucceeded": true,
+    "syntheticRecordsDeleted": 2
+  },
+  "responsiveWidths": [320, 390, 768, 1024, 1440],
+  "horizontalOverflow": false,
+  "keyboardNavigation": "Tab reaches the site navigation; form labels are associated with their controls",
+  "screenshots": [
+    "artifacts/contact-desktop.png",
+    "artifacts/contact-mobile.png"
+  ],
+  "checks": {
+    "apiHealth": "passed",
+    "apiTests": "4/4 passed",
+    "apiTypecheck": "passed",
+    "webTypecheck": "passed",
+    "apiBuild": "passed",
+    "webProductionBuild": "passed; 14 routes",
+    "gitDiffCheck": "passed; line-ending conversion warnings only"
+  },
+  "remaining": [
+    "Client approval required for real clinic contact details and schedule",
+    "Confirm exact landmark and current opening hours",
+    "Client must provide clinic-specific emergency instructions",
+    "Verify the actual approved map location and tile rendering in a normal client browser"
+  ],
+  "verifiedRequirementCount": "68/93"
+}

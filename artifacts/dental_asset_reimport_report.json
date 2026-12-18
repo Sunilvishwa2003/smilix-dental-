@@ -51,18 +51,18 @@
           "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
         },
-        "Implant collar | champagne titanium": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.8199999928474426,
-          "roughness": 0.2199999988079071,
-          "renderMethod": "DITHERED"
-        },
         "Implant | brushed titanium": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.9200000166893005,
           "roughness": 0.23999999463558197,
+          "renderMethod": "DITHERED"
+        },
+        "Implant collar | champagne titanium": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.8199999928474426,
+          "roughness": 0.2199999988079071,
           "renderMethod": "DITHERED"
         }
       },
@@ -92,6 +92,13 @@
           "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
         },
+        "Pulp | coral vascular tissue": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.0,
+          "roughness": 0.36000001430511475,
+          "renderMethod": "DITHERED"
+        },
         "Gingiva | muted rose": {
           "alpha": 1.0,
           "transmission": 0.0,
@@ -104,13 +111,6 @@
           "transmission": 0.0,
           "metallic": 0.0,
           "roughness": 0.3199999928474426,
-          "renderMethod": "DITHERED"
-        },
-        "Pulp | coral vascular tissue": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.0,
-          "roughness": 0.36000001430511475,
           "renderMethod": "DITHERED"
         }
       },
@@ -216,18 +216,18 @@
           "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
         },
-        "Instrument | surgical stainless steel": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9399999976158142,
-          "roughness": 0.20999999344348907,
-          "renderMethod": "DITHERED"
-        },
         "Implant | brushed titanium.001": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.9200000166893005,
           "roughness": 0.23999999463558197,
+          "renderMethod": "DITHERED"
+        },
+        "Instrument | surgical stainless steel": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.9399999976158142,
+          "roughness": 0.20999999344348907,
           "renderMethod": "DITHERED"
         }
       },
@@ -278,13 +278,6 @@
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Implant | brushed titanium.002": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9200000166893005,
-          "roughness": 0.23999999463558197,
-          "renderMethod": "DITHERED"
-        },
         "Gingiva | muted rose.001": {
           "alpha": 1.0,
           "transmission": 0.0,
@@ -292,11 +285,11 @@
           "roughness": 0.4000000059604645,
           "renderMethod": "DITHERED"
         },
-        "Instrument | surgical stainless steel.001": {
+        "Porcelain | warm translucent enamel.005": {
           "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9399999976158142,
-          "roughness": 0.20999999344348907,
+          "transmission": 0.05000000074505806,
+          "metallic": 0.0,
+          "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
         },
         "Implant collar | champagne titanium.001": {
@@ -306,11 +299,18 @@
           "roughness": 0.2199999988079071,
           "renderMethod": "DITHERED"
         },
-        "Porcelain | warm translucent enamel.005": {
+        "Implant | brushed titanium.002": {
           "alpha": 1.0,
-          "transmission": 0.05000000074505806,
-          "metallic": 0.0,
-          "roughness": 0.18000000715255737,
+          "transmission": 0.0,
+          "metallic": 0.9200000166893005,
+          "roughness": 0.23999999463558197,
+          "renderMethod": "DITHERED"
+        },
+        "Instrument | surgical stainless steel.001": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.9399999976158142,
+          "roughness": 0.20999999344348907,
           "renderMethod": "DITHERED"
         }
       },
@@ -454,18 +454,18 @@
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Porcelain | warm translucent enamel.008": {
-          "alpha": 1.0,
-          "transmission": 0.05000000074505806,
-          "metallic": 0.0,
-          "roughness": 0.18000000715255737,
-          "renderMethod": "DITHERED"
-        },
         "Instrument | surgical stainless steel.002": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.9399999976158142,
           "roughness": 0.20999999344348907,
+          "renderMethod": "DITHERED"
+        },
+        "Equipment | deep glass display": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.18000000715255737,
+          "roughness": 0.14000000059604645,
           "renderMethod": "DITHERED"
         },
         "Implant | brushed titanium.003": {
@@ -475,11 +475,11 @@
           "roughness": 0.23999999463558197,
           "renderMethod": "DITHERED"
         },
-        "Equipment | deep glass display": {
+        "Porcelain | warm translucent enamel.008": {
           "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.18000000715255737,
-          "roughness": 0.14000000059604645,
+          "transmission": 0.05000000074505806,
+          "metallic": 0.0,
+          "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
         },
         "Laser | cyan emitter": {
@@ -621,18 +621,11 @@
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Implant | brushed titanium.005": {
+        "Whitening | warm enamel reference": {
           "alpha": 1.0,
           "transmission": 0.0,
-          "metallic": 0.9200000166893005,
-          "roughness": 0.23999999463558197,
-          "renderMethod": "DITHERED"
-        },
-        "Laser | cyan emitter.001": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.05999999865889549,
-          "roughness": 0.11999999731779099,
+          "metallic": 0.0,
+          "roughness": 0.23000000417232513,
           "renderMethod": "DITHERED"
         },
         "Porcelain | warm translucent enamel.011": {
@@ -649,11 +642,11 @@
           "roughness": 0.20999999344348907,
           "renderMethod": "DITHERED"
         },
-        "Whitening | warm enamel reference": {
+        "Implant | brushed titanium.005": {
           "alpha": 1.0,
           "transmission": 0.0,
-          "metallic": 0.0,
-          "roughness": 0.23000000417232513,
+          "metallic": 0.9200000166893005,
+          "roughness": 0.23999999463558197,
           "renderMethod": "DITHERED"
         },
         "Implant collar | champagne titanium.002": {
@@ -661,6 +654,13 @@
           "transmission": 0.0,
           "metallic": 0.8199999928474426,
           "roughness": 0.2199999988079071,
+          "renderMethod": "DITHERED"
+        },
+        "Laser | cyan emitter.001": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.05999999865889549,
+          "roughness": 0.11999999731779099,
           "renderMethod": "DITHERED"
         }
       },
@@ -694,32 +694,11 @@
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Instrument | surgical stainless steel.005": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9399999976158142,
-          "roughness": 0.20999999344348907,
-          "renderMethod": "DITHERED"
-        },
-        "Laser | cyan emitter.002": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.05999999865889549,
-          "roughness": 0.11999999731779099,
-          "renderMethod": "DITHERED"
-        },
         "Implant | brushed titanium.006": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.9200000166893005,
           "roughness": 0.23999999463558197,
-          "renderMethod": "DITHERED"
-        },
-        "Denture | polished gingival acrylic.001": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.0,
-          "roughness": 0.23000000417232513,
           "renderMethod": "DITHERED"
         },
         "Equipment | deep glass display.001": {
@@ -729,11 +708,32 @@
           "roughness": 0.14000000059604645,
           "renderMethod": "DITHERED"
         },
+        "Laser | cyan emitter.002": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.05999999865889549,
+          "roughness": 0.11999999731779099,
+          "renderMethod": "DITHERED"
+        },
+        "Denture | polished gingival acrylic.001": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.0,
+          "roughness": 0.23000000417232513,
+          "renderMethod": "DITHERED"
+        },
         "Porcelain | warm translucent enamel.012": {
           "alpha": 1.0,
           "transmission": 0.05000000074505806,
           "metallic": 0.0,
           "roughness": 0.18000000715255737,
+          "renderMethod": "DITHERED"
+        },
+        "Instrument | surgical stainless steel.005": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.9399999976158142,
+          "roughness": 0.20999999344348907,
           "renderMethod": "DITHERED"
         }
       },

@@ -168,6 +168,7 @@ try {
     });
   });
 } finally {
+  process.stdin.pause();
   if (connected) await mongoose.disconnect().catch(() => {});
   await Promise.all([stopProcess(api), stopProcess(web)]);
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 }).then(async () => {

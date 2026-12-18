@@ -1,0 +1,46 @@
+// API and workers run only against a unique local DB and capture-only SMTP.
+import assert from 'node:assert/strict';
+import net from 'node:net';
+import {spawn} from 'node:child_process';
+import {randomBytes} from 'node:crypto';
+import {setTimeout as delay} from 'node:timers/promises';
+import {writeFile,rm} from 'node:fs/promises';
+import path from 'node:path';
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+import {Appointment,Treatment,ClinicSettings,Admin} from '../apps/api/dist/models.js';
+const name=`smilix_outbox_test_${Date.now()}`,uri=`mongodb://127.0.0.1:27017/${name}`;
+const env={...process.env,MONGODB_URI:uri,JWT_SECRET:randomBytes(48).toString('hex'),NODE_ENV:'test',PORT:'4043',WEB_ORIGIN:'http://localhost:3043',MEDIA_STORAGE_PROVIDER:'local',MEDIA_DIR:`data/${name}`,CLOUDINARY_CLOUD_NAME:'',CLOUDINARY_API_KEY:'',CLOUDINARY_API_SECRET:'',BOOKING_EMAIL_ENABLED:'true',SMTP_HOST:'',SMTP_FROM:'',SMTP_USER:'',SMTP_PASSWORD:''};
+const workerEnv={...env,SMTP_HOST:'127.0.0.1',SMTP_PORT:'4053',SMTP_FROM:'clinic@example.invalid',SMTP_USER:'qa',SMTP_PASSWORD:'synthetic-only',SMTP_ALLOW_INSECURE_LOCAL:'true',NOTIFICATION_TEST_FAST:'true'};
+let api,server,mode='accept',rcpts=0;const workers=new Set(),sockets=new Set(),messages=[];
+const report={status:'FAIL',checks:{},cleanup:false,externalEmailSent:false,deliveryVerified:false};
+const poll=async(fn,label)=>{for(let i=0;i<160;i++){if(await fn())return;await delay(50)}throw Error(label)};
+const startWorker=()=>{const p=spawn(process.execPath,['dist/notification-worker.js'],{cwd:'apps/api',env:workerEnv,stdio:'ignore'});workers.add(p);return p};
+const stop=async p=>{if(p&&p.exitCode===null){p.kill('SIGKILL');await Promise.race([new Promise(r=>p.once('exit',r)),delay(3000)])}workers.delete(p)};
+const startApi=async()=>{api=spawn(process.execPath,['dist/index.js'],{cwd:'apps/api',env,stdio:'ignore'});await poll(async()=>{if(api.exitCode!==null)throw Error('Fixture API startup');try{return(await fetch('http://localhost:4043/api/health')).ok}catch{return false}},'API health')};
+const status=async id=>(await Appointment.findById(id).lean()).acknowledgement.status;
+let treatment,sequence=0;
+const createJob=async(ack={})=>Appointment.create({patientName:'Synthetic outbox fixture',phone:'+919000000001',email:'capture@example.invalid',treatment,date:'2030-01-07',time:`${String(12+sequence).padStart(2,'0')}:00`,reference:`SMX-20261217-${(++sequence).toString(16).toUpperCase().padStart(12,'0')}`,status:'pending',privacyConsent:true,privacyConsentAt:new Date(),acknowledgement:{status:'queued',attempts:0,nextAttemptAt:new Date(),...ack}});
+const countData=ref=>messages.filter(x=>x.includes(ref)).length;
+try{
+ for(const port of [4043,4053])await new Promise((r,j)=>{const probe=net.createServer();probe.once('error',j);probe.listen({host:'127.0.0.1',port,exclusive:true},()=>probe.close(r))});
+ server=net.createServer(s=>{sockets.add(s);s.on('error',()=>{});s.on('close',()=>sockets.delete(s));s.write('220 capture.local ESMTP\r\n');let buffer='',inData=false;
+ s.on('data',part=>{buffer+=part;while(true){if(inData){const end=buffer.indexOf('\r\n.\r\n');if(end<0)return;messages.push(buffer.slice(0,end));buffer=buffer.slice(end+5);inData=false;if(mode!=='hold-data')setTimeout(()=>{if(!s.destroyed)s.write('250 accepted by local capture\r\n')},mode==='slow'?300:0);continue}const end=buffer.indexOf('\r\n');if(end<0)return;const line=buffer.slice(0,end);buffer=buffer.slice(end+2);if(/^EHLO|^HELO/i.test(line))s.write('250-capture.local\r\n250 AUTH PLAIN\r\n');else if(/^AUTH /i.test(line))s.write('235 auth ok\r\n');else if(/^RCPT TO/i.test(line)){rcpts++;s.write(mode==='reject'?'550 permanent recipient rejection\r\n':mode==='temporary-all'||mode==='temporary2'&&rcpts<=2?'450 temporary rejection\r\n':'250 ok\r\n')}else if(line==='DATA'){inData=true;s.write('354 send data\r\n')}else if(line==='QUIT')s.end('221 bye\r\n');else s.write('250 ok\r\n')}})});await new Promise(r=>server.listen(4053,'127.0.0.1',r));
+ await mongoose.connect(uri);await Promise.all([Appointment.init(),Treatment.init(),ClinicSettings.init(),Admin.init()]);
+ treatment=(await Treatment.create({slug:'outbox-fixture',name:'Synthetic outbox',summary:'Synthetic test only',active:true}))._id;await ClinicSettings.create({key:'clinic',approved:true,availableDays:[1,2,3,4,5,6],slots:['10:00','11:00']});
+ const password='QA-only-Outbox-Test-2026!';await Admin.create({email:'qa-outbox@smilix.invalid',passwordHash:await bcrypt.hash(password,4)});
+ await startApi();const day=new Date(Date.now()+30*86400000);while(day.getUTCDay()===0)day.setUTCDate(day.getUTCDate()+1);
+ const body={patientName:'Synthetic API fixture',phone:'+919000000001',email:'capture@example.invalid',treatment:String(treatment),date:day.toISOString().slice(0,10),time:'10:00',privacyConsent:true};
+ const response=await fetch('http://localhost:4043/api/appointments',{method:'POST',headers:{Origin:env.WEB_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify(body)});assert.equal(response.status,201);const receipt=await response.json();const saved=await Appointment.findOne({reference:receipt.reference});assert.equal(saved.acknowledgement.status,'queued');await stop(api);assert.equal(messages.length,0);
+ let worker=startWorker();await poll(async()=>await status(saved._id)==='provider-accepted','API restart queue recovery');assert.equal(countData(receipt.reference),1);report.checks.apiReceiptPersistsWithoutLiveRequest=true;
+ await stop(worker);const stale=await createJob({status:'preparing',attempts:1,leaseToken:'abandoned',leaseUntil:new Date(Date.now()-1000)});worker=startWorker();await poll(async()=>await status(stale._id)==='provider-accepted','stale preparer recovery');assert.equal(countData(stale.reference),1);assert.equal((await Appointment.findById(stale._id)).acknowledgement.attempts,2);report.checks.expiredPreSendClaimRecovered=true;
+ mode='temporary2';rcpts=0;const retried=await createJob();await poll(async()=>await status(retried._id)==='provider-accepted','transient retry');assert.equal(rcpts,3);assert.equal(countData(retried.reference),1);report.checks.transientFailureRetriesThenAccepts=true;
+ mode='temporary-all';rcpts=0;const exhausted=await createJob();await poll(async()=>await status(exhausted._id)==='exhausted','attempt cap');await delay(300);assert.equal(rcpts,3);assert.equal(countData(exhausted.reference),0);report.checks.threeAttemptCap=true;
+ mode='reject';rcpts=0;const rejected=await createJob();await poll(async()=>await status(rejected._id)==='permanent-failure','permanent reject');await delay(200);assert.equal(rcpts,1);report.checks.permanentRejectionNotRetried=true;
+ mode='slow';rcpts=0;const concurrent=await createJob();const other=startWorker();await poll(async()=>await status(concurrent._id)==='provider-accepted','concurrent claim');assert.equal(countData(concurrent.reference),1);assert.equal((await Appointment.findById(concurrent._id)).acknowledgement.attempts,1);report.checks.twoWorkersDoNotDuplicate=true;
+ await stop(other);mode='hold-data';const interrupted=await createJob();await poll(()=>countData(interrupted.reference)===1,'interrupt during SMTP');await stop(worker);await Appointment.updateOne({_id:interrupted._id},{$set:{'acknowledgement.leaseUntil':new Date(Date.now()-1000)}});
+ worker=startWorker();await poll(async()=>await status(interrupted._id)==='unverified','interrupted sending surfaced');await delay(300);assert.equal(countData(interrupted.reference),1);assert.equal(await Appointment.countDocuments({_id:interrupted._id,status:'pending'}),1);report.checks.ambiguousCrashSurfacedWithoutResend=true;
+ await startApi();assert.equal((await fetch('http://localhost:4043/api/admin/notifications/status')).status,401);const login=await fetch('http://localhost:4043/api/auth/login',{method:'POST',headers:{Origin:env.WEB_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify({email:'qa-outbox@smilix.invalid',password})});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];const view=await(await fetch('http://localhost:4043/api/admin/notifications/status',{headers:{Cookie:cookie}})).json();assert.equal(view.counts.unverified,1);assert.equal(view.counts.exhausted,1);assert.equal(view.counts['permanent-failure'],1);assert.equal(view.due,0);assert.equal(view.deliveryVerified,false);assert.ok(!JSON.stringify(view).includes('capture@example.invalid'));report.checks.protectedStatusSurfacesFailuresWithoutPatientData=true;
+ report.status='PASS';
+}catch(e){report.error=e.message;process.exitCode=1}
+finally{for(const p of [...workers])await stop(p);await stop(api);for(const s of sockets)s.destroy();if(server)await new Promise(r=>server.close(r));await mongoose.disconnect();const c=new mongoose.mongo.MongoClient(uri);await c.connect();try{assert.match(name,/^smilix_outbox_test_\d+$/);await c.db(name).dropDatabase();report.cleanup=!(await c.db('admin').admin().listDatabases()).databases.some(d=>d.name===name)}finally{await c.close()}const folder=path.resolve('apps/api',env.MEDIA_DIR);assert.ok(folder.startsWith(path.resolve('apps/api/data')+path.sep));await rm(folder,{recursive:true,force:true});await writeFile('artifacts/outbox-regressions.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report))}

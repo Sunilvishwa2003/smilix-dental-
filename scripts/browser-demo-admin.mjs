@@ -1,0 +1,12 @@
+async page=>{
+ page.setDefaultTimeout(12000);const base='http://localhost:3010';const assert=(v,s)=>{if(!v)throw Error(s)};const report={status:'PASS',phase:'admin-demo',widths:[]};
+ await page.goto(base+'/admin?section=appointments');await page.getByText('Showing 20 of 50',{exact:true}).waitFor();
+ const refs=()=>page.locator('tbody tr td:first-child button').allTextContents();const first=await refs();await page.getByRole('button',{name:'Next',exact:true}).click();await page.getByText('Page 2 of 3',{exact:true}).waitFor();const second=await refs();assert(second.length===20&&!second.some(r=>first.includes(r)),'Pagination duplicate');
+ await page.getByLabel('Filter status',{exact:true}).selectOption('pending');await page.getByText('Showing 12 of 12',{exact:true}).waitFor();await page.getByText('Page 1 of 1',{exact:true}).waitFor();report.pagination={pages:3,first:20,second:20,duplicateReferences:0,filterResetsPage:true,pending:12};
+ await page.getByRole('button',{name:'Clear filters',exact:true}).click();await page.getByText('Showing 20 of 50',{exact:true}).waitFor();await page.getByLabel('Search patient or phone',{exact:true}).fill('Aarav');await page.getByText('Showing 2 of 2',{exact:true}).waitFor();report.searchMatches=2;
+ for(const width of [320,390,768,1024,1440]){await page.setViewportSize({width,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Admin page overflow');report.widths.push({width,overflow:false});}
+ await page.goto(base+'/admin?section=overview');await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();await page.setViewportSize({width:1440,height:950});await page.screenshot({path:'artifacts/demo-admin-desktop.png',fullPage:true});await page.setViewportSize({width:390,height:844});await page.screenshot({path:'artifacts/demo-admin-mobile.png',fullPage:true});
+ const dashboard=await page.evaluate(async()=>{const r=await fetch('http://localhost:4010/api/admin/dashboard',{credentials:'include'});const v=await r.json();return {total:v.total,pending:v.pending,confirmed:v.confirmed,completed:v.completed,cancelled:v.cancelled}});assert(dashboard.total===50,'Dashboard count mismatch');report.dashboard=dashboard;
+ const inbox=await page.evaluate(async()=>{const r=await fetch('http://localhost:4010/api/admin/contact?page=1',{credentials:'include'});const v=await r.json();return {status:r.status,total:v.total,items:v.items?.length}});assert(inbox.status===200&&inbox.total===20,'Enquiry count mismatch');report.enquiries=inbox;
+ return report;
+}

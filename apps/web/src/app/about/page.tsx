@@ -1,3 +1,5 @@
+import PublicDataNotice from '../../components/PublicDataNotice';
+import { Leadership } from '../../components/ScreenshotContent';
 import Link from 'next/link';
 import { getPublic, type Doctor, type PublicSiteSettings } from '../../lib';
 
@@ -23,7 +25,7 @@ export default async function About() {
   const facilityPhotos = gallery.filter(item => /facility|clinic|interior|exterior/i.test(`${item.category} ${item.title}`));
   const heroPhoto = facilityPhotos[0];
 
-  return <>
+  return <><PublicDataNotice paths={['/api/site-settings', '/api/doctors', '/api/gallery']} href="/about"/>
     <section className="page-hero about-hero">
       <div className="eyebrow">ABOUT SMILIX</div>
       <h1>Thoughtful care<br /><em>for every smile.</em></h1>
@@ -61,6 +63,8 @@ export default async function About() {
         <div><h3>{doctor.name}</h3>{doctor.qualification && <p>{doctor.qualification}</p>}{doctor.specialization && <p>{doctor.specialization}</p>}<div className="about-doctor-links"><Link className="text-link" href={`/doctors/${doctor._id}`}>View profile <span aria-hidden="true">↗</span></Link><Link className="text-link" href={`/appointment?doctor=${encodeURIComponent(doctor._id)}`}>Book with doctor <span aria-hidden="true">↗</span></Link></div></div>
       </article>)}</div> : <div className="panel"><p>Doctor profiles will appear here after approval. Unapproved draft identities are not shown publicly.</p></div>}
     </section>
+
+    <Leadership/>
 
     <section className="cta-band about-cta"><div><div className="section-kicker">YOUR NEXT STEP</div><h2>Let’s talk about<br /><em>your dental care.</em></h2></div><div className="hero-actions"><Link className="button button-white" href="/appointment">Book Appointment <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/treatments">Explore Treatments <span aria-hidden="true">↗</span></Link></div></section>
   </>;

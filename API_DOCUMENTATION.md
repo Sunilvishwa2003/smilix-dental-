@@ -41,6 +41,18 @@ Login: `POST /api/auth/login` with email and password. It sets an HTTP-only cook
 
 Protected writes require a matching `Origin` header when supplied. CORS allows the configured web origin. The auth cookie is `HttpOnly`; production uses `Secure` and `SameSite=None` so a separately hosted web client can send credentials. A Postman collection is in `postman/Smilix.postman_collection.json`.
 
-Clinic settings can define `availableDays` (0=Sunday through 6=Saturday) and `slots` (`HH:mm` strings). Doctor profiles can define their own `availableDays` and remain private until approved and marked non-sample. Production booking is blocked until the clinic schedule is approved. SMTP acknowledgement is sent only when `SMTP_HOST` and `SMTP_FROM` are configured.
+Clinic settings can define `availableDays` (0=Sunday through 6=Saturday) and `slots` (`HH:mm` strings). Doctor profiles can define their own `availableDays` and remain private until approved and marked non-sample. Production booking is blocked until the clinic schedule is approved. SMTP acknowledgement is attempted only with complete SMTP configuration, after the saved receipt response; acceptance is not delivery. See SMTP_NOTIFICATION_RUNBOOK.md.
 
 Site settings and treatment images only accept local `/assets/...` PNG, JPG/JPEG or WebP paths, not arbitrary remote URLs. The homepage uses the bundled Smilix banner unless an admin-published site setting overrides it. Treatment images appear on public cards and detail pages; the bundled molar remains the fallback. Upload and media-library endpoints are not implemented yet.
+
+
+## Booking receipt and health readiness clarification
+
+POST /api/appointments still returns HTTP 201 with reference, date, time and pending status after persistence. An independent durable worker processes the saved outbox; failure cannot undo the booking or cause the endpoint to return a false failed submission. The receipt makes no email-delivery claim. GET /api/health adds bookingNotifications: configured or disabled; this reports configuration only, not provider acceptance/delivery. HTTP health remains 200 for a connected database and 503 otherwise. Production configuration is validated before connecting/listening; see DEPLOYMENT_CONFIGURATION.md.
+
+
+Authenticated GET /api/admin/notifications/status returns aggregate queue counts, due/stale and oldestDueAt, never patient details, tokens or raw SMTP responses. It does not provide a resend action or verified-delivery claim. See SMTP_NOTIFICATION_RUNBOOK.md for bounded retries, leases, ambiguous outcomes and independent worker configuration.
+
+## Free internship submission recovery
+
+Public appointment/contact POST accepts optional Idempotency-Key (UUIDv4). Official forms keep a key per unchanged payload in memory; same key/payload returns the saved 201 receipt, changed payload returns 409. Partial unique submissionKey indexes protect concurrent retries without requiring keys for legacy clients. Booking response shape stays reference/date/time/status. No patient data or keys are written to localStorage/logs. BOOKING_EMAIL_ENABLED=false creates no queued notification and needs no SMTP; frontend gateway preserves existing auth/Origin checks.

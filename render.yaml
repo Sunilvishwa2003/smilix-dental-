@@ -1,13 +1,23 @@
+# FREE-ONLY INTERNSHIP DEMO. Do not deploy/provision without authorization.
+# Exactly one Render Free API; NO worker, SMTP, paid disk or automatic upgrade.
+# Frontend: Netlify Free (Vercel Hobby only if non-commercial eligibility confirmed).
+previews:
+  generation: "off"
 services:
   - type: web
-    name: smilix-api
+    name: smilix-internship-api
     runtime: node
-    buildCommand: npm ci && npm run build -w apps/api
-    startCommand: npm run start -w apps/api
+    rootDir: .
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build -w apps/api
+    startCommand: node apps/api/dist/index.js
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_VERSION
+        value: 24.x
       - key: MEDIA_STORAGE_PROVIDER
         value: cloudinary
       - key: MONGODB_URI
@@ -16,6 +26,12 @@ services:
         sync: false
       - key: WEB_ORIGIN
         sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        sync: false
+      - key: BOOKING_EMAIL_ENABLED
+        value: "false"
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
@@ -23,14 +39,4 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
       - key: CLOUDINARY_FOLDER
-        value: smilix-media
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASSWORD
-        sync: false
-      - key: SMTP_FROM
-        sync: false
+        value: smilix-internship-media

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": {
+    "vercelAppropriateMonorepoCommands": true,
+    "noUndeclaredSharedBuild": true,
+    "renderTypesPlanRolesAndDurableStorage": true,
+    "automaticDeploysAndSeedsDisabled": true,
+    "nodeMajorAndLockMetadataMatch": true,
+    "listenerAndCookiePoliciesWired": true
+  },
+  "environment": "Offline repository config; PyYAML 6.0.3",
+  "platformProvisioned": false,
+  "paidResourcesCreated": false,
+  "hostedValidation": "BLOCKED until owner access/origins/plan approval"
+}

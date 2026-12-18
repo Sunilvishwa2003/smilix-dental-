@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "phase": "booking-demo",
+  "reference": "SMX-20261217-6F91EEEA28FB",
+  "treatment": "d1a5d542ede7973a338959c5",
+  "doctor": "9cae33d887c18e7cdbc57cd0",
+  "date": "2027-01-18",
+  "time": "10:00",
+  "posts": 1,
+  "doctorPreselection": true,
+  "treatmentBackPersistence": true,
+  "savedRecordMatches": true,
+  "notification": "not-configured",
+  "confirmedAfterRefresh": true,
+  "cancellationReleasedSlot": true
+}

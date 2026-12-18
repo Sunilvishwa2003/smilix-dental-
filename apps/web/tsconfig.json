@@ -36,7 +36,13 @@
     "**/*.tsx",
     ".next-media-compat/types/**/*.ts",
     ".next-media-compat/dev/types/**/*.ts",
-    ".next-media-compat/dev/types/**/*.ts"
+    ".next-media-compat/dev/types/**/*.ts",
+    ".next-admin-cms/types/**/*.ts",
+    ".next-admin-cms/dev/types/**/*.ts",
+    ".next-admin-appt/types/**/*.ts",
+    ".next-admin-appt/dev/types/**/*.ts",
+    ".next-demo/types/**/*.ts",
+    ".next-demo/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

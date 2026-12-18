@@ -1,0 +1,17 @@
+{
+  "status":"PASS",
+  "environment":{"frontend":3024,"api":4024,"disposable":true},
+  "draftPrivacy":{"siteContentPublicCount":0,"doctorsPublicCount":0,"clinicPublicFields":0,"founderHidden":true,"authenticatedDraftPreview":true},
+  "publication":{"syntheticLeadership":true,"journeySteps":5,"syntheticDoctor":true,"missingVideoRejected":true,"missingThumbnailApprovalRejected":true},
+  "viewports":[390,1440],
+  "home":{"leadership":true,"specialist":true,"neutralAvatar":true,"journeyOrder":["Consultation","Assessment","Treatment Plan","Treatment","Follow-Up"],"oldThreeStepSectionRemoved":true,"hoursMatchFooter":true,"floatingContactSets":1,"horizontalOverflow":false},
+  "about":{"approvedLeadershipRendered":true,"horizontalOverflow":false},
+  "doctors":{"approvedSyntheticSpecialistRendered":true,"qualificationRendered":true,"leadershipExcluded":true,"horizontalOverflow":false},
+  "contact":{"displayedEmailSeparateFromBusinessEmail":true,"approvedHoursAndTimezone":true,"floatingContactSets":1},
+  "video":{"approvedSyntheticEntryRendersNativeControls":true,"draftsExcluded":true,"realPlayback":"BLOCKED: actual source URLs not supplied; synthetic URL used only to test rendering and publication state"},
+  "screenshots":["artifacts/screenshot-content-home-390.png","artifacts/screenshot-content-home-1440.png"],
+  "cleanup":{"status":"PASS","remainingScreenshotDatabases":0,"fixturePortsStopped":true,"fixtureMediaAndBuildOutputRemoved":true,"normalApiHealth":200,"normalBookingTreatments":8},
+  "checks":{"apiTests":"PASS 4/4","apiTypecheck":"PASS","webTypecheck":"PASS","apiBuild":"PASS","productionWebBuild":"PASS 14 routes"},
+  "localPublication":{"newEntriesPublic":0,"allImportedDraftsUnpublished":true},
+  "schedule":{"absentFieldsPreserved":true,"mondaySlotCount":16,"sundaySlotCount":0}
+}

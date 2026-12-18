@@ -1,0 +1,862 @@
+{
+  "date": "2026-12-17",
+  "fixture": "isolated synthetic local MongoDB only",
+  "cases": {
+    "publicErrors": [
+      {
+        "route": "/",
+        "failureVisible": true,
+        "retryRecovered": true
+      },
+      {
+        "route": "/about",
+        "failureVisible": true,
+        "retryRecovered": true
+      },
+      {
+        "route": "/treatments",
+        "failureVisible": true,
+        "retryRecovered": true
+      },
+      {
+        "route": "/treatments/root-canal",
+        "failureVisible": true,
+        "retryRecovered": true
+      },
+      {
+        "route": "/appointment",
+        "failureVisible": true,
+        "retryRecovered": true
+      },
+      {
+        "route": "/contact",
+        "failureVisible": true,
+        "retryRecovered": true
+      },
+      {
+        "route": "/gallery",
+        "failureVisible": true,
+        "retryRecovered": true
+      },
+      {
+        "route": "/doctors",
+        "failureVisible": true,
+        "retryRecovered": true
+      },
+      {
+        "route": "doctor profile",
+        "failureVisible": true,
+        "retryRecovered": true
+      }
+    ],
+    "publicEmpty": {
+      "empty": [
+        {
+          "route": "/",
+          "status": 200,
+          "noSyntheticClinician": true,
+          "emptyTreatmentMessage": true
+        },
+        {
+          "route": "/about",
+          "status": 200,
+          "noSyntheticClinician": true
+        },
+        {
+          "route": "/treatments",
+          "status": 200,
+          "noSyntheticClinician": true,
+          "emptyTreatmentMessage": true
+        },
+        {
+          "route": "/doctors",
+          "status": 200,
+          "noSyntheticClinician": true
+        },
+        {
+          "route": "/gallery",
+          "status": 200,
+          "noSyntheticClinician": true,
+          "emptyGallery": true,
+          "noVideoControls": true
+        },
+        {
+          "route": "/appointment",
+          "status": 200,
+          "noSyntheticClinician": true,
+          "bookingDisabled": true
+        },
+        {
+          "route": "/contact",
+          "status": 200,
+          "noSyntheticClinician": true
+        }
+      ],
+      "bookingOptionsRecovered": true,
+      "invalid": [
+        {
+          "route": "/not-a-page",
+          "status": 404,
+          "recoveryLinks": 2,
+          "privateFieldsAbsent": true
+        },
+        {
+          "route": "/treatments/not-a-treatment",
+          "status": 404,
+          "recoveryLinks": 2,
+          "privateFieldsAbsent": true
+        },
+        {
+          "route": "/doctors/invalid",
+          "status": 200,
+          "recoveryLinks": 1,
+          "privateFieldsAbsent": true
+        },
+        {
+          "route": "/admin/does-not-exist",
+          "status": 404,
+          "recoveryLinks": 2,
+          "privateFieldsAbsent": true
+        }
+      ]
+    },
+    "adminErrors": [
+      {
+        "view": "Overview",
+        "failureVisible": true,
+        "retryRecovered": true,
+        "noStaleAppointmentRows": true
+      },
+      {
+        "view": "Appointments",
+        "failureVisible": true,
+        "retryRecovered": true,
+        "noStaleAppointmentRows": true
+      },
+      {
+        "view": "Website content",
+        "failureVisible": true,
+        "retryRecovered": true,
+        "noStaleAppointmentRows": true
+      },
+      {
+        "view": "Media library",
+        "failureVisible": true,
+        "retryRecovered": true,
+        "noStaleAppointmentRows": true
+      },
+      {
+        "view": "Enquiries",
+        "failureVisible": true,
+        "retryRecovered": true,
+        "noStaleAppointmentRows": true
+      },
+      {
+        "view": "Settings",
+        "failureVisible": true,
+        "retryRecovered": true,
+        "noStaleAppointmentRows": true
+      }
+    ],
+    "contactErrorStates": {
+      "invalidFields": 3,
+      "errorsAssociated": true,
+      "preservedAfter503": true,
+      "malformedSuccessRejected": true,
+      "retrySuccess": true,
+      "rapidSubmitPosts": 1
+    },
+    "bookingErrorStates": {
+      "weekdayEmpty": true,
+      "availabilityRetry": true,
+      "errorsAssociated": true,
+      "consentBlocks": true,
+      "valuesAndConsentPreserved": true,
+      "malformedSuccessRejected": true,
+      "rapidSubmitPosts": 1,
+      "reference": "SMX-20261217-3DC6D18053B0"
+    },
+    "adminMutationErrors": {
+      "malformedCatalogRecovered": true,
+      "rescheduleMalformedRejected": true,
+      "rescheduleRetrySaved": true,
+      "statusMalformedRejected": true,
+      "statusRetryAndCancel": true,
+      "calendarRefreshedAfterMutation": true,
+      "id": "6b23adcc4f81a68da8735238"
+    },
+    "contentMutationErrors": {
+      "cmsMalformedRejected": true,
+      "cmsRetrySaved": true,
+      "enquiryMalformedDeleteRejected": true,
+      "enquiryRetryDeleted": true,
+      "mediaMalformedApprovalRejected": true,
+      "mediaRetryApproved": true
+    },
+    "offlineRecovery": {
+      "contactRetryStored": true,
+      "serverRenderedRecovery": true,
+      "clientDirectoryRecovery": true,
+      "profileRecovery": true
+    },
+    "videoValidation": {
+      "validation": [
+        {
+          "label": "empty",
+          "status": 400
+        },
+        {
+          "label": "http",
+          "status": 400
+        },
+        {
+          "label": "javascript",
+          "status": 400
+        },
+        {
+          "label": "youtube-home",
+          "status": 400
+        },
+        {
+          "label": "youtube-invalid-id",
+          "status": 400
+        }
+      ],
+      "approvedSourceCount": 1,
+      "legacyInvalidHidden": true,
+      "privateSourceOmitted": true,
+      "cmsLegacyMarkedDraft": true
+    },
+    "responsiveFinal": [
+      {
+        "width": 320,
+        "route": "/",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/about",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/treatments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/treatments/dental-implants",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/doctors",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/doctors/6b23a9c4fa303edaa08f5ab6",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/appointment",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/contact",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/gallery",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/admin?section=overview",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/admin?section=appointments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/admin?section=content",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/admin?section=media",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/admin?section=enquiries",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 320,
+        "route": "/admin?section=settings",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/about",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/treatments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/treatments/dental-implants",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/doctors",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/doctors/6b23a9c4fa303edaa08f5ab6",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/appointment",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/contact",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/gallery",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/admin?section=overview",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/admin?section=appointments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/admin?section=content",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/admin?section=media",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/admin?section=enquiries",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 390,
+        "route": "/admin?section=settings",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/about",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/treatments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/treatments/dental-implants",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/doctors",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/doctors/6b23a9c4fa303edaa08f5ab6",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/appointment",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/contact",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/gallery",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/admin?section=overview",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/admin?section=appointments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/admin?section=content",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/admin?section=media",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/admin?section=enquiries",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 768,
+        "route": "/admin?section=settings",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/about",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/treatments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/treatments/dental-implants",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/doctors",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/doctors/6b23a9c4fa303edaa08f5ab6",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/appointment",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/contact",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/gallery",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/admin?section=overview",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/admin?section=appointments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/admin?section=content",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/admin?section=media",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/admin?section=enquiries",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1024,
+        "route": "/admin?section=settings",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/about",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/treatments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/treatments/dental-implants",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/doctors",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/doctors/6b23a9c4fa303edaa08f5ab6",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/appointment",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/contact",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/gallery",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/admin?section=overview",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/admin?section=appointments",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/admin?section=content",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/admin?section=media",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/admin?section=enquiries",
+        "overflow": false,
+        "broken": 0
+      },
+      {
+        "width": 1440,
+        "route": "/admin?section=settings",
+        "overflow": false,
+        "broken": 0
+      }
+    ],
+    "axeDeep1": [
+      {
+        "scope": "Gallery lightbox",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "count": 4
+          },
+          {
+            "id": "video-caption",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "scope": "Gallery keyboard",
+        "focusContained": true,
+        "focusRestored": true
+      },
+      {
+        "scope": "Contact invalid fields",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "deepState2": {
+      "enquiryDialog": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "enquiryFocusContained": true,
+      "enquiryFocusRestored": false,
+      "skipReachesMain": true
+    },
+    "focusEnquiryRetest": {
+      "restored": false,
+      "active": {
+        "tag": "BODY",
+        "cls": ""
+      }
+    },
+    "focusEnquiryFixed": {
+      "restored": true
+    },
+    "calendarFinal": {
+      "calendarFailureVisible": true,
+      "calendarRetryEmpty": true,
+      "overviewError": true,
+      "navigationClearsOldError": false
+    },
+    "cleanFinal": {
+      "oldDashboardErrorCleared": true,
+      "cleanNavigation": {
+        "errors": [],
+        "failed": []
+      }
+    },
+    "textReflow": {
+      "textEnlargement": [
+        {
+          "route": "/contact",
+          "simulation": "200% CSS text enlargement, not native browser zoom",
+          "overflow": false
+        },
+        {
+          "route": "/appointment",
+          "simulation": "200% CSS text enlargement, not native browser zoom",
+          "overflow": false
+        },
+        {
+          "route": "/doctors",
+          "simulation": "200% CSS text enlargement, not native browser zoom",
+          "overflow": false
+        },
+        {
+          "route": "/admin?section=appointments",
+          "simulation": "200% CSS text enlargement, not native browser zoom",
+          "overflow": false
+        }
+      ],
+      "reduced": {
+        "matches": true,
+        "canvas": 0,
+        "heroImages": 1
+      }
+    },
+    "videoAndDetailFinal": {
+      "testSource": "MDN CC0 flower clip; disposable test source only",
+      "keyboardPlayback": {
+        "readyState": 4,
+        "progressed": true,
+        "duration": 5.055
+      },
+      "appointmentDialog": {
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "dialogWidths": [
+        {
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "overflow": false
+        }
+      ],
+      "focusContained": true,
+      "focusRestored": true
+    },
+    "videoRetryFinal": {
+      "failureVisible": true,
+      "retryFocusOnPlayer": true,
+      "retryDecoded": true
+    },
+    "axeBookingSteps": [
+      {
+        "scope": "Booking optional doctor step",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "scope": "Booking date and time step",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "scope": "Booking invalid associated details",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      {
+        "scope": "Booking review",
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    ]
+  },
+  "interpretation": {
+    "enquiryFocus": "Initial focus restoration failure reproduced; post-commit opener restoration fixed and retested true (focusEnquiryFixed).",
+    "calendarNavigation": "Initial blanket alert-count assertion included an empty settings live region. Specific dashboard error disappearance passed in cleanFinal; calendar error/retry/empty passed.",
+    "zoom": "Native keyboard zoom produced no viewport/deviceScale change in this tool; not verified. CSS text enlargement is explicitly a simulation.",
+    "screenshots": "Safe synthetic preview; admin overview screenshots capture the announced loading state, booking screenshots contain no entered patient information."
+  }
+}

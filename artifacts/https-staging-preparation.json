@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "preparedTopology": {
+    "frontend": "Vercel apps/web",
+    "api": "Render Web Service",
+    "notifications": "Render Background Worker",
+    "database": "Dedicated Atlas smilix_staging; not provisioned",
+    "media": "Cloudinary authenticated staging folder; not configured remotely"
+  },
+  "checks": {
+    "staging-config-check": "PASS",
+    "staging-install-check": "PASS",
+    "staging-startup-check": "PASS",
+    "system-api-integration-results": "PASS",
+    "production-config-check": "PASS"
+  },
+  "unitTests": {
+    "api": 17,
+    "web": 4,
+    "failed": 0
+  },
+  "typecheck": "PASS",
+  "apiBuild": "PASS",
+  "productionWebBuild": "PASS",
+  "emptyDatabaseDefect": "Fixed NamespaceNotFound 26 by awaiting media collection creation before index inspection; no records seeded",
+  "crossOriginAuth": "Cookie policy tested locally; real domain/third-party-cookie behavior BLOCKED",
+  "hostingEstimate": {
+    "renderEachUsdMonth": 7,
+    "renderApiAndWorkerUsdMonth": 14,
+    "vercelProBaselineUsdMonth": 20,
+    "otherCostsExcluded": true,
+    "ownerApproval": false
+  },
+  "accountAccessVerified": false,
+  "actualHostedSmoke": "BLOCKED",
+  "testPortsListening": {
+    "4041": false,
+    "4056": false
+  },
+  "temporaryDatabasesRemaining": 0,
+  "temporaryPathsRemaining": {
+    "apps/api/data/staging-install-check": false,
+    "apps/web/.next-production-review": false
+  },
+  "previews": {
+    "normalWeb": 200,
+    "normalApi": 200,
+    "demoWeb": 200,
+    "demoApi": 200
+  },
+  "retainedDemoAppointments": 50,
+  "paidResourcesCreated": false,
+  "deployed": false,
+  "externalEmailSent": false,
+  "masterCounts": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11,
+    "NOT_STARTED": 0
+  }
+}

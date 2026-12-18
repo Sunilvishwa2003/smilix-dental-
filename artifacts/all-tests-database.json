@@ -1,0 +1,11 @@
+{
+  "oneBooking": true,
+  "treatmentMatches": true,
+  "doctorMatches": true,
+  "dateTimeMatches": true,
+  "pending": true,
+  "consentRecorded": true,
+  "enquiryStored": true,
+  "deletedCmsAbsent": true,
+  "deletedMediaAbsent": true
+}

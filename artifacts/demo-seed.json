@@ -1,0 +1,44 @@
+{
+  "database": "smilix_demo_local",
+  "batch": "smilix-local-demo-v1",
+  "mode": "apply",
+  "created": {},
+  "matched": {
+    "Treatment": 13,
+    "Doctor": 10,
+    "ClinicSettings": 1,
+    "SiteSettings": 1,
+    "SiteContent": 16,
+    "Gallery": 15,
+    "Appointment": 50,
+    "ContactEnquiry": 20,
+    "Testimonial": 10,
+    "Admin": 1
+  },
+  "missingAssets": [],
+  "outboundNotifications": false,
+  "sourcePreserved": true,
+  "referenceClinicians": 7,
+  "demoClinicians": 3,
+  "statusDistribution": {
+    "pending": 12,
+    "confirmed": 12,
+    "completed": 15,
+    "cancelled": 11
+  },
+  "anchor": "2026-12-17",
+  "credentialsFile": "apps/api/data/demo/access.json",
+  "counts": {
+    "Treatment": 13,
+    "Doctor": 10,
+    "Appointment": 50,
+    "ContactEnquiry": 20,
+    "ClinicSettings": 1,
+    "Gallery": 15,
+    "Testimonial": 10,
+    "SiteSettings": 1,
+    "SiteContent": 16,
+    "Admin": 1
+  },
+  "relationshipsAndSlots": "PASS"
+}

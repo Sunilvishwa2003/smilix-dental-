@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "testPortsListening": {
+    "3046": false,
+    "4046": false,
+    "4047": false
+  },
+  "disposableAuditDatabasesRemaining": 0,
+  "temporaryProductionOutputRemaining": {
+    "apps/web/.next-launch-audit": false,
+    "apps/web/.next-production-review": false
+  },
+  "checks": {
+    "launch-data-regressions": "PASS",
+    "launch-csp-browser": "PASS",
+    "launch-production-headers": "PASS",
+    "launch-dependency-audit": "PASS",
+    "production-config-check": "PASS",
+    "system-api-integration-results": "PASS",
+    "launch-runtime-cleanup": "PASS"
+  },
+  "previews": {
+    "normalApi": {
+      "status": 200,
+      "health": {
+        "status": "ok",
+        "demonstration": false,
+        "bookingNotifications": "disabled"
+      }
+    },
+    "normalWeb": {
+      "status": 200
+    },
+    "demoApi": {
+      "status": 200,
+      "health": {
+        "status": "ok",
+        "demonstration": true,
+        "bookingNotifications": "disabled"
+      }
+    },
+    "demoWeb": {
+      "status": 200
+    }
+  },
+  "retainedDemoAppointments": 50,
+  "normalAndDemoPreserved": true,
+  "recordingRetainedForPrivateReview": true,
+  "externalEmailSent": false,
+  "deployed": false
+}

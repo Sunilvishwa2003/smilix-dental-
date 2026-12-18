@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-17",
+  "scope": "All discovered automated test suites and available isolated browser/asset/provider regressions; not all release acceptance criteria",
+  "status": "PASS for executed automated checks",
+  "typecheck": "PASS",
+  "unitTests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "existingApiIntegration": "PASS: uniquely named local database",
+  "localMediaCompatibility": "PASS",
+  "liveCloudinary": "PASS after restricted EACCES recovery; WebP/GLB CRUD, private delivery, replacement, protection, reconciliation and cleanup",
+  "dependencyAudit": {
+    "vulnerabilities": 0
+  },
+  "blenderReimport": {
+    "GLBs": 15,
+    "passed": 15
+  },
+  "manifestFallbacks": {
+    "WebPs": 15,
+    "passed": 15
+  },
+  "utilityRegressions": {
+    "groups": 3,
+    "passed": 3
+  },
+  "screenshotImporter": "PASS: idempotence, draft privacy, preserved approvals and booking schedule",
+  "browserSmoke": {
+    "groups": 10,
+    "passed": 10,
+    "routes": 17,
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ]
+  },
+  "adminPagination": {
+    "pages": [
+      20,
+      20,
+      8
+    ],
+    "uniqueRecords": 48,
+    "filterCount": 11,
+    "pageReset": 1
+  },
+  "expiredCookieRecovery": "PASS: login shown, protected data removed, API 401",
+  "offlineRecovery": {
+    "publicRoutes": 7,
+    "restoration": "PASS"
+  },
+  "axe": {
+    "audits": 27,
+    "violations": 0
+  },
+  "productionBuild": "PASS: API and Next, 14 generated pages",
+  "cleanup": "PASS: zero disposable databases/listeners, temporary folders removed, browser closed; normal preview 3000/4000 healthy",
+  "harnessFix": "Appointment fixture stdin now pauses after cleanup; fresh start/q/exit rerun passed",
+  "warnings": [
+    "Blender 5 Material.use_nodes deprecation for Blender 6",
+    "Existing Git LF/CRLF notices"
+  ],
+  "notRunnableOrNotAutomated": [
+    "SMTP actual delivery: runtime provider configuration absent",
+    "Lighthouse: runner not installed; staging Web Vitals remain open",
+    "Manual screen reader, native zoom, physical devices and full manual contrast/caption review",
+    "Production HTTPS/database/backup restore and deployed security/load review",
+    "Client/clinical approval and credential-owner actions"
+  ],
+  "notTestCommands": [
+    "Asset build/render scripts regenerate assets and were not executed",
+    "Seed/import/reset/bootstrap are mutation utilities: tested only through isolated fixtures",
+    "Bare integration.mjs targets development by default: executed through safe system-integration.mjs wrapper"
+  ],
+  "requirementTotals": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "newlyPromoted": []
+}

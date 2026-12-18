@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "environment": "Local production web build; Playwright intercept maps synthetic HTTPS to isolated localhost HTTP. Not real DNS/TLS/proxy proof.",
+  "routes": [
+    {
+      "path": "/treatments",
+      "status": 200,
+      "strictCsp": true,
+      "noindex": true
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "strictCsp": true,
+      "noindex": true
+    },
+    {
+      "path": "/appointment",
+      "status": 200,
+      "strictCsp": true,
+      "noindex": true
+    },
+    {
+      "path": "/admin",
+      "status": 200,
+      "strictCsp": true,
+      "noindex": true
+    }
+  ],
+  "cspViolations": [],
+  "adminHydrated": true,
+  "bookingHydrated": true,
+  "contactSavedAndInInbox": true,
+  "unNoncedInlineScriptBlocked": true,
+  "expectedInjectionViolations": 1,
+  "frameworkNonceScripts": 11,
+  "cspBypass": false
+}

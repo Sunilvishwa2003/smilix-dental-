@@ -12,10 +12,10 @@ const descriptions:Record<Mode,string[]>={implant:['The visible replacement toot
 type SceneProps={mode:Mode;modelUrl?:string;paused:boolean;zoom:number;reset:number;exploded:boolean;selected:number|null;onSelect:(n:number)=>void;onReady:()=>void};
 function LoadingScene(){return <div className="model-panel" aria-busy="true"><div className="model-view"><div className="tooth-fallback"><img src="/assets/models/dental-implant.webp" alt="Loading the interactive dental model"/></div></div><div className="model-info"><span className="eyebrow">LOADING INTERACTIVE MODEL</span><p className="muted">The static illustration remains available while the 3D scene loads.</p></div></div>}
 const Scene=dynamic(()=>import('./DentalModelCanvas'),{ssr:false,loading:LoadingScene}) as ComponentType<SceneProps>;
-class SceneBoundary extends Component<{fallback:ReactNode;children:ReactNode},{failed:boolean}>{
+class SceneBoundary extends Component<{fallback:ReactNode;children:ReactNode;onFailure:()=>void},{failed:boolean}>{
   state={failed:false};
   static getDerivedStateFromError(){return {failed:true};}
-  componentDidCatch(_error:Error,_info:ErrorInfo){}
+  componentDidCatch(_error:Error,_info:ErrorInfo){this.props.onFailure()}
   render(){return this.state.failed?this.props.fallback:this.props.children;}
 }
 function Preview({mode,error=false}:{mode:Mode;error?:boolean}){
@@ -25,10 +25,12 @@ function Preview({mode,error=false}:{mode:Mode;error?:boolean}){
 }
 export default function InteractiveDentalModel({mode,modelUrl}:{mode:Mode;modelUrl?:string}){
   const root=useRef<HTMLDivElement>(null);
+  const [sceneFailed,setSceneFailed]=useState(false);
+  const onFailure=useCallback(()=>setSceneFailed(true),[]);
   const [loadScene,setLoadScene]=useState(false),[staticOnly,setStaticOnly]=useState(false),[ready,setReady]=useState(false);
   const [paused,setPaused]=useState(false),[zoom,setZoom]=useState(1),[reset,setReset]=useState(0),[selected,setSelected]=useState<number|null>(null),[exploded,setExploded]=useState(false);
   const onReady=useCallback(()=>setReady(true),[]);
-  useEffect(()=>setReady(false),[mode]);
+  useEffect(()=>{setReady(false);setSceneFailed(false)},[mode,modelUrl]);
   useEffect(()=>{
     const probe=document.createElement('canvas'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setPaused(reduced);
@@ -41,9 +43,9 @@ export default function InteractiveDentalModel({mode,modelUrl}:{mode:Mode;modelU
   const fallback=<Preview mode={mode} error/>;
   const resetView=()=>{setReset(value=>value+1);setZoom(1);setPaused(false);setSelected(null);setExploded(false);};
   return <div ref={root}>
-    {staticOnly||!loadScene?<Preview mode={mode}/>:<div className="model-panel"><div className="model-view" aria-label={`Interactive educational ${mode} model`}>
+    {staticOnly||!loadScene||sceneFailed?<Preview mode={mode} error={sceneFailed}/>:<div className="model-panel"><div className="model-view" aria-label={`Interactive educational ${mode} model`}>
       {!ready&&<div className="model-loading" role="status" aria-live="polite">Loading 3D model…</div>}
-      <SceneBoundary key={`${mode}-${modelUrl||''}`} fallback={fallback}><Scene mode={mode} modelUrl={modelUrl} paused={paused} zoom={zoom} reset={reset} exploded={exploded} selected={selected} onSelect={setSelected} onReady={onReady}/></SceneBoundary>
+      <SceneBoundary key={`${mode}-${modelUrl||''}`} fallback={fallback} onFailure={onFailure}><Scene mode={mode} modelUrl={modelUrl} paused={paused} zoom={zoom} reset={reset} exploded={exploded} selected={selected} onSelect={setSelected} onReady={onReady}/></SceneBoundary>
       </div><div className="model-info"><span className="eyebrow">EDUCATIONAL 3D VIEW</span><h3>{titles[mode]}</h3><p>Drag to rotate. Use the labeled parts to explore this simplified educational illustration.</p>
         <div className="model-labels">{labels[mode].map((item,i)=><button type="button" key={item} aria-pressed={selected===i} onClick={()=>setSelected(i)}><b>0{i+1}</b> {item}</button>)}</div>{selected!==null&&<p className="hotspot-description" aria-live="polite">{descriptions[mode][selected]}</p>}
         <div className="model-controls"><button type="button" onClick={()=>setPaused(value=>!value)} aria-pressed={paused}>{paused?'Play rotation':'Pause rotation'}</button>{mode==='implant'&&<button type="button" onClick={()=>setExploded(value=>!value)} aria-pressed={exploded}>{exploded?'Assemble parts':'Explode view'}</button>}<button type="button" onClick={resetView}>Reset view</button><button type="button" onClick={()=>setZoom(value=>Math.max(.7,value-.15))} aria-label="Zoom out">−</button><button type="button" onClick={()=>setZoom(value=>Math.min(1.5,value+.15))} aria-label="Zoom in">+</button></div>

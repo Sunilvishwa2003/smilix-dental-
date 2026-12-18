@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "environment": "Isolated local same-origin gateway; simulated cold/response-loss failures; not a live provider deployment",
+  "firstPartyAdmin": true,
+  "contactRecovery": {
+    "valuesPreserved": true,
+    "sameRetryKey": true,
+    "savedCount": 1
+  },
+  "bookingRecovery": {
+    "valuesAndDatePreserved": true,
+    "reference": "SMX-20261218-85822624969F",
+    "sameRetryKey": true,
+    "savedCount": 1
+  },
+  "counts": {
+    "appointments": 1,
+    "enquiries": 1,
+    "queued": 0
+  },
+  "changedPayloadRejected": true,
+  "queue": {
+    "status": 200,
+    "due": 0,
+    "counts": {
+      "not-configured": 1
+    }
+  },
+  "sameOriginApiOnly": true
+}

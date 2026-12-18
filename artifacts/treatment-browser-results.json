@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-16",
+  "requirements": {
+    "treatmentSlugs": [
+      "dental-implants",
+      "root-canal",
+      "teeth-whitening",
+      "braces-aligners",
+      "smile-makeover",
+      "kids-dentistry",
+      "cosmetic-dentistry",
+      "tooth-extraction"
+    ],
+    "responsiveWidths": [320, 390, 768, 1024, 1440]
+  },
+  "localApi": {
+    "sourceDefaultPort": 4000,
+    "stalePreviewOrigin": "http://127.0.0.1:49997",
+    "fixtureApiPort": 4022,
+    "fixtureWebPort": 3022,
+    "healthStatus": 200,
+    "mongo": "Local disposable database; ping succeeded; fixture DB dropped"
+  },
+  "listing": {
+    "cardsPerWidth": 8,
+    "allImagesDecodedPerWidth": true,
+    "allLinksMatchedExistingSlugs": true,
+    "view3dControlsPresent": false,
+    "horizontalOverflow": false,
+    "cmsImageOverridesLoaded": [
+      "/assets/models/dental-implant.webp",
+      "/assets/molar-render.webp"
+    ],
+    "defaultImages": {
+      "dental-implants": "dental-implant.webp",
+      "root-canal": "tooth-anatomy.webp",
+      "teeth-whitening": "teeth-whitening.webp",
+      "braces-aligners": "dental-braces.webp",
+      "smile-makeover": "crowns-bridges.webp",
+      "kids-dentistry": "pediatric-anatomy.webp",
+      "cosmetic-dentistry": "tooth-filling.webp",
+      "tooth-extraction": "tooth-extraction.webp"
+    }
+  },
+  "details": {
+    "routesReturned200": 8,
+    "allWidthsPassedForEachRoute": true,
+    "imagesLoaded": true,
+    "uniqueTreatmentFaqs": true,
+    "benefitsAndProcessRendered": true,
+    "suitabilityLimitationsAlternativesRendered": true,
+    "relatedLinksAndBookingCtasRendered": true,
+    "horizontalOverflow": false,
+    "detailViewersChanged": false
+  },
+  "booking": {
+    "ctaHandoffsSubmitted": 8,
+    "preselectionPersistedBackAndForward": true,
+    "savedPendingAppointments": 8,
+    "savedTreatmentIdsMatchedOriginatingRoute": true,
+    "referencesDisplayed": 8,
+    "rapidDoubleDispatch": "One saved appointment and one displayed reference; second request returned slot-conflict HTTP 409"
+  },
+  "cms": {
+    "treatmentDraftHiddenAndDetail404": true,
+    "publishExposedTreatment": true,
+    "editVisibleInPublicApi": true,
+    "unpublishHidTreatmentAndReturned404": true,
+    "aboutMissionVisionDraftHidden": true,
+    "aboutApprovalExposedFields": true,
+    "aboutUnapprovalHidFields": true
+  },
+  "offlineFallback": {
+    "apiReachable": false,
+    "treatmentListingStatus": 200,
+    "fallbackTreatmentCount": 8,
+    "fallbackDetailStatus": 200,
+    "invalidSlugStatus": 404,
+    "bookingUnavailableNoticeVisible": true,
+    "horizontalOverflowAt390": false
+  },
+  "checks": {
+    "apiTests": "4/4 passed",
+    "apiTypecheck": "passed",
+    "webTypecheck": "passed",
+    "productionBuild": "passed; 14 routes generated",
+    "checklist": "68/93 verified; count unchanged because rows were already verified"
+  },
+  "screenshots": [
+    "treatments-desktop.png",
+    "treatments-desktop-viewport.png",
+    "treatments-mobile.png",
+    "treatment-detail-desktop.png",
+    "treatment-detail-mobile.png"
+  ],
+  "cleanup": {
+    "disposableDatabasesRemaining": 0,
+    "temporaryNextBuildDirectoryRemaining": false,
+    "fixtureServersRemaining": false,
+    "syntheticPatientDataCommitted": false
+  }
+}

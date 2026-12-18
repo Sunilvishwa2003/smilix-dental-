@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": {
+    "/api/auth/login": {
+      "requestsBefore429": 8,
+      "rateLimited": true
+    },
+    "/api/contact": {
+      "requestsBefore429": 8,
+      "rateLimited": true
+    },
+    "/api/appointments": {
+      "requestsBefore429": 40,
+      "rateLimited": true
+    },
+    "noRecordsCreated": true
+  },
+  "cleanup": true
+}

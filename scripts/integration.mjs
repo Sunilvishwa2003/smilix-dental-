@@ -4,15 +4,22 @@ import { readFile } from 'node:fs/promises';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 
-dotenv.config({ path: 'apps/api/.env' });
-if (!process.env.MONGODB_URI?.includes('smilix_development')) throw new Error('Development database required');
-const base = 'http://localhost:4000';
+dotenv.config({ path: 'apps/api/.env', quiet: true });
+const isolated = process.env.SMILIX_SYSTEM_TEST === '1';
+if (isolated) {
+  const target = new URL(process.env.MONGODB_URI || '');
+  assert.ok(['127.0.0.1','localhost'].includes(target.hostname) && /^\/smilix_system_\d+$/.test(target.pathname), 'Disposable local system database required');
+  assert.equal(process.env.SYSTEM_TEST_API_URL, 'http://localhost:4041');
+  assert.equal(process.env.SYSTEM_TEST_WEB_ORIGIN, 'http://localhost:3041');
+} else if (!process.env.MONGODB_URI?.includes('smilix_development')) throw new Error('Development database required');
+const base = isolated ? process.env.SYSTEM_TEST_API_URL : 'http://localhost:4000';
+const origin = isolated ? process.env.SYSTEM_TEST_WEB_ORIGIN : 'http://localhost:3000';
 const json = async (path, init = {}) => {
-  const response = await fetch(base + path, { ...init, headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:3000', ...init.headers } });
+  const response = await fetch(base + path, { ...init, headers: { 'Content-Type': 'application/json', Origin: origin, ...init.headers } });
   return { status: response.status, body: await response.json(), headers: response.headers };
 };
 const binary = async (path, body, type, extra = {}) => {
-  const response = await fetch(base + path, { method: 'POST', body, headers: { 'Content-Type': type, Origin: 'http://localhost:3000', ...extra } });
+  const response = await fetch(base + path, { method: 'POST', body, headers: { 'Content-Type': type, Origin: origin, ...extra } });
   const text = await response.text(); let data = {}; try { data = JSON.parse(text); } catch {}
   return { status: response.status, body: data, headers: response.headers };
 };

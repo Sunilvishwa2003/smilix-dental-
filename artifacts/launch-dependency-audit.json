@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-18",
+  "status": "PASS",
+  "command": "npm.cmd audit --json --cache apps/api/data/launch-audit/npm-cache",
+  "initialRestrictedAttempt": "BLOCKED: npm advisory endpoint request failed",
+  "authorizedRegistryRetry": "PASS",
+  "vulnerabilities": {"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0},
+  "dependencies": {"prod":147,"dev":78,"optional":76,"peer":0,"peerOptional":0,"total":273},
+  "dependencyChanges": false
+}

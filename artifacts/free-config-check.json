@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "singleFreeApi": true,
+  "noHostedWorkerOrSMTP": true,
+  "durableCloudinary": true,
+  "sameOriginFrontend": true,
+  "emailExplicitlyUnavailable": true,
+  "indexingDisabled": true,
+  "automaticDeploymentLocked": true,
+  "paidReferenceExcluded": true,
+  "provisioned": false
+}

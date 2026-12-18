@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "disposableDatabasesRemaining": 0,
+  "testPortsListening": {
+    "3001": false,
+    "3021": false,
+    "3024": false,
+    "3032": false,
+    "3035": false,
+    "4017": false,
+    "4021": false,
+    "4024": false,
+    "4027": false,
+    "4032": false,
+    "4033": false,
+    "4034": false,
+    "4039": false,
+    "4041": false
+  },
+  "normalApi": 200,
+  "normalFrontend": 200
+}

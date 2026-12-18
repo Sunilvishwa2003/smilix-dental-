@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-17",
+  "starting": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "ending": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "newlyVerified": [],
+  "canonicalOwnerChecklist": "OWNER_ACTION_CHECKLIST.md",
+  "stagingProcedure": "STAGING_SMOKE_TEST.md",
+  "pendingIds": [
+    "3D-05",
+    "3D-08",
+    "3D-09",
+    "3D-10",
+    "3D-12",
+    "BK-10",
+    "DB-09",
+    "DB-10",
+    "OPS-03",
+    "OPS-04",
+    "OPS-05",
+    "OPS-06",
+    "OPS-09",
+    "OPS-10",
+    "OPS-11",
+    "OPS-12",
+    "OPS-13",
+    "PUB-18",
+    "PUB-20",
+    "PUB-21",
+    "PUB-23",
+    "PUB-24",
+    "PUB-25",
+    "PUB-26"
+  ],
+  "localWorkCompleted": [
+    "Independent durable MongoDB embedded outbox worker",
+    "Atomic claim/fencing, bounded safe retries and ambiguous-result quarantine",
+    "Protected aggregate status and restart visibility",
+    "Local login/contact/booking rate-limit caps",
+    "Stored text escaping on two treatment surfaces"
+  ],
+  "unitTests": {
+    "api": 13,
+    "web": 3,
+    "failed": 0
+  },
+  "typecheck": "PASS",
+  "apiBuild": "PASS",
+  "outboxScenarioGroups": 8,
+  "smtpCapture": "PASS; no forwarding",
+  "isolatedApiIntegration": "PASS",
+  "unchangedEvidenceReused": [
+    "broad browser/Axe/asset checks",
+    "web production build/secret canaries",
+    "Cloudinary",
+    "local logical restore"
+  ],
+  "smtpLive": {
+    "status": "BLOCKED",
+    "missing": [
+      "SMTP_HOST",
+      "SMTP_FROM",
+      "SMTP_USER",
+      "SMTP_PASSWORD",
+      "SMTP_TEST_RECIPIENT"
+    ],
+    "sent": false,
+    "reason": "Complete SMTP and explicit test recipient are absent."
+  },
+  "stagingExecuted": false,
+  "actualHostingLifecycleVerified": false,
+  "localHardRestartVerified": true,
+  "actualHostShutdownPending": true,
+  "providerAcceptanceIsDelivery": false,
+  "cleanup": "PASS; normal local preview 3000/4000 healthy",
+  "manualReviewsAutomaticallyCompleted": false,
+  "deployed": false,
+  "historyRewritten": false,
+  "ownerInputs": [
+    "Host/always-on worker plan, HTTPS staging origins and staging authorization",
+    "Privately configured credentials, SMTP provider/sender and explicit test recipient; rotation/revocation confirmation",
+    "Backup RPO/RTO/retention/media-recovery/monitoring decisions",
+    "Named client/clinical/accessibility/device reviewers and approvals"
+  ]
+}

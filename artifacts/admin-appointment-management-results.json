@@ -1,0 +1,223 @@
+{
+  "authentication": {
+    "unauthenticatedDashboard": 401,
+    "unauthenticatedList": 401,
+    "unauthenticatedCalendar": 401,
+    "invalidCredentialMessage": true,
+    "validLogin": true,
+    "expiredCookie": {
+      "loginRecovery": true,
+      "detailsHidden": true,
+      "unauthorizedReadsAndWrites": [
+        401,
+        401,
+        401
+      ],
+      "lateResponseNotReopened": true
+    },
+    "logoutProtectedStatus": 401
+  },
+  "dashboard": {
+    "databaseTotal": 48,
+    "today": 1,
+    "pending": 13,
+    "confirmed": 12,
+    "completed": 11,
+    "cancelled": 12,
+    "uiMatches": true,
+    "kolkataBoundaryTrend": {
+      "2026-12-16": 1,
+      "2026-12-17": 1
+    },
+    "loading": true,
+    "failureAndRetry": true,
+    "emptyRealDatabase": {
+      "cards": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recentEmpty": true,
+      "upcomingEmpty": true
+    }
+  },
+  "status": "PASS browser and API verification",
+  "integration": {
+    "reference": "SMX-20261217-6B19E3A8653E",
+    "id": "6b237f7b400e7f80801566ed",
+    "publicSubmission": true,
+    "foundExactReference": true,
+    "confirmedAfterRefresh": true,
+    "savingLocked": true,
+    "statusPatchCount": 1,
+    "detailFields": {
+      "message": true,
+      "treatment": true
+    },
+    "focusTrapped": true,
+    "focusReturned": true,
+    "futureCompletionStatus": 400
+  },
+  "pagination": {
+    "paginationRows": 48,
+    "uniqueReferences": 48,
+    "filteredTotal": 12,
+    "combinedDateStatusPhoneRows": 1,
+    "nameSearchRows": 1,
+    "pageReset": "Showing 1 of 1\nPrevious\nPage 1 of 1\nNext"
+  },
+  "lifecycle": {
+    "sundayEmpty": true,
+    "occupierStatus": 201,
+    "conflictRecovered": true,
+    "rescheduled": true,
+    "oldSlotReleased": true,
+    "newSlotReserved": true,
+    "cancelledSlotReleased": true,
+    "invalidTransitionStatus": 409,
+    "pastCompletionPersisted": true
+  },
+  "manual": {
+    "manualSavedConfirmed": true,
+    "optionalDoctorAbsent": true,
+    "statusFailureRetainsState": true,
+    "statusRetrySucceeded": true,
+    "widths": [
+      {
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "overflow": false
+      }
+    ],
+    "initial320Overflow": "Fixed by wrapping action buttons; all five widths rerun without overflow"
+  },
+  "responsive": {
+    "tiePagination": {
+      "total": 25,
+      "unique": 25,
+      "stable": true,
+      "clampedPage": 2
+    },
+    "responsive": [
+      {
+        "width": 320,
+        "listOverflow": false,
+        "pageOverflow": false,
+        "dialogOverflow": false,
+        "treatmentFallback": true,
+        "doctorFallback": true,
+        "trapped": true,
+        "focusReturn": true
+      },
+      {
+        "width": 390,
+        "listOverflow": false,
+        "pageOverflow": false,
+        "dialogOverflow": false,
+        "treatmentFallback": true,
+        "doctorFallback": true,
+        "trapped": true,
+        "focusReturn": true
+      },
+      {
+        "width": 768,
+        "listOverflow": false,
+        "pageOverflow": false,
+        "dialogOverflow": false,
+        "treatmentFallback": true,
+        "doctorFallback": true,
+        "trapped": true,
+        "focusReturn": true
+      },
+      {
+        "width": 1024,
+        "listOverflow": false,
+        "pageOverflow": false,
+        "dialogOverflow": false,
+        "treatmentFallback": true,
+        "doctorFallback": true,
+        "trapped": true,
+        "focusReturn": true
+      },
+      {
+        "width": 1440,
+        "listOverflow": false,
+        "pageOverflow": false,
+        "dialogOverflow": false,
+        "treatmentFallback": true,
+        "doctorFallback": true,
+        "trapped": true,
+        "focusReturn": true
+      }
+    ]
+  },
+  "availability": {
+    "doctorMondayOnlyTuesdayEmpty": true,
+    "manual503Retry": true,
+    "oldFailureCleared": true
+  },
+  "atomicStatus": {
+    "responseStatuses": [
+      200,
+      409
+    ],
+    "singleConfirmedHistory": true
+  },
+  "database": {
+    "publicReference": "SMX-20261217-6B19E3A8653E",
+    "rescheduledDate": "2026-12-22",
+    "rescheduledTime": "10:30",
+    "status": "cancelled",
+    "historyAndConsentMatched": true,
+    "pastCompletionPersisted": true,
+    "totalBeforeCleanup": 78
+  },
+  "dialog": {
+    "cancelledLoadingResponseIgnored": true,
+    "keyboardFocusVisible": true
+  },
+  "screenshots": [
+    "admin-appointments-1440.png",
+    "admin-appointments-390.png"
+  ],
+  "checks": {
+    "apiTests": "4/4 PASS",
+    "productionBuild": "PASS (14 pages); rerun after generated-type cleanup race",
+    "typecheck": "PASS final sequential API/web check"
+  },
+  "limitations": [
+    "Manual screen-reader/physical-device and staging checks remain open",
+    "No deployment performed"
+  ],
+  "cleanup": {
+    "taskDatabasesRemaining": 0,
+    "fixturePortsStopped": [
+      3021,
+      4021
+    ],
+    "syntheticAppointmentsRemoved": 78,
+    "temporaryProductionOutputRemoved": true,
+    "normalApiHealth": 200,
+    "normalAdminPreview": 200,
+    "deployed": false,
+    "fixtureLaunchersRemaining": 0
+  }
+}

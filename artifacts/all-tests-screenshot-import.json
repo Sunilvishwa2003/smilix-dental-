@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "database": "smilix_screenshot_test_1797515397928",
+  "first": {
+    "doctors": {
+      "created": 0,
+      "matched": 3,
+      "updated": 3,
+      "approvedPreserved": 0
+    },
+    "content": {
+      "created": 10,
+      "matched": 0,
+      "updated": 0,
+      "approvedPreserved": 0
+    },
+    "settings": {
+      "created": 1,
+      "updated": 1
+    },
+    "ambiguous": 0
+  },
+  "second": {
+    "doctors": {
+      "created": 0,
+      "matched": 3,
+      "updated": 0,
+      "approvedPreserved": 0
+    },
+    "content": {
+      "created": 0,
+      "matched": 10,
+      "updated": 0,
+      "approvedPreserved": 0
+    },
+    "settings": {
+      "created": 0,
+      "updated": 0
+    },
+    "ambiguous": 0
+  },
+  "doctorCount": 7,
+  "leadership": 1,
+  "journey": 5,
+  "videos": 4,
+  "noDuplicates": true,
+  "secondRunUnchanged": true,
+  "approvedContentPreserved": true,
+  "approvedLeadershipPreserved": true,
+  "businessEmailEmergencyWhatsappPreserved": true,
+  "bookingSchedulePreserved": true,
+  "privateSettings": true
+}

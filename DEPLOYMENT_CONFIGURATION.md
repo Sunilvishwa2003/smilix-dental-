@@ -1,21 +1,11 @@
-# Deployment configuration prepared
+# Current deployment configuration ? INR 0 internship demonstration
 
-No public deployment has been performed.
+The paid proposal is **not approved** and is superseded. The active plan is **Netlify Free frontend + one Render Free API + MongoDB Atlas Free + Cloudinary Free**, using provider HTTPS domains. Vercel Hobby is an alternative only after confirming personal/non-commercial eligibility. No worker, SMTP, paid disk, paid custom domain or automatic upgrade belongs in this demo.
 
-## Web frontend
+See [FREE_DEPLOYMENT_GUIDE.md](FREE_DEPLOYMENT_GUIDE.md) for exact commands, variable names, account setup, verified official terms, same-origin cookie gateway, no-email behavior and cold-start/quota limits. render.yaml is free-only; netlify.toml configures the primary frontend; apps/web/vercel.json is a conditional Hobby alternative. Automatic deployment/review locks do not authorize an initial/manual deploy. Do not enter payment details or enable recharges.
 
-Create a Vercel project for the `apps/web` Next.js app using the monorepo root `package-lock.json`. Set `NEXT_PUBLIC_API_URL` to the deployed API origin and `NEXT_PUBLIC_SITE_URL` to the approved public web origin. `NEXT_PUBLIC_SITE_APPROVED` must remain false until the client approves public content. Configure the API's `WEB_ORIGIN` to exactly match the frontend origin. Keep Node API and browser-only values out of `NEXT_PUBLIC_*` variables.
+The API keeps booking references, validation, consent, Mongo slot uniqueness, authorization, approval gates and authenticated media. BOOKING_EMAIL_ENABLED=false saves acknowledgement=not-configured; no notification job is queued and no SMTP credentials are needed. Both forms show that email is unavailable. All browser API calls use the frontend's /api gateway, preserving HttpOnly cookies/Origin checks while avoiding cross-site-cookie dependence. New request keys make retrying an unchanged payload safe after a lost response. Entered values remain in memory during recoverable errors, not localStorage.
 
-## API service
+Paid configuration/source is separated in render.paid-reference.yaml and PAID_DEPLOYMENT_REFERENCE.md, explicitly unapproved. No worker code was deleted. Never apply those files for this budget.
 
-`render.yaml` describes the Node API service, `/api/health` readiness endpoint, build/start commands, Cloudinary production provider, and required dashboard-supplied environment variables. Do not create the Render service until the deployment owner chooses an appropriate plan and provides account access. The blueprint contains no secret values.
-
-## MongoDB Atlas, mail, HTTPS and recovery
-
-Provide `MONGODB_URI`, restrict Atlas network access to the chosen backend egress, use a database user with only required database privileges, and enable Atlas backup/PITR according to the client's retention policy. Test a restore into a separate database before production. Use the hosting platform's HTTPS and set `TRUST_PROXY_HOPS` to the actual trusted proxy count. Provide SMTP credentials via the API host's secret manager and send only appointment reference/status messages; do not include treatment details or other patient data in email. `GET /api/health` checks MongoDB readiness.
-
-Atlas project access, backup retention policy, SMTP credentials, production domains and client/publication approval are not present in this workspace. Cloudinary credentials are configured in the ignored local API environment, but the latest isolated upload was blocked by provider/network availability. Live provider workflows, backup restore tests, email delivery and production launch remain external steps.
-
-## One-time administrator provisioning
-
-The development seed refuses non-local databases and must not be used to create a hosted administrator. After provisioning the isolated staging or production MongoDB database, build the API and run `node scripts/bootstrap-admin.mjs` once from a trusted operator environment. Inject `MONGODB_URI`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` through a secret manager, and set `ADMIN_BOOTSTRAP_TARGET=staging` or `production` plus `ADMIN_BOOTSTRAP_CONFIRM=YES` for that invocation. The utility requires a 16-character minimum password, creates only the first administrator, refuses to modify accounts if any administrator already exists, and prints neither the email nor password. Remove the temporary secret values from the operator environment after completion. Do not run it against a live database during repository verification.
+Hosted accounts/entitlements and actual Netlify adapter deployment remain unverified; no deployment or provisioning performed. Normal local previews and all retained demo records are preserved. Original production checklist counts are unchanged; production email/worker/HA/native-backup requirements are not prerequisites secretly reintroduced into this deliberately limited internship demo.

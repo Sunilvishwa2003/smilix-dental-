@@ -1,0 +1,15 @@
+{
+  "auditDatabasesRemaining": 0,
+  "smtpConfigured": false,
+  "cloudinaryCredentialsPresent": true,
+  "fixturePortsListening": {
+    "3032": false,
+    "3035": false,
+    "4032": false,
+    "4033": false,
+    "4034": false,
+    "4039": false
+  },
+  "normalApiStatus": 200,
+  "normalWebStatus": 200
+}

@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-16",
+  "fixture": {
+    "database": "disposable local MongoDB",
+    "apiOrigin": "http://localhost:4022",
+    "webOrigin": "http://localhost:3022",
+    "healthStatus": 200,
+    "cleanup": "fixture runner dropped database and removed media/build directories"
+  },
+  "directory": {
+    "approvedSyntheticCards": 1,
+    "draftExcluded": true,
+    "fields": [
+      "role",
+      "qualification",
+      "specialization"
+    ],
+    "portrait": "neutral accessible avatar shown because no approved clinician image was available",
+    "actions": [
+      "View Profile",
+      "Book Appointment"
+    ],
+    "errorRetry": true,
+    "emptyState": true,
+    "keyboardFocus": "View Profile accepted programmatic focus; initial Tab lands on site home link; card actions use native anchors",
+    "directoryBookingClickedAndPreselectedDoctor": true,
+    "directoryCtaVerification": {
+      "selectedDoctorId": "6b22364f38d5c285898c74c6",
+      "selectedOption": "Dr. Synthetic Directory QA",
+      "preselectionMatchedQuery": true
+    }
+  },
+  "profile": {
+    "approvedSyntheticProfile": true,
+    "biographyAndRole": true,
+    "availabilityShown": true,
+    "bookCtaPreselectsDoctor": true,
+    "relatedTreatmentRelationship": "none exists in current schema"
+  },
+  "availability": {
+    "monday": "2026-12-21",
+    "mondaySlots": [
+      "10:00",
+      "11:00"
+    ],
+    "tuesday": "2026-12-22",
+    "tuesdaySlots": []
+  },
+  "appointments": [
+    {
+      "reference": "SMX-20261216-72E74CB34FD1",
+      "status": "pending",
+      "doctorId": "6b223189777de0c6e665396d",
+      "treatmentId": "6b223113eabfeea744e40302",
+      "savedRecordVerified": true
+    },
+    {
+      "reference": "SMX-20261216-D40922E88100",
+      "status": "pending",
+      "doctorId": "6b223189777de0c6e665396d",
+      "treatmentId": "6b223113eabfeea744e40302",
+      "recoveredFromInactiveQuery": true,
+      "savedRecordVerified": true
+    }
+  ],
+  "unavailableDoctorIds": {
+    "malformed": {
+      "profile": 404
+    },
+    "inactive": {
+      "profile": 404,
+      "availability": 400,
+      "submit": 400
+    },
+    "unapproved": {
+      "profile": 404,
+      "availability": 400,
+      "submit": 400
+    },
+    "sample": {
+      "profile": 404,
+      "availability": 400,
+      "submit": 400
+    },
+    "deleted": {
+      "profile": 404,
+      "availability": 400,
+      "submit": 400
+    }
+  },
+  "publicApi": {
+    "sourceFieldOmitted": true
+  },
+  "cms": {
+    "profileEditPersistedAfterRefresh": true,
+    "approvedPhotographAssignment": "not end-to-end tested; no approved clinician photo was available"
+  },
+  "responsive": {
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "horizontalOverflow": false,
+    "profileImageFallback": true,
+    "screenshots": [
+      "artifacts/doctors-directory-desktop.png",
+      "artifacts/doctors-directory-mobile.png",
+      "artifacts/doctor-profile-desktop.png",
+      "artifacts/doctor-profile-mobile.png"
+    ]
+  },
+  "rosterImport": {
+    "configuredDatabase": "connection timed out (credentials suppressed)",
+    "localDatabase": "smilix_development",
+    "existingRecordsBefore": 1,
+    "rosterMatchesBefore": 0,
+    "createdDrafts": 7,
+    "repeatRunCreated": 0,
+    "allInactiveAndUnapproved": true,
+    "allUnconfirmedBioExperienceImageAndAvailabilityEmpty": true,
+    "disposableIdempotenceTest": {
+      "dryRunMissing": 7,
+      "applyCreated": 7,
+      "repeatMissing": 0,
+      "databaseRemoved": true
+    }
+  },
+  "leadership": {
+    "aboutPage": "Mr. Pravin Palaniyappan - Founder / Managing Director",
+    "listedAsClinician": false
+  },
+  "remaining": "Client approval of the seven draft identities and supplied qualification/role claims; approved clinician photographs/media; real schedules, bios and experience; configured remote database was unreachable."
+}

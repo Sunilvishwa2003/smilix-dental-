@@ -1,0 +1,70 @@
+# Exact staging smoke-test sequence (not yet executed)
+
+**Budget override: INR 0 internship demo only.** FREE_DEPLOYMENT_GUIDE.md supersedes the paid staging proposal. No worker/SMTP or paid monitoring/backup/service is required or authorized for this demo. The production/staging material below is retained as historical/future acceptance scope, not permission to buy resources. Use the free guide?s no-email/same-origin/cold-start smoke sequence for the current task.
+Selected topology: Vercel apps/web + Render Web Service API + Render Background Worker + Atlas smilix_staging + Cloudinary. Exact service commands, environment timing, paid-plan costs and URL/redeploy order are in DEPLOYMENT_CONFIGURATION.md. No services have been provisioned.
+
+Execute only after separate owner authorization on approved HTTPS staging services and a uniquely identified synthetic database. Do not use production/patient data, guess a recipient, expose passwords/tokens, or deploy from these instructions. Record revision, operator/date, real URLs and PASS/FAIL/BLOCKED per step. Link safe aggregate evidence; redact personal details even in recordings. OWNER_ACTION_CHECKLIST.md is the single input checklist.
+
+## 0. Preflight and safe fixtures
+
+- Confirm actual WEB and API origins from the owner; reject .invalid examples, localhost or port 49997. Confirm API MONGODB_URI and worker MONGODB_URI identify the same staging database, with separate appropriate users; never print URI/passwords.
+- Confirm API service, independent worker and web build revision/plan; worker is an always-on background service, not a function continuation. Keep BOOKING_EMAIL_ENABLED disabled until worker and designated SMTP test are ready. Keep NEXT_PUBLIC_SITE_APPROVED=false and real records unpublished.
+- Provision a temporary review administrator via the approved bootstrap procedure in this isolated DB; deliver access privately. Do not import local demo patients, fictional clinicians or real-reference drafts automatically. Use only owner-approved staging treatment/media and schedule content, and an actual approved clinician if available. Test patients/enquiries may be created only as explicitly disposable smoke records with the designated inbox and non-dialable phone. If no treatment, schedule or clinician is approved, verify the intended empty/unavailable state and mark dependent booking/doctor scenarios BLOCKED; do not fabricate approval.
+- All synthetic booking/contact email addresses must be the owner's designated SMTP_TEST_RECIPIENT when external email processing is enabled. If SMTP/recipient is absent, mark mail steps BLOCKED; leave email disabled and do not send.
+
+## 1. API health and frontend connectivity
+
+1. Open API + /api/health in a normal browser/request client. Expect HTTPS 200 with status=ok. bookingNotifications is configuration only, not a worker heartbeat or delivery claim. Verify DB-unavailable health only using a separately approved staging fault; never stop a shared/production database.
+2. Open WEB, /treatments and /appointment. Browser Network must target the approved API origin with the expected owner-approved treatment options (or the intentional empty state until content is approved); no localhost/49997 requests, mixed-content/TLS errors or false success. Save status/host evidence without request bodies/cookies.
+3. In the authenticated frontend browser, use GET API + /api/admin/notifications/status with credentials included. Expect counts/due/stale/oldestDueAt and deliveryVerified=false, no names/email/message/credentials. Without authentication expect 401. Verify host worker process/log shows ready; empty queue counts do not prove the worker is running.
+
+## 2. Public booking -> database -> admin confirmation
+
+1. Open an active owner-approved staging treatment or approved clinician's detail CTA. If no approved clinician exists, test optional-doctor booking and leave doctor-specific scenarios BLOCKED. Verify matching preselection, clinician weekday and an available FUTURE Asia/Kolkata date/time. Use the designated test inbox and synthetic patient fields; consent required. Step forward/back, then submit once.
+2. Expect visible PENDING receipt with reference, treatment/optional doctor/date/time. Save only the synthetic reference and IDs in test evidence. Receipt must appear independently of SMTP and must not claim delivery.
+3. In the approved private DB tool, find appointments by that exact reference. Verify one record, matching treatment/doctor IDs/date/time, pending status, consent timestamp and initial history. ack state is queued if email enabled, not-configured otherwise. Do not export patient fields.
+4. Find the same reference in admin. Open/close details with Escape/focus return, confirm it, refresh and verify persisted confirmed status and one history entry. Do not complete a future appointment. Use separate disposable fixtures for cancellation/past completion/reschedule if needed; check applicable availability/release and conflict rules.
+
+## 3. Email persistence and failure recovery
+
+1. After owner SMTP/recipient approval, stop ONLY the staging notification worker. Set API queue flag BOOKING_EMAIL_ENABLED enabled, create one new synthetic booking to that inbox and record its pending reference. Confirm queued/attempts=0 in DB and immediate 201/receipt. Close the requesting tab or restart ONLY the approved staging API; job must remain in MongoDB and appointment must not disappear.
+2. Start the independent worker. Expect queued -> preparing -> sending -> provider-accepted (intermediate states can be brief). The stored attempt count is bounded at three. Confirm one SMTP acceptance for the stable Message-ID/reference, then independently inspect the designated inbox/provider delivery or bounce evidence. Record acceptance and inbox receipt as DIFFERENT results; never label provider acceptance as delivered.
+3. Local automated proof is scripts/outbox-regressions.mjs: definite 450 twice then acceptance, three-attempt exhaustion, permanent 550 once, competing workers, expired pre-send claim, and process crash after DATA. Do not repeat it against a real provider or substitute arbitrary rejecting email addresses.
+4. Actual staging protocol-failure tests require an owner-approved TLS SMTP sandbox/capture that does not forward mail (or the provider's explicitly approved sandbox for the designated recipient). Configure it on the staging worker only. Without this facility, retain local proof and mark actual-provider failure cases BLOCKED, not passed.
+5. With that approved sandbox, arrange definite 450 rejections: verify retry then nextAttemptAt delay (30s, then 60s), maximum three claims/attempts, and exhausted terminal state. Arrange permanent 550: permanent-failure after one attempt. The original booking/reference/status stays saved; repeated booking is not an email retry.
+6. For an approved crash test during DATA, stop the worker abruptly. After its 120s lease expires and worker restarts, expect unverified and NO automatic resend. Verify protected status surfaces it and provider reconciliation is assigned. Do not claim exactly-once SMTP delivery or erase ambiguous state.
+7. Verify API restart/worker restart does not resend provider-accepted/permanent/exhausted/unverified jobs. Preparing jobs can be reclaimed only after lease expiry and with a new fence token; the old claimant cannot start SMTP. Check worker SIGTERM graceful completion within the configured 90s host allowance, and a hard interruption surfaces state safely. Actual host shutdown evidence remains required even though local kill/restart tests passed.
+
+## 4. Authentication and session expiry
+
+1. With a fresh review browser, protected routes/APIs must deny access (401 at API); wrong credentials show a clear error. Sign in using privately delivered access, confirm HttpOnly/Secure/SameSite attributes and exact allowed Origin on HTTPS. Never copy cookies/tokens into evidence.
+2. Expire the review browser's smilix_admin cookie using its cookie inspector (or a separately controlled expired-session fixture). Attempt a protected action. Expect login/recovery, API 401 and removal of appointment rows/details; no stale private dialog. This tests session recovery; signed-JWT/deployed topology coverage must be recorded separately.
+3. Sign in again, then logout. Refresh/protected GET must return to login/401. Test wrong-origin mutation rejection using an approved synthetic request, without changing production origins or disabling cookie protections.
+
+## 5. Approved and private media
+
+1. Upload a synthetic WebP to staging media. Anonymous /api/media/ID must be 404; anonymous admin preview 401; authenticated preview must decode. Bundled public educational assets are intentionally public and are not this draft test.
+2. Approve it: anonymous gated delivery 200. Assign it to a synthetic CMS record and refresh; image decodes. Referenced deletion must be protected. Replace/detach, unpublish and check anonymous 404 on the next request; then remove the disposable asset. Do not expose provider signed URLs or use private patient images.
+3. Verify any provider object and metadata created by this step were removed. Existing full live Cloudinary local evidence is retained; this verifies the actual staging topology only after approved access.
+
+## 6. Contact enquiry
+
+1. Submit empty/invalid form and hear/see associated errors. Use the designated test email and a unique synthetic message marker for one valid enquiry. Expect visible received confirmation.
+2. Privately find exactly that synthetic record in MongoDB and authenticated Enquiries details. Search/refresh must preserve it. Do not export message/email/phone in screenshots. Delete only that disposable enquiry and verify absence after refresh.
+3. For transport failure, go offline BEFORE sending so the API cannot have saved a hidden first attempt; verify useful retry and retained values, restore connectivity and submit once. Do not interpret an ambiguous network timeout after server acceptance as proof nothing was saved.
+
+## 7. Logs, restart persistence and recovery
+
+1. Inspect API/web/worker logs privately: no patient fields, credentials, mail bodies, raw SMTP responses or signed media URLs. Expected worker logs are readiness/stop/generic processing errors; inspect protected queue counts for details.
+2. Restart API and worker separately as authorized. Database booking/admin status/enquiry/media publication changes persist. Queue survives; never bypass lease fencing or automatically resend ambiguous jobs. Configure alerts for worker down, aging due work, stale leases, exhausted/permanent/unverified outcomes, and unhealthy DB/HTTP. Owner chooses alert destination/thresholds.
+3. Run the owner-approved isolated native/Atlas recovery drill per BACKUP_RECOVERY_RUNBOOK.md. Keep API mail queue disabled and worker STOPPED on restored patient data until notification reconciliation; do not replay historical email. A local logical fixture archive is not production snapshot/PITR proof.
+4. Remove only test fixtures/assets/accounts/servers, verify the staging review target remains usable and attach aggregate outcomes. Log unresolved criteria BLOCKED/PARTIAL. No public launch, credential rotation/history rewrite or real-data mutation is implied by completing this sequence.
+
+## Selected-platform additions ? not yet executed
+
+1. Capture the stable Vercel staging origin and final Render API origin/approved custom domains. Check Vercel Root Directory apps/web, include-outside-root source access, Node 24.x and the exact reviewed build/install commands; Render API/worker commands are repository-root relative. Verify only the approved revision was deployed manually, with Git automatic deploys still off. Record actual runtime versions and plan; no local pass proves Linux/cloud install or account entitlement.
+2. In actual Chrome, Safari and Firefox with normal privacy settings, log in from the Vercel-hosted origin, refresh, navigate admin, perform one disposable approved status update and log out. Inspect Secure/HttpOnly/SameSite=None/Path=/ cookie and credentialed CORS headers without recording tokens. Wrong Origin must reject JSON mutations; anonymous protected APIs must return 401. Test controlled session expiry and no details leakage. If Vercel/Render default cross-site domains lose cookies, mark FAIL/BLOCKED and resolve owner domain/proxy design; do not weaken browser privacy, wildcard CORS or store JWT in localStorage.
+3. Confirm smilix_staging is selected by BOTH Atlas users and media uses Cloudinary authenticated objects in the separate staging folder; no local-disk upload persistence. Draft media anonymous=404, private preview unauthenticated=401, approved public bytes=200; unapprove and verify next-request removal. Do not reveal provider signed URLs. Restart API and verify approved/private media still work and Mongo appointment/enquiry reference/status records persist.
+4. Verify API health=200 while DB is connected; bookingNotifications reports configuration only. Worker has no HTTP health/port requirement: check its ready log, process monitoring and authenticated no-PII queue metrics. Stop/restart only authorized staging worker/API, exercise the persistence sequence above and retain accurate queued/accepted/unverified/failed wording. Distinguish provider acceptance from inbox delivery.
+5. Preserve NEXT_PUBLIC_SITE_APPROVED=false and confirm robots/meta/X-Robots-Tag noindex on the final alias (including admin). Verify actual Vercel deployment protection where selected; noindex is not access control and does not restrict the separate Render API. Changing public origins requires a fresh Vercel build and exact API WEB_ORIGIN update/restart.
+6. Remove only explicitly disposable staging smoke appointments/enquiries/uploads after evidence capture through the approved operator process. Never delete the retained local demo, development records, genuine client drafts or real appointments. Mark every hosted item PASS/FAIL/BLOCKED with actual evidence; none is passed by this preparation.

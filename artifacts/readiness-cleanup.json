@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "testDatabasesRemaining": 0,
+  "testPortsListening": {
+    "4041": false,
+    "4042": false,
+    "4052": false
+  },
+  "normalApi": 200,
+  "normalWeb": 200,
+  "normalNotifications": "disabled"
+}

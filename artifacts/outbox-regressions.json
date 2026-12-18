@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": {
+    "apiReceiptPersistsWithoutLiveRequest": true,
+    "expiredPreSendClaimRecovered": true,
+    "transientFailureRetriesThenAccepts": true,
+    "threeAttemptCap": true,
+    "permanentRejectionNotRetried": true,
+    "twoWorkersDoNotDuplicate": true,
+    "ambiguousCrashSurfacedWithoutResend": true,
+    "protectedStatusSurfacesFailuresWithoutPatientData": true
+  },
+  "cleanup": true,
+  "externalEmailSent": false,
+  "deliveryVerified": false
+}

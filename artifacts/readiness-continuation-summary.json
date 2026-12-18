@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-17",
+  "starting": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "ending": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "newlyPromotedIds": [],
+  "remainingIds": 24,
+  "acceptanceMatrix": "REMAINING_ACCEPTANCE_MATRIX.md",
+  "typecheck": "PASS",
+  "unitTests": {
+    "api": 11,
+    "web": 3,
+    "failed": 0
+  },
+  "apiBuild": "PASS",
+  "productionWebBuildAndCanaryScan": "PASS with test-only HTTPS origins; not deployed",
+  "isolatedApiIntegration": "PASS",
+  "smtpLocalCapture": "PASS: delayed acceptance/rejection retain saved pending reference; no duplicate booking",
+  "smtpLive": {
+    "status": "BLOCKED",
+    "missing": [
+      "SMTP_HOST",
+      "SMTP_FROM",
+      "SMTP_USER",
+      "SMTP_PASSWORD",
+      "SMTP_TEST_RECIPIENT"
+    ],
+    "sent": false,
+    "reason": "No live send without complete SMTP configuration and an explicitly designated test recipient."
+  },
+  "backupRestore": "PASS for disposable logical JSON/gzip ObjectId/Date fixtures only; native tools/Atlas policy unverified",
+  "unchangedEvidenceReused": [
+    "asset pack and Blender re-import",
+    "public/admin browser and Axe",
+    "live Cloudinary/local provider"
+  ],
+  "cleanup": "PASS: ephemeral DBs/media/ports/output removed; normal preview 3000/4000 healthy",
+  "manualReviews": "Prepared, not performed or approved",
+  "submission": "Checklist and configured repository URL prepared; hosted URLs/access/recording pending",
+  "ownerActions": [
+    "Rotate/revoke exposed Cloudinary and Atlas credentials; separately authorize history remediation",
+    "Supply production/staging HTTPS origins, proxy topology, databases/TLS/secrets",
+    "Supply SMTP_HOST/SMTP_FROM/SMTP_USER/SMTP_PASSWORD and explicitly designated SMTP_TEST_RECIPIENT; independent delivery evidence",
+    "Approve backup policy/RPO/RTO/media recovery and validate native/Atlas restore",
+    "Complete human AT/device, client and clinical review; approve reviewer handoff and release separately"
+  ],
+  "deploymentPerformed": false,
+  "credentialsRotated": false,
+  "historyRewritten": false
+}

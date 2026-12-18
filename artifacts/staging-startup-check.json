@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "database": "smilix_staging_boot_1797568753652",
+  "environment": "Empty disposable loopback DB; development API; no seed/import",
+  "cleanup": true,
+  "initialDefect": "Reproduced startup index failure; direct empty-collection probe returned MongoDB NamespaceNotFound code 26 before createCollection.",
+  "appointments": 0,
+  "doctors": 0,
+  "treatments": 0,
+  "health": {
+    "status": "ok",
+    "demonstration": false,
+    "bookingNotifications": "disabled"
+  }
+}

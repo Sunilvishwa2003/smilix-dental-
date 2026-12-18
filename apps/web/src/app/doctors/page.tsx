@@ -1,4 +1,14 @@
-import Link from 'next/link';
-import { getPublic, type Doctor } from '../../lib';
+import DoctorDirectory from '../../components/DoctorDirectory';
+
 export const metadata={title:'Doctors'};
-export default async function Doctors(){const items=await getPublic<Doctor[]>('/api/doctors',[]);return <><section className="page-hero"><div className="eyebrow">MEET THE TEAM</div><h1>Care with<br/><em>a human touch.</em></h1><p>Clinician profiles will appear after their identities, qualifications and details are approved.</p></section><section className="directory"><div className="content-grid">{items.length?items.map(item=><Link className="panel" href={`/doctors/${item._id}`} key={item._id}><span className="pill">CLINICIAN</span><h3 style={{marginTop:20}}>{item.name}</h3><p>{item.specialization||'Specialisation pending approval'}</p><span className="text-link">View profile ↗</span></Link>):<div className="panel"><h3>Profiles coming soon</h3><p>Verified team details have not yet been supplied.</p></div>}</div></section></>}
+
+export default function Doctors(){
+  return <>
+    <section className="page-hero doctor-directory-hero">
+      <div className="eyebrow">MEET THE TEAM</div>
+      <h1>Care with<br/><em>a human touch.</em></h1>
+      <p>Meet the clinicians whose profiles have been approved for publication. Choose a profile to learn more or request an appointment.</p>
+    </section>
+    <section className="directory doctor-directory-section" aria-label="Approved doctors"><DoctorDirectory/></section>
+  </>;
+}

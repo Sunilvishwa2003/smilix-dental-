@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "blenderVersion": "5.0.1",
+  "reimportedGLBs": 15,
+  "manifestChecks": [
+    {
+      "id": "hero-tooth",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "dental-implant",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "root-canal",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "crowns-bridges",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "tooth-filling",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "tooth-extraction",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "metal-braces",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "clear-aligner",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "dentures",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "laser-dentistry",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "kids-dentistry",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "teeth-cleaning",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "teeth-whitening",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "dental-chair",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    },
+    {
+      "id": "dental-instruments",
+      "modelBytesMatch": true,
+      "fallbackBytesMatch": true,
+      "webpHeader": true
+    }
+  ],
+  "warning": "Blender 5 reports Material.use_nodes deprecation for Blender 6; current verification succeeds; clinical review remains pending."
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Bootstrap confirmation, hashed create and repeat refusal",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin reset dry-run, minimum length, ID preservation and ambiguity refusal",
+      "status": "PASS"
+    },
+    {
+      "name": "Seven-doctor importer idempotence and unpublished defaults",
+      "status": "PASS"
+    }
+  ],
+  "cleanup": true
+}

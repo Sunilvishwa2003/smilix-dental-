@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "database": "smilix_system_1797564196846",
+  "checks": [
+    "Empty isolated target passes API and worker data gates",
+    "Marked appointment refuses API and worker startup without mutating it",
+    "API rejects sample profiles; least-privilege worker checks only appointment data",
+    "Development seed rerun preserves administrator hash and ID"
+  ],
+  "cleanup": true
+}

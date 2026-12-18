@@ -4,6 +4,10 @@ apps/web/.next-asset-check/
 dist
 .env
 .env.local
+.env.*
+!.env.example
+apps/web/.next-*/
+backups/
 *.tsbuildinfo
 playwright-report
 test-results

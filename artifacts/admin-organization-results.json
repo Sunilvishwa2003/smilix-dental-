@@ -1,0 +1,12 @@
+{
+  "date":"2026-12-17",
+  "environment":{"disposableMongoDB":true,"syntheticAppointments":48,"temporaryAdmin":true,"frontend":3021,"api":4021},
+  "layout":{"sections":["Overview","Appointments","Website content","Media library","Enquiries","Settings"],"publicHeaderAndFloatingControlsHiddenInStaffWorkspace":true,"desktopOverflow":false,"mobile390OverflowFixed":true},
+  "appointments":{"detailsEscapeFocusReturn":"PASS","calendarNavigation":"PASS","pagination":"PASS","laterPageStatusFilterReset":"PASS","completedFilterResults":11,"clearFilters":"PASS","manualToRescheduleSwitch":"PASS","cancelForm":"PASS"},
+  "content":{"editorHiddenUntilSelection":"PASS","groupedCollapsibleFields":"PASS","createAndEditRefresh":"PASS in initial fixture","listSearch":"PASS in initial fixture","failedLoadRetry":"PASS in initial fixture","weekdayCheckboxSaveRefresh":"PASS","relevantFieldsForVideo":"PASS","automaticReferenceKey":"PASS HTTP 201","sectionRetainedOnRefresh":"PASS"},
+  "clinicSettings":{"beforeFix":"FAIL first settings save changed default availability from 16 slots to 0","afterFix":"PASS saves preserve unset weekday/slot fields","beforeSlots":16,"afterSlots":16,"savedValueRetainedAfterRefresh":true},
+  "finalChecks":{"mobileSectionsWithoutOverflow":6,"allMobilePrimaryNavigationVisible":true,"compactEditor":true,"checkboxWidthPx":16,"descriptionSaveRefresh":"PASS","expiredCalendarSessionReturnsLogin":"PASS","publicHeaderRestoredAfterSessionExpiry":true},
+  "screenshots":["artifacts/admin-organized-desktop.png","artifacts/admin-organized-mobile.png","artifacts/admin-content-organized-desktop.png","artifacts/admin-content-organized-mobile.png"],
+  "checks":{"apiTests":"PASS 4/4","typecheck":"PASS","productionApiBuild":"PASS","productionWebBuild":"PASS 14 routes","diffWhitespace":"PASS; Git line-ending notices only"},
+  "cleanup":{"status":"PASS","remainingAdminFixtureDatabases":0,"fixtureDatabaseAndMediaRemoved":true,"fixtureServicesStopped":true,"temporaryBuildOutputRemoved":true,"normalApiHealth":200}
+}

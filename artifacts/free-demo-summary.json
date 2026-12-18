@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "scope": "Free-only internship preparation; no deployment or provider provisioning",
+  "checks": {
+    "typecheck": "PASS",
+    "unitTests": {
+      "api": 19,
+      "web": 5,
+      "total": 24,
+      "failed": 0
+    },
+    "apiBuild": "PASS",
+    "productionFrontendBuildAndSecretScan": "PASS",
+    "apiIntegration": "PASS",
+    "freeConfiguration": "PASS",
+    "browserGatewayAuthAndFormRecovery": "PASS",
+    "concurrentIdempotency": "PASS",
+    "emailDisabledAndZeroQueue": "PASS"
+  },
+  "checklist": {
+    "verified": 69,
+    "partial": 13,
+    "blocked": 11,
+    "notStarted": 0,
+    "total": 93
+  },
+  "cleanup": {
+    "temporarySystemDatabases": 0,
+    "temporaryPortsClosed": [
+      3050,
+      4050,
+      4051,
+      4041
+    ],
+    "temporaryBuildOutputsAbsent": true,
+    "preservedPreviewPorts": [
+      3000,
+      4000,
+      3010,
+      4010
+    ],
+    "retainedDemoDatabase": "smilix_demo_local",
+    "retainedDemoAppointments": 50
+  },
+  "notPerformed": [
+    "deployment",
+    "account/payment setup",
+    "provider live smoke tests",
+    "external email",
+    "credential rotation",
+    "history rewrite"
+  ],
+  "remaining": [
+    "Confirm free account eligibility and quotas without payment",
+    "Authorize later hosting and run actual gateway/cookie/media/cold-start smoke tests",
+    "Privately replace configured admin credential previously present in template before sharing/hosting",
+    "Client and clinical approvals remain pending"
+  ]
+}

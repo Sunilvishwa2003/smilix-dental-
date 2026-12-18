@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "parallelContactStatuses": [
+    201,
+    201
+  ],
+  "parallelBookingStatuses": [
+    201,
+    201
+  ],
+  "sameBookingReference": true,
+  "enquiryIncrease": 1,
+  "bookingIncrease": 1,
+  "queue": 0
+}

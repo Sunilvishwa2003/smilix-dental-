@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "disposableDatabasesRemaining": 0,
+  "testPortsListening": {
+    "3032": false,
+    "4032": false,
+    "4033": false,
+    "4034": false,
+    "4041": false,
+    "4042": false,
+    "4043": false,
+    "4044": false,
+    "4052": false,
+    "4053": false
+  },
+  "normalApiStatus": 200,
+  "normalFrontendStatus": 200,
+  "notificationsConfigured": "disabled"
+}

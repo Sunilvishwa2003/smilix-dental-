@@ -1,0 +1,31 @@
+{
+  "database": "smilix_demo_local",
+  "checks": [
+    {
+      "name": "dry-run-preserves-documents",
+      "status": "PASS"
+    },
+    {
+      "name": "repeat-is-byte-stable",
+      "status": "PASS"
+    },
+    {
+      "name": "manual-edit-preserved-and-test-edit-restored",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe-targets-rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "cleanup-refuses-unowned-appointment-references-without-deleting-seed",
+      "status": "PASS"
+    },
+    {
+      "name": "draft-consent-video-journey-and-outbound-invariants",
+      "status": "PASS"
+    }
+  ],
+  "outboundMessages": 0,
+  "status": "PASS"
+}

@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "database": "smilix_demo_local",
+  "demoUrl": "http://localhost:3010",
+  "apiUrl": "http://localhost:4010",
+  "normalPreview": {
+    "frontendStatus": 200,
+    "apiStatus": "ok",
+    "hasDemoBanner": false
+  },
+  "health": {
+    "status": "ok",
+    "demonstration": true,
+    "bookingNotifications": "disabled"
+  },
+  "counts": {
+    "treatments": 13,
+    "doctors": 10,
+    "appointments": 50,
+    "contactenquiries": 20,
+    "galleries": 15,
+    "testimonials": 10,
+    "sitecontents": 16,
+    "clinicsettings": 1,
+    "sitesettings": 1,
+    "admins": 1
+  },
+  "statusDistribution": {
+    "pending": 12,
+    "cancelled": 11,
+    "completed": 15,
+    "confirmed": 12
+  },
+  "referenceClinicians": 7,
+  "demoClinicians": 3,
+  "leadership": 1,
+  "journeySteps": 5,
+  "draftVideos": 10,
+  "draftTestimonials": 10,
+  "temporaryBookingFixturesRemaining": 0,
+  "temporaryGuardFixturesRemaining": 0,
+  "bridgePortListening": false,
+  "missingAssets": [],
+  "referencePortraitsMissing": 7,
+  "sourcePublicationFlagsPreserved": true,
+  "sourceSnapshotsMatched": true,
+  "notificationsEnabled": false,
+  "externalMessagesSent": 0,
+  "unitTests": {
+    "api": 14,
+    "web": 3,
+    "failed": 0
+  },
+  "typecheck": "PASS",
+  "apiBuild": "PASS",
+  "productionWebBuild": "PASS",
+  "stopAndRestart": "PASS; all three demo ports closed before restart",
+  "generatedBuildConfigRestored": true,
+  "seedRecordsRetained": true,
+  "deployed": false,
+  "checklist": {
+    "VERIFIED": 69,
+    "PARTIAL": 13,
+    "BLOCKED": 11
+  },
+  "screenshots": [
+    "demo-treatments-desktop.png",
+    "demo-treatments-mobile.png",
+    "demo-admin-desktop.png",
+    "demo-admin-mobile.png"
+  ]
+}

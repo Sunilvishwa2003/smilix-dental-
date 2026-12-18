@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "freshNonce": true,
+  "frameworkScriptsHaveNonce": true,
+  "productionScriptInlineOrEvalAllowed": false,
+  "noIndex": true,
+  "environment": "Local production build; synthetic HTTPS browser routing, not deployed TLS"
+}

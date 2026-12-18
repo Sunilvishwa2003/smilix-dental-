@@ -1,0 +1,57 @@
+{
+  "allPagination": {
+    "paginationSizes": [
+      20,
+      20,
+      8
+    ],
+    "uniqueRecords": 48,
+    "statusFilterCount": 11,
+    "resetPage": 1
+  },
+  "allExpiry": {
+    "expiredCookie": true,
+    "loginRecovery": true,
+    "privateRowsRemoved": true,
+    "apiStatus": 401
+  },
+  "allOffline": [
+    {
+      "route": "/",
+      "recoveryVisible": true
+    },
+    {
+      "route": "/about",
+      "recoveryVisible": true
+    },
+    {
+      "route": "/treatments",
+      "recoveryVisible": true
+    },
+    {
+      "route": "/doctors",
+      "recoveryVisible": true
+    },
+    {
+      "route": "/appointment",
+      "recoveryVisible": true
+    },
+    {
+      "route": "/contact",
+      "recoveryVisible": true
+    },
+    {
+      "route": "/gallery",
+      "recoveryVisible": true
+    }
+  ],
+  "allOfflineRestored": {
+    "rejectedConnectionRecovery": true,
+    "doctorReloaded": true
+  },
+  "allImportBrowser": {
+    "publicDraftsHidden": true,
+    "cmsTitleEditable": true,
+    "draftPreviewText": true
+  }
+}

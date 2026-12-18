@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "format": "Fixture logical JSON/gzip; explicit ObjectId/Date tags. Not a general BSON/native production backup.",
+  "checks": {
+    "archiveReadBack": true,
+    "recordsAndTypesRestored": true,
+    "relationshipsPreserved": true,
+    "consentAndHistoryPreserved": true,
+    "publicationStatePreserved": true,
+    "uniqueSlotIndexRestored": true,
+    "sourceUnaffected": true
+  },
+  "cleanup": true
+}
