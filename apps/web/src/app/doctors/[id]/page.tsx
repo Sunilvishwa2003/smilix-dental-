@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { API, type Doctor } from '../../../lib';
+import { apiUrl, type Doctor } from '../../../lib';
 import DoctorPortrait from '../../../components/DoctorPortrait';
 
 type DoctorResult={doctor:Doctor|null;unavailable:boolean};
 async function loadDoctor(id:string):Promise<DoctorResult>{
   try{
-    const response=await fetch(`${API}/api/doctors/${encodeURIComponent(id)}`,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    const response=await fetch(apiUrl(`/api/doctors/${encodeURIComponent(id)}`),{cache:'no-store',signal:AbortSignal.timeout(8000)});
     if(!response.ok)return {doctor:null,unavailable:response.status!==404};
     const value=await response.json();return value&&typeof value._id==='string'&&typeof value.name==='string'?{doctor:value as Doctor,unavailable:false}:{doctor:null,unavailable:true};
   }catch{return {doctor:null,unavailable:true}}

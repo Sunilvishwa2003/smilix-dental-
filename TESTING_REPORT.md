@@ -1,5 +1,25 @@
 # Testing report
 
+## Reported Render build failure — 18 December 2026
+
+User-supplied hosted log for commit f012672e6b7ff2476911a4095560b6fe954dab09: API TypeScript build passed, then root `npm run build` also invoked Next.js and failed on missing production NEXT_PUBLIC_API_URL. The Render service used `npm install && npm run build`, which differs from the existing API-only render.yaml. This is a hosted build-command mismatch; API health/database connectivity were not reached or verified by that log.
+
+Correct settings for the existing Render API: repository root (Root Directory blank or `.`), Build Command `npm ci --include=dev && npm run build -w apps/api`, Start Command `node apps/api/dist/index.js`, Health Check Path `/api/health`, Free instance. Manual services must have their Dashboard settings updated; render.yaml applies through Blueprint management. Do not disable frontend production validation or set fabricated frontend URLs on the API to hide this error. Root Vercel Services configuration is a separate deployment profile and does not configure Render.
+
+Local API build rerun passed. Remote Dashboard change and subsequent deployment/health remain owner actions, not claimed complete. No deployment, secret changes, database mutations or status promotions performed.
+
+## Vercel Services configuration review — 18 December 2026
+
+Prepared root vercel.json: api/apps/api Express and web/apps/web Next.js. Public /api/* routes to api; catch-all routes to web; only web declares api binding SMILIX_API_URL. Owner confirmation and Hobby personal/non-commercial eligibility remain pending. No deployment, linking, paid resources, worker or SMTP.
+
+- PASS: typecheck; 19 API + 8 web tests (27 total); API build; disposable API integration; services-mode production frontend build without either runtime binding or NEXT_PUBLIC_API_URL; missing-public-site rejection and source/build secret scans. External-host public-config regression tests pass.
+- PASS: structural keys checked against current downloaded official schema; CLI 69.5.0 independently parsed and detected both Express and Next.js services. This is not complete hosted validation.
+- BLOCKED: vercel dev --local --listen 3055 failed before service startup with EPERM: operation not permitted, symlink in Windows com.vercel.cli/Cache/builders-vlt. WSL inspection returned Wsl/E_ACCESSDENIED. No OS settings changed. Actual service routing, binding injection and hosted cookies remain open; rerun on Linux or owner-configured Windows with symlink permission.
+- Runtime changes: browser uses relative /api paths; server components resolve binding lazily per request and preserve its base path. Next config/proxy never resolve binding at build/middleware. API /api prefix and existing supported Express listener/auth/privacy/conflict controls remain unchanged.
+- Cleanup: temporary CLI DB dropped and test processes stopped; generated Next files restored and new .vercel/dev scratch removed. Existing previews and retained demo records preserved; final probe in vercel-services-summary.json.
+
+Evidence: artifacts/vercel-services-schema-check.json, vercel-services-local.json (exact CLI error), vercel-services-production-build.json, refreshed system-api-integration-results.json. Commands: scripts/vercel-services-check.mjs (installed CLI path argument), production-config-check.mjs --services. See VERCEL_SERVICES_GUIDE.md. Totals unchanged: 69 VERIFIED / 13 PARTIAL / 11 BLOCKED (93).
+
 ## INR 0 free-only internship demo ? 18 December 2026
 
 **Paid deployment not approved; no provisioning/deployment/payment details/upgrade performed.** FREE_DEPLOYMENT_GUIDE.md is now authoritative. Concrete target: Netlify Free frontend (Hobby alternative only if Vercel personal/non-commercial eligibility is confirmed), one Render Free API, Atlas Free, Cloudinary Free. No worker, SMTP, paid disk/domain/add-on or keep-alive traffic. Original production counts remain 69/13/11/0, separate from deliberately limited no-email demo scope.

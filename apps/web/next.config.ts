@@ -3,7 +3,7 @@ import { publicConfiguration } from './public-config.mjs';
 const {api} = publicConfiguration(process.env);
 const nextConfig: NextConfig = {
   distDir: process.env.SMILIX_TEST_DIST_DIR || '.next',
-  async rewrites() { return process.env.NEXT_PUBLIC_SAME_ORIGIN_API==='true'
+  async rewrites() { if(process.env.NEXT_PUBLIC_VERCEL_SERVICES==='true')return []; return process.env.NEXT_PUBLIC_SAME_ORIGIN_API==='true'
     ? [{ source: '/api/:path*', destination: `${api}/api/:path*` }]
     : [{ source: '/api/media/:id', destination: `${api}/api/media/:id` }]; },
   async headers() { return [{ source: '/:path*', headers: [

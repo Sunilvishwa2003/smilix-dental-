@@ -1,5 +1,7 @@
 # Smilix Dental Multispeciality Hospital
 
+**Requested Vercel single-project alternative (pending confirmation):** see VERCEL_SERVICES_GUIDE.md and root vercel.json. Two services, one domain, web-to-api runtime binding; no worker/email. Hobby eligibility and hosted verification remain open. Existing Netlify/Render free profile is retained separately.
+
 **Current budget: INR 0 internship demo.** Default: Netlify Free frontend + one Render Free API + Atlas Free + Cloudinary Free, no email/worker or paid resources. See [FREE_DEPLOYMENT_GUIDE.md](FREE_DEPLOYMENT_GUIDE.md). Nothing is deployed.
 
 For the retained, mail-disabled local demonstration on **localhost:3010** using a separate database, see [LOCAL_DEMO.md](LOCAL_DEMO.md). The normal development preview stays on 3000/4000.

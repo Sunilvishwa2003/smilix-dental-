@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": {
+    "apiRejectsUnsafeOriginWithoutSecretLogs": true,
+    "servicesMissingSiteFailsBeforeBuild": true,
+    "productionWebBuild": true,
+    "serverSecretsNotInBuild": true,
+    "currentSourceValuesRedactedScan": true
+  },
+  "sourceLeaks": [],
+  "buildLeaks": []
+}

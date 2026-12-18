@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_PENDING_CONFIRMATION",
+  "checks": {
+    "typecheck": "PASS",
+    "apiTests": 19,
+    "webTests": 8,
+    "apiBuild": "PASS",
+    "servicesProductionWebBuild": "PASS",
+    "apiIntegration": "PASS",
+    "cli": "BLOCKED: Windows EPERM symlink installing builders; WSL E_ACCESSDENIED",
+    "schema": "PASS structural + CLI parsing; not cloud validation"
+  },
+  "previews": {
+    "3000": 200,
+    "3010": 200,
+    "4000": 200,
+    "4010": 200
+  },
+  "deployed": false,
+  "temporarySystemDatabases": 0,
+  "retainedDemoAppointments": 50,
+  "checklist": {
+    "verified": 69,
+    "partial": 13,
+    "blocked": 11,
+    "total": 93
+  }
+}

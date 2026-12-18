@@ -1,0 +1,52 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "api": {
+      "root": "apps/api",
+      "framework": "express",
+      "entrypoint": "src/index.ts",
+      "installCommand": "cd ../.. && npm ci --include=dev",
+      "buildCommand": "npm run build"
+    },
+    "web": {
+      "root": "apps/web",
+      "framework": "nextjs",
+      "installCommand": "cd ../.. && npm ci --include=dev",
+      "buildCommand": "npm run build",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "api",
+          "format": "url",
+          "env": "SMILIX_API_URL"
+        }
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  },
+  "env": {
+    "NEXT_PUBLIC_VERCEL_SERVICES": "true",
+    "NEXT_PUBLIC_SAME_ORIGIN_API": "true",
+    "NEXT_PUBLIC_INTERNSHIP_DEMO": "true",
+    "NEXT_PUBLIC_SITE_APPROVED": "false",
+    "NEXT_PUBLIC_BOOKING_EMAIL_ENABLED": "false",
+    "BOOKING_EMAIL_ENABLED": "false",
+    "MEDIA_STORAGE_PROVIDER": "cloudinary"
+  }
+}

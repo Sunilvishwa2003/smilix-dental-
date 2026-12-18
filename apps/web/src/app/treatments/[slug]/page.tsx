@@ -1,7 +1,7 @@
 import PublicDataNotice from '../../../components/PublicDataNotice';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { API, completeTreatment, getPublic, sampleTreatments, type Treatment } from '../../../lib';
+import { apiUrl, completeTreatment, getPublic, sampleTreatments, type Treatment } from '../../../lib';
 
 type Props={params:Promise<{slug:string}>};
 const treatmentPath=(slug:string)=>`/api/treatments/${encodeURIComponent(slug)}`;
@@ -32,7 +32,7 @@ const relatedSlugs:Record<string,string[]>={
 async function publicTreatment(slug:string):Promise<Treatment|null>{
   const fallback=sampleTreatments.find(t=>t.slug===slug)||null;
   try{
-    const response=await fetch(`${API}${treatmentPath(slug)}`,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    const response=await fetch(apiUrl(treatmentPath(slug)),{cache:'no-store',signal:AbortSignal.timeout(8000)});
     if(response.status===404)return null;
     if(!response.ok)return fallback;const value=await response.json();return value&&typeof value.name==='string'&&typeof value._id==='string'&&value.slug===slug?value as Treatment:fallback;
   }catch{return fallback;}

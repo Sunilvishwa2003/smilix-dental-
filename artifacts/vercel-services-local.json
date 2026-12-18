@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED",
+  "database": "smilix_system_1797587963506",
+  "command": "vercel dev --local --listen 3055",
+  "checks": {},
+  "deployed": false,
+  "error": "Vercel local services did not reach healthy API",
+  "diagnostic": "WARNING! Running dev server in local mode without a project setup:\n  - Environment variables will not be pulled from Vercel\n  - Project settings are defined by local configuration\n\nTo link your project, run `vercel dev` without `-L` or `--local` or `vercel link`.\nDetected services:\n• api  [Express]  \n• web  [Next.js]  \nError: An unexpected error occurred!\nError: EPERM: operation not permitted, symlink '..\\..\\~npm~@isaacs+fs-minipass@4.0.1\\node_modules\\@isaacs\\fs-minipass' -> 'C:\\Users\\Sunil vishwa\\AppData\\Local\\com.vercel.cli\\Cache\\builders-vlt\\c95ecd694dfa38427e20e48528c1c4cc029041e94ad245bfda062dc6303883fc\\node_modules\\.vlt\\node_modules\\@isaacs\\fs-minipass'\n    at async symlink (node:internal/fs/promises:1714:10)\n",
+  "cleanup": true
+}

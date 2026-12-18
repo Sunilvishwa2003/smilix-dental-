@@ -1,5 +1,7 @@
 # INR 0 internship demonstration ? current deployment guide
 
+**Requested Vercel single-project alternative (pending confirmation):** see VERCEL_SERVICES_GUIDE.md and root vercel.json. Two services, one domain, web-to-api runtime binding; no worker/email. Hobby eligibility and hosted verification remain open. Existing Netlify/Render free profile is retained separately.
+
 **Budget: INR 0. Review only: nothing deployed, provisioned, purchased or sent externally.** Use synthetic information and label the site as an internship demonstration, not a live clinic booking service. No payment details, automatic upgrades/recharges, paid add-ons, paid domains, worker or artificial keep-alive traffic. Production acceptance remains separate; this does not establish clinical/client approval or production readiness.
 
 ## Concrete free-only architecture
@@ -107,3 +109,18 @@ Successful booking shows the saved reference, treatment/doctor/date/time and pen
 Commands from repo root: `python scripts/free-config-check.py`, `npm run typecheck`, `npm test`, `npm run build -w apps/api`, `node scripts/system-integration.mjs`, `node scripts/production-config-check.mjs`. The last builds the free frontend flags with test-only HTTPS origins and scans private canaries; it does not deploy. Browser regression: scripts/free-demo-fixtures.mjs + scripts/browser-free-demo.mjs on disposable local Mongo; its fixture stop endpoint removes only those test resources. No worker or outbound email is run.
 
 Actual accounts/terms acceptance, Render cold start, cloud adapter conversion/cookie behavior, Atlas/Cloudinary Free entitlement and quota consumption remain hosted checks, not claimed completed. Free plans provide limited availability and cannot satisfy the earlier production email/HA/native-backup/performance launch gates. Those original 93 requirement statuses remain honestly unchanged; the deliberately no-email internship scope is not a paid-production deployment in disguise.
+
+
+## Existing Render service: fix the reported build command
+
+The 18 December hosted log uses `npm install && npm run build` at the repository root. That builds both workspaces, so Next.js fails without frontend production variables. The API compilation itself passed. The existing render.yaml already contains the correct API-only command, but a manually configured service needs its Dashboard settings updated (Settings > Build & Deploy):
+
+- Root Directory: leave blank (repository root), or `.`.
+- Build Command: `npm ci --include=dev && npm run build -w apps/api`
+- Start Command: `node apps/api/dist/index.js`
+- Health Check Path: `/api/health`
+- Instance type: Free; no worker or paid disk.
+
+Do not set NEXT_PUBLIC_API_URL on the API merely to make an unintended frontend build pass. Do not remove the frontend production validation. Keep the frontend deployed separately for this Render profile. The root Vercel Services proposal is an alternative platform profile, not a Render setting.
+
+Configure existing API runtime variables privately: MONGODB_URI, JWT_SECRET, WEB_ORIGIN, API_PUBLIC_URL, TRUST_PROXY_HOPS, MEDIA_STORAGE_PROVIDER=cloudinary, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, and BOOKING_EMAIL_ENABLED=false. NODE_ENV=production. Use the exact approved frontend HTTPS origin for WEB_ORIGIN and the Render HTTPS origin for API_PUBLIC_URL; PORT is supplied by Render. No SMTP variables or worker. Health, Atlas access, cookies and Cloudinary still need actual hosted verification after an owner-authorized deploy. No hosted settings were changed by this local diagnosis.

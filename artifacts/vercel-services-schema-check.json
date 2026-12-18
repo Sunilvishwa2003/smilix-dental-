@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "scope": "Structural property validation against downloaded official schema; CLI independently detected both services",
+  "binding": "web -> api via SMILIX_API_URL",
+  "publicRouting": "/api/* -> api, /* -> web",
+  "noDeployment": true
+}

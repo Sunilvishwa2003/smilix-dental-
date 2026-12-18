@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test public-config.test.mjs security-policy.test.mjs"
+    "test": "node --test public-config.test.mjs security-policy.test.mjs runtime-api.test.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.4.0",
