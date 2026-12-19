@@ -9,7 +9,7 @@ appointmentSchema.index({ date: 1, time: 1 }, { unique: true, partialFilterExpre
 appointmentSchema.index({ date: 1, status: 1 });
 appointmentSchema.index({'acknowledgement.status':1,'acknowledgement.nextAttemptAt':1});
 appointmentSchema.index({ patientName: 1, phone: 1 });
-const adminSchema = new Schema({ email: { type: String, required: true, unique: true }, passwordHash: { type: String, required: true } }, options);
+const adminSchema = new Schema({ email: { type: String, required: true, unique: true }, passwordHash: { type: String, required: true }, passwordResetTokenHash: String, passwordResetAt: Date }, options);
 const contactSchema = new Schema({ submissionKey:String,submissionHash:String,name: { type: String, required: true }, email: { type: String, required: true }, phone: String, message: { type: String, required: true } }, options);
 for(const schema of [appointmentSchema,contactSchema]){
  schema.index({submissionKey:1},{unique:true,partialFilterExpression:{submissionKey:{$type:'string'}}});

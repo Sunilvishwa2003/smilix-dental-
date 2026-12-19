@@ -14,6 +14,7 @@ export const appointmentInput = appointmentFields.extend({ privacyConsent: z.lit
 export const adminAppointmentInput = appointmentFields;
 export const contactInput = z.object({ name: z.string().trim().min(2).max(100), email: z.email().max(254), phone: z.string().trim().max(20).optional(), message: z.string().trim().min(5).max(2000) });
 export const loginInput = z.object({ email: z.email(), password: z.string().min(1) });
+export const adminPasswordResetInput = z.object({ email: z.email().max(254), password: z.string().min(16).max(72), token: z.string().min(32).max(256) });
 export const slots = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
 export function kolkataNow() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());

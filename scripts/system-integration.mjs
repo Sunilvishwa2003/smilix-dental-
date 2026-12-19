@@ -13,6 +13,7 @@ const uri=`mongodb://127.0.0.1:27017/${dbName}`;
 const mediaDir=`data/media-system-${Date.now()}`;
 const env={...process.env,MONGODB_URI:uri,PORT:'4041',WEB_ORIGIN:'http://localhost:3041',WEB_ORIGINS:'https://smilix-preview.example.invalid',
   ADMIN_EMAIL:'qa-system@smilix.invalid',ADMIN_PASSWORD:randomBytes(24).toString('hex'),JWT_SECRET:randomBytes(48).toString('hex'),
+  ADMIN_PASSWORD_RESET_ENABLED:'YES',ADMIN_PASSWORD_RESET_EMAIL:'qa-system@smilix.invalid',ADMIN_PASSWORD_RESET_TOKEN:randomBytes(32).toString('hex'),ADMIN_PASSWORD_RESET_EXPIRES_AT:new Date(Date.now()+15*60_000).toISOString(),
   NODE_ENV:'development',MEDIA_STORAGE_PROVIDER:'local',MEDIA_DIR:mediaDir,
   CLOUDINARY_CLOUD_NAME:'',CLOUDINARY_API_KEY:'',CLOUDINARY_API_SECRET:'',
   SMTP_HOST:'',SMTP_FROM:'',SMTP_USER:'',SMTP_PASSWORD:'',SMILIX_SYSTEM_TEST:'1',
@@ -43,6 +44,21 @@ try{
   // legacy suite performs its public booking mutations.
   const identity=await fetch('http://localhost:4041/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.WEB_ORIGIN},body:loginBody});
   assert.equal(identity.status,200,'Fixture API identity check failed');
+  const nextPassword=randomBytes(24).toString('base64url');
+  const resetBody=JSON.stringify({email:env.ADMIN_EMAIL,password:nextPassword,token:env.ADMIN_PASSWORD_RESET_TOKEN});
+  const foreignReset=await fetch('http://localhost:4041/api/auth/password-reset',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://untrusted.invalid'},body:resetBody});
+  assert.equal(foreignReset.status,403,'Password recovery must reject unlisted origins');
+  const wrongToken=await fetch('http://localhost:4041/api/auth/password-reset',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.WEB_ORIGIN},body:JSON.stringify({email:env.ADMIN_EMAIL,password:nextPassword,token:randomBytes(32).toString('hex')})});
+  assert.equal(wrongToken.status,401,'Password recovery must reject an invalid token');
+  const reset=await fetch('http://localhost:4041/api/auth/password-reset',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.WEB_ORIGIN},body:resetBody});
+  assert.equal(reset.status,200,'Enabled one-time admin password reset should succeed');
+  const replay=await fetch('http://localhost:4041/api/auth/password-reset',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.WEB_ORIGIN},body:resetBody});
+  assert.equal(replay.status,409,'A reset token must not be reusable');
+  const newIdentity=await fetch('http://localhost:4041/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.WEB_ORIGIN},body:JSON.stringify({email:env.ADMIN_EMAIL,password:nextPassword})});
+  assert.equal(newIdentity.status,200,'New administrator password should authenticate');
+  const oldIdentity=await fetch('http://localhost:4041/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.WEB_ORIGIN},body:loginBody});
+  assert.equal(oldIdentity.status,401,'Previous administrator password should no longer authenticate');
+  env.ADMIN_PASSWORD=nextPassword;
   const output=await run('scripts/integration.mjs');
   assert.match(output,/API integration:/);
   result.status='PASS';

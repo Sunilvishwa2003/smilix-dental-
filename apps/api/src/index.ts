@@ -8,7 +8,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { v2 as cloudinary } from 'cloudinary';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
@@ -17,7 +17,7 @@ import { notificationQueueStatus } from './notification-outbox.js';
 import {assertProductionDataClean} from './production-data.js';
 import {submissionIdentity,sameSubmission} from './submission.js';
 import { SiteContent, Admin, Appointment, AppointmentSlot, AuditLog, ClinicSettings, ContactEnquiry, Doctor, Treatment, Gallery, Testimonial, SiteSettings, MediaAsset } from './models.js';
-import { adminAppointmentInput, appointmentInput, contactInput, kolkataNow, loginInput, slots, validSlot, testimonialPublishable, validVideoUrl } from './validation.js';
+import { adminAppointmentInput, adminPasswordResetInput, appointmentInput, contactInput, kolkataNow, loginInput, slots, validSlot, testimonialPublishable, validVideoUrl } from './validation.js';
 
 const config = readApiConfig(process.env);
 const app = express();
@@ -140,6 +140,39 @@ app.post('/api/contact', sameOrigin, async (req, res) => {
   if(identity.submissionKey){const existing=await ContactEnquiry.findOne({submissionKey:identity.submissionKey}).lean();if(existing){sameSubmission(existing,identity);return res.status(201).json({message:'Enquiry received'})}}
   try{await ContactEnquiry.create({...input,...identity})}catch(error){if(!identity.submissionKey||(error as {code?:number}).code!==11000)throw error;const existing=await ContactEnquiry.findOne({submissionKey:identity.submissionKey}).lean();if(!existing)throw error;sameSubmission(existing,identity)}
   res.status(201).json({ message: 'Enquiry received' });
+});
+// Emergency recovery is inert unless an operator enables it with a short-lived,
+// high-entropy token and a specific target email. The token hash is persisted
+// on the Admin record so a successful token can never be replayed.
+app.post('/api/auth/password-reset', sameOrigin, rateLimit({ windowMs: 15 * 60_000, limit: 3, standardHeaders: 'draft-8', legacyHeaders: false }), async (req, res) => {
+  const token = process.env.ADMIN_PASSWORD_RESET_TOKEN || '';
+  const targetEmail = (process.env.ADMIN_PASSWORD_RESET_EMAIL || '').trim().toLowerCase();
+  const expiresAt = Date.parse(process.env.ADMIN_PASSWORD_RESET_EXPIRES_AT || '');
+  if (process.env.ADMIN_PASSWORD_RESET_ENABLED !== 'YES' || token.length < 32 || !targetEmail
+      || !Number.isFinite(expiresAt) || expiresAt <= Date.now() || expiresAt > Date.now() + 60 * 60_000) throw fail(404, 'Not found');
+  const input = parse(adminPasswordResetInput, req.body);
+  if (Buffer.byteLength(input.password, 'utf8') > 72) throw fail(400, 'Password is too long');
+  if (input.email.trim().toLowerCase() !== targetEmail) throw fail(404, 'Not found');
+  const expected = Buffer.from(token, 'utf8');
+  const supplied = Buffer.from(input.token, 'utf8');
+  if (expected.length !== supplied.length || !timingSafeEqual(expected, supplied)) throw fail(401, 'Invalid reset token');
+  const tokenHash = createHash('sha256').update(supplied).digest('hex');
+  const passwordHash = await bcrypt.hash(input.password, 12);
+  const now = new Date();
+  const user = await Admin.findOne({ email: targetEmail }).select('_id').lean();
+  if (user) {
+    const result = await Admin.updateOne({ _id: user._id, passwordResetTokenHash: { $ne: tokenHash } }, { $set: { passwordHash, passwordResetTokenHash: tokenHash, passwordResetAt: now } });
+    if (result.modifiedCount !== 1) throw fail(409, 'This reset link has already been used');
+  } else {
+    if (await Admin.countDocuments() !== 0) throw fail(409, 'No matching administrator account');
+    try {
+      await Admin.create({ email: targetEmail, passwordHash, passwordResetTokenHash: tokenHash, passwordResetAt: now });
+    } catch (error) {
+      if ((error as { code?: number }).code === 11000) throw fail(409, 'Administrator account changed during setup');
+      throw error;
+    }
+  }
+  res.json({ ok: true });
 });
 app.post('/api/auth/login', sameOrigin, async (req, res) => {
   if (!secret) throw fail(503, 'Authentication not configured');
