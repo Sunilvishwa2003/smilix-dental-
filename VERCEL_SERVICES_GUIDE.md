@@ -95,7 +95,7 @@ Never store private values in Git, client variables or build output.
 | `CLOUDINARY_FOLDER` | api, runtime | No; dedicated single-segment folder |
 | `BOOKING_EMAIL_ENABLED` | api, runtime | No; `false` in root config |
 | `NEXT_PUBLIC_BOOKING_EMAIL_ENABLED` | web, build/runtime | No; `false` |
-| `NEXT_PUBLIC_INTERNSHIP_DEMO` | web, build/runtime | No; `true`, informational notice only |
+| `NEXT_PUBLIC_INTERNSHIP_DEMO` | web, build/runtime | No; `true`, safety guard requires email disabled and site unapproved. No UI banner is displayed. |
 | `NEXT_PUBLIC_SITE_APPROVED` | web, build/runtime | No; `false` (noindex) |
 
 Do not set `NEXT_PUBLIC_API_URL` in this profile. It remains required for the

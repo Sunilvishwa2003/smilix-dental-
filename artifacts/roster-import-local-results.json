@@ -1,0 +1,108 @@
+{
+  "database": "smilix_development",
+  "connectionScope": "mongodb://127.0.0.1:27017 only; separate demo database not modified",
+  "sourceStatus": "pending clinic confirmation; previously gathered roster and supplied screenshots; capture date unknown",
+  "provenance": {
+    "sourceUrl": "https://smilix.in/",
+    "description": "Previously gathered website roster and user-supplied screenshots; not newly verified website content.",
+    "screenshotCaptureDate": "unknown",
+    "verification": "pending clinic confirmation",
+    "directlyShownInScreenshot": ["Dr. Nivedha Pravin", "Dr. Imran Z", "Dr. Amrin Rizwana", "Mr. Pravin Palaniyappan"],
+    "reconfirmationRequired": ["Dr. Lavaniya", "Dr. Sivaranjini", "Dr. Ravi", "Dr. Karthick"],
+    "referenceEmailHandling": "clinic contact only; not stored as a clinician email"
+  },
+  "dryRun": {
+    "cliniciansMatched": 7,
+    "cliniciansCreated": 0,
+    "cliniciansWithMissingFields": 6,
+    "cliniciansUnchanged": 1,
+    "ambiguousMatches": 0,
+    "leadershipMatched": 1,
+    "leadershipCreated": 0,
+    "leadershipApproved": false,
+    "leadershipDoctorRecords": 0,
+    "conflictsPreserved": [
+      {
+        "record": "Dr. Nivedha Pravin",
+        "field": "role",
+        "existing": "Clinical Director – Smilix Dental",
+        "supplied": "Clinical Director"
+      },
+      {
+        "record": "Dr. Lavaniya",
+        "field": "specialization",
+        "existing": "Dentist",
+        "supplied": "Not provided; retained for review"
+      },
+      {
+        "record": "Dr. Sivaranjini",
+        "field": "specialization",
+        "existing": "Dentist",
+        "supplied": "Not provided; retained for review"
+      },
+      {
+        "record": "Dr. Ravi",
+        "field": "specialization",
+        "existing": "Dentist",
+        "supplied": "Not provided; retained for review"
+      },
+      {
+        "record": "Dr. Karthick",
+        "field": "specialization",
+        "existing": "Dentist",
+        "supplied": "Not provided; retained for review"
+      },
+      {
+        "record": "Mr. Pravin Palaniyappan",
+        "field": "category",
+        "existing": "Founder and Leadership",
+        "supplied": "Leadership"
+      }
+    ],
+    "appointments": 1,
+    "appointmentDoctorReferencesPreserved": true
+  },
+  "apply": {
+    "cliniciansCreated": 0,
+    "cliniciansUpdated": 6,
+    "leadershipCreated": false,
+    "leadershipUpdated": false,
+    "doctorIdsPreserved": true,
+    "approvalAndActivityFlagsPreserved": true,
+    "appointmentDoctorReferencesPreserved": true
+  },
+  "repeat": {
+    "cliniciansCreated": 0,
+    "cliniciansUpdated": 0,
+    "cliniciansUnchanged": 7,
+    "leadershipChanged": false,
+    "duplicateMatches": 0
+  },
+  "publication": {
+    "profilesPublishedByImport": false,
+    "existingDoctorApprovalFlagsWereNewlyVerified": false,
+    "existingDoctorSampleFlagsExcludeThemFromPublicAndBooking": true,
+    "founderIsDoctor": false,
+    "publicDoctorsApiStatus": 200,
+    "publicDoctorsListContainsSampleRoster": false,
+    "publicDoctorsBrowserEmptyState": true
+  },
+  "patientData": {
+    "patientFieldsReadOrLogged": false,
+    "appointmentRecordsModified": false
+  },
+  "ui": {
+    "internshipBannerAbsentInLocalHome": true,
+    "deploymentPerformed": false
+  },
+  "tests": {
+    "api": "24 passed, 0 failed",
+    "web": "8 passed, 0 failed",
+    "typecheck": "passed",
+    "productionBuild": "passed with synthetic .invalid origins"
+  },
+  "browserEvidence": [
+    ".playwright-mcp/page-2026-12-19T16-37-38-801Z.yml",
+    ".playwright-mcp/page-2026-12-19T16-37-45-834Z.yml"
+  ]
+}

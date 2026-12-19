@@ -47,7 +47,7 @@ Automatic Git builds/deploys are locked: Render autoDeployTrigger off; Vercel de
 | NEXT_PUBLIC_API_URL | Public | Before build: exact approved Render API HTTPS origin. Server public-data requests and gateway upstream use this; never the frontend's own origin (would loop). |
 | NEXT_PUBLIC_SITE_URL | Public | Before build: exact approved stable netlify.app frontend origin (or eligible Hobby origin). |
 | NEXT_PUBLIC_SITE_APPROVED | Public | false; keeps indexing disabled. |
-| NEXT_PUBLIC_INTERNSHIP_DEMO | Public | true; visible internship/synthetic-data/cold-start notice. Display-only, does not bypass backend safeguards. |
+| NEXT_PUBLIC_INTERNSHIP_DEMO | Public | true; build-time guard requires email disabled and site unapproved. No UI banner is displayed; backend safeguards remain active. |
 | NEXT_PUBLIC_BOOKING_EMAIL_ENABLED | Public | false; booking and enquiry UI state email unavailable. |
 | NEXT_PUBLIC_SAME_ORIGIN_API | Public | true; browser calls /api on the frontend, not the cross-site Render domain. |
 
