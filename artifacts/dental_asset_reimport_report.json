@@ -27,20 +27,74 @@
     },
     {
       "file": "dental-implant.glb",
-      "bytes": 206476,
-      "meshCount": 6,
+      "bytes": 446984,
+      "meshCount": 11,
       "objectNames": [
         "Implant | abutment",
         "Implant | apical tip",
         "Implant | ceramic crown",
+        "Implant | cervical microthread",
+        "Implant | cervical microthread.001",
+        "Implant | cervical microthread.002",
+        "Implant | cervical microthread.003",
         "Implant | fixture core",
         "Implant | gold collar",
-        "Implant | helical thread"
+        "Implant | helical thread",
+        "Implant | polished neck"
       ],
       "dimensionsXYZ": [
-        1.18877,
-        0.91765,
-        3.13
+        1.38025,
+        1.11923,
+        2.69313
+      ],
+      "normalsFiniteAndUnit": true,
+      "materials": {
+        "Hero | warm ivory enamel.001": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.0,
+          "roughness": 0.3100000023841858,
+          "renderMethod": "DITHERED"
+        },
+        "Implant | brushed titanium": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.9200000166893005,
+          "roughness": 0.23999999463558197,
+          "renderMethod": "DITHERED"
+        },
+        "Implant collar | champagne titanium": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.8199999928474426,
+          "roughness": 0.2199999988079071,
+          "renderMethod": "DITHERED"
+        },
+        "Instrument | surgical stainless steel": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.9399999976158142,
+          "roughness": 0.20999999344348907,
+          "renderMethod": "DITHERED"
+        }
+      },
+      "animationActions": []
+    },
+    {
+      "file": "tooth-anatomy.glb",
+      "bytes": 400992,
+      "meshCount": 5,
+      "objectNames": [
+        "Anatomy | dentin layer",
+        "Anatomy | enamel shell",
+        "Anatomy | pulp chamber",
+        "Anatomy | root canal and horn -1",
+        "Anatomy | root canal and horn 1"
+      ],
+      "dimensionsXYZ": [
+        1.94394,
+        0.91203,
+        2.59657
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
@@ -51,45 +105,11 @@
           "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
         },
-        "Implant collar | champagne titanium": {
+        "Pulp | coral vascular tissue": {
           "alpha": 1.0,
           "transmission": 0.0,
-          "metallic": 0.8199999928474426,
-          "roughness": 0.2199999988079071,
-          "renderMethod": "DITHERED"
-        },
-        "Implant | brushed titanium": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9200000166893005,
-          "roughness": 0.23999999463558197,
-          "renderMethod": "DITHERED"
-        }
-      },
-      "animationActions": []
-    },
-    {
-      "file": "tooth-anatomy.glb",
-      "bytes": 73524,
-      "meshCount": 4,
-      "objectNames": [
-        "Anatomy | dentin layer",
-        "Anatomy | enamel outer shell",
-        "Anatomy | gingival reference",
-        "Anatomy | pulp chamber and canals"
-      ],
-      "dimensionsXYZ": [
-        1.12,
-        0.6,
-        2.54
-      ],
-      "normalsFiniteAndUnit": true,
-      "materials": {
-        "Porcelain | warm translucent enamel.001": {
-          "alpha": 1.0,
-          "transmission": 0.05000000074505806,
           "metallic": 0.0,
-          "roughness": 0.18000000715255737,
+          "roughness": 0.36000001430511475,
           "renderMethod": "DITHERED"
         },
         "Dentin | ivory cream": {
@@ -98,43 +118,36 @@
           "metallic": 0.0,
           "roughness": 0.3199999928474426,
           "renderMethod": "DITHERED"
-        },
-        "Gingiva | muted rose": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.0,
-          "roughness": 0.4000000059604645,
-          "renderMethod": "DITHERED"
-        },
-        "Pulp | coral vascular tissue": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.0,
-          "roughness": 0.36000001430511475,
-          "renderMethod": "DITHERED"
         }
       },
       "animationActions": []
     },
     {
       "file": "crowns-bridges.glb",
-      "bytes": 58832,
+      "bytes": 491540,
       "meshCount": 5,
       "objectNames": [
         "Bridge | abutment crown left",
         "Bridge | abutment crown right",
-        "Bridge | connector left",
-        "Bridge | connector right",
+        "Bridge | connector",
+        "Bridge | connector.001",
         "Bridge | pontic"
       ],
       "dimensionsXYZ": [
-        2.7634,
-        0.93324,
-        1.46
+        3.556,
+        1.2528,
+        0.80804
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Porcelain | warm translucent enamel.002": {
+        "Hero | warm ivory enamel.002": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.0,
+          "roughness": 0.3100000023841858,
+          "renderMethod": "DITHERED"
+        },
+        "Porcelain | warm translucent enamel.001": {
           "alpha": 1.0,
           "transmission": 0.05000000074505806,
           "metallic": 0.0,
@@ -146,35 +159,24 @@
     },
     {
       "file": "tooth-filling.glb",
-      "bytes": 148712,
-      "meshCount": 6,
+      "bytes": 338072,
+      "meshCount": 2,
       "objectNames": [
         "Filling | composite restoration",
-        "Filling | prepared cavity",
-        "Filling | tooth crown cutaway",
-        "Filling | tooth | root 1",
-        "Filling | tooth | root 2",
-        "Filling | tooth | root 3"
+        "Filling | tooth crown and roots"
       ],
       "dimensionsXYZ": [
-        1.19852,
-        0.90707,
-        2.76
+        1.94402,
+        1.57637,
+        2.62653
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Porcelain | warm translucent enamel.003": {
-          "alpha": 1.0,
-          "transmission": 0.05000000074505806,
-          "metallic": 0.0,
-          "roughness": 0.18000000715255737,
-          "renderMethod": "DITHERED"
-        },
-        "Cavity | prepared tooth reference": {
+        "Hero | warm ivory enamel.003": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.0,
-          "roughness": 0.5,
+          "roughness": 0.3100000023841858,
           "renderMethod": "DITHERED"
         },
         "Composite | polished restorative resin": {
@@ -189,34 +191,51 @@
     },
     {
       "file": "tooth-extraction.glb",
-      "bytes": 161228,
-      "meshCount": 9,
+      "bytes": 586200,
+      "meshCount": 26,
       "objectNames": [
         "Extraction | forceps arm -1",
         "Extraction | forceps arm 1",
         "Extraction | forceps beak -1",
         "Extraction | forceps beak 1",
         "Extraction | forceps hinge",
-        "Extraction | molar crown",
-        "Extraction | molar | root 1",
-        "Extraction | molar | root 2",
-        "Extraction | molar | root 3"
+        "Extraction | grip ridge",
+        "Extraction | grip ridge.001",
+        "Extraction | grip ridge.002",
+        "Extraction | grip ridge.003",
+        "Extraction | grip ridge.004",
+        "Extraction | grip ridge.005",
+        "Extraction | grip ridge.006",
+        "Extraction | grip ridge.007",
+        "Extraction | grip ridge.008",
+        "Extraction | grip ridge.009",
+        "Extraction | grip ridge.010",
+        "Extraction | grip ridge.011",
+        "Extraction | grip ridge.012",
+        "Extraction | grip ridge.013",
+        "Extraction | grip ridge.014",
+        "Extraction | grip ridge.015",
+        "Extraction | grip ridge.016",
+        "Extraction | grip ridge.017",
+        "Extraction | grip ridge.018",
+        "Extraction | grip ridge.019",
+        "Extraction | molar crown and roots"
       ],
       "dimensionsXYZ": [
-        2.05966,
-        0.9445,
-        2.76
+        2.62996,
+        1.29263,
+        2.15375
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Porcelain | warm translucent enamel.004": {
+        "Hero | warm ivory enamel.004": {
           "alpha": 1.0,
-          "transmission": 0.05000000074505806,
+          "transmission": 0.0,
           "metallic": 0.0,
-          "roughness": 0.18000000715255737,
+          "roughness": 0.3100000023841858,
           "renderMethod": "DITHERED"
         },
-        "Instrument | surgical stainless steel": {
+        "Instrument | surgical stainless steel.001": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.9399999976158142,
@@ -235,12 +254,74 @@
     },
     {
       "file": "dental-braces.glb",
-      "bytes": 570440,
-      "meshCount": 32,
+      "bytes": 1557860,
+      "meshCount": 86,
       "objectNames": [
+        "Braces | bonding pad",
+        "Braces | bonding pad.001",
+        "Braces | bonding pad.002",
+        "Braces | bonding pad.003",
+        "Braces | bonding pad.004",
+        "Braces | bonding pad.005",
+        "Braces | bonding pad.006",
+        "Braces | bonding pad.007",
+        "Braces | bonding pad.008",
+        "Braces | bonding pad.009",
+        "Braces | bonding pad.010",
+        "Braces | bonding pad.011",
+        "Braces | bracket wing",
+        "Braces | bracket wing.001",
+        "Braces | bracket wing.002",
+        "Braces | bracket wing.003",
+        "Braces | bracket wing.004",
+        "Braces | bracket wing.005",
+        "Braces | bracket wing.006",
+        "Braces | bracket wing.007",
+        "Braces | bracket wing.008",
+        "Braces | bracket wing.009",
+        "Braces | bracket wing.010",
+        "Braces | bracket wing.011",
+        "Braces | bracket wing.012",
+        "Braces | bracket wing.013",
+        "Braces | bracket wing.014",
+        "Braces | bracket wing.015",
+        "Braces | bracket wing.016",
+        "Braces | bracket wing.017",
+        "Braces | bracket wing.018",
+        "Braces | bracket wing.019",
+        "Braces | bracket wing.020",
+        "Braces | bracket wing.021",
+        "Braces | bracket wing.022",
+        "Braces | bracket wing.023",
+        "Braces | bracket wing.024",
+        "Braces | bracket wing.025",
+        "Braces | bracket wing.026",
+        "Braces | bracket wing.027",
+        "Braces | bracket wing.028",
+        "Braces | bracket wing.029",
+        "Braces | bracket wing.030",
+        "Braces | bracket wing.031",
+        "Braces | bracket wing.032",
+        "Braces | bracket wing.033",
+        "Braces | bracket wing.034",
+        "Braces | bracket wing.035",
+        "Braces | bracket wing.036",
+        "Braces | bracket wing.037",
+        "Braces | bracket wing.038",
+        "Braces | bracket wing.039",
+        "Braces | bracket wing.040",
+        "Braces | bracket wing.041",
+        "Braces | bracket wing.042",
+        "Braces | bracket wing.043",
+        "Braces | bracket wing.044",
+        "Braces | bracket wing.045",
+        "Braces | bracket wing.046",
+        "Braces | bracket wing.047",
         "Braces | continuous archwire",
         "Braces | enamel tooth 1",
         "Braces | enamel tooth 10",
+        "Braces | enamel tooth 11",
+        "Braces | enamel tooth 12",
         "Braces | enamel tooth 2",
         "Braces | enamel tooth 3",
         "Braces | enamel tooth 4",
@@ -249,68 +330,46 @@
         "Braces | enamel tooth 7",
         "Braces | enamel tooth 8",
         "Braces | enamel tooth 9",
-        "Braces | gingival arch",
-        "Braces | ligature 1",
-        "Braces | ligature 10",
-        "Braces | ligature 2",
-        "Braces | ligature 3",
-        "Braces | ligature 4",
-        "Braces | ligature 5",
-        "Braces | ligature 6",
-        "Braces | ligature 7",
-        "Braces | ligature 8",
-        "Braces | ligature 9",
-        "Braces | stainless bracket 1",
-        "Braces | stainless bracket 10",
-        "Braces | stainless bracket 2",
-        "Braces | stainless bracket 3",
-        "Braces | stainless bracket 4",
-        "Braces | stainless bracket 5",
-        "Braces | stainless bracket 6",
-        "Braces | stainless bracket 7",
-        "Braces | stainless bracket 8",
-        "Braces | stainless bracket 9"
+        "Braces | gingival base",
+        "Braces | gingival margin",
+        "Braces | gingival margin.001",
+        "Braces | gingival margin.002",
+        "Braces | gingival margin.003",
+        "Braces | gingival margin.004",
+        "Braces | gingival margin.005",
+        "Braces | gingival margin.006",
+        "Braces | gingival margin.007",
+        "Braces | gingival margin.008",
+        "Braces | gingival margin.009",
+        "Braces | gingival margin.010",
+        "Braces | gingival margin.011"
       ],
       "dimensionsXYZ": [
-        3.53941,
-        0.90258,
-        0.7958
+        3.68273,
+        2.25411,
+        1.11385
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Gingiva | muted rose.001": {
+        "Gingiva | muted rose": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.0,
           "roughness": 0.4000000059604645,
           "renderMethod": "DITHERED"
         },
-        "Implant | brushed titanium.002": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9200000166893005,
-          "roughness": 0.23999999463558197,
-          "renderMethod": "DITHERED"
-        },
-        "Instrument | surgical stainless steel.001": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9399999976158142,
-          "roughness": 0.20999999344348907,
-          "renderMethod": "DITHERED"
-        },
-        "Porcelain | warm translucent enamel.005": {
+        "Porcelain | warm translucent enamel.002": {
           "alpha": 1.0,
           "transmission": 0.05000000074505806,
           "metallic": 0.0,
           "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
         },
-        "Implant collar | champagne titanium.001": {
+        "Instrument | surgical stainless steel.002": {
           "alpha": 1.0,
           "transmission": 0.0,
-          "metallic": 0.8199999928474426,
-          "roughness": 0.2199999988079071,
+          "metallic": 0.9399999976158142,
+          "roughness": 0.20999999344348907,
           "renderMethod": "DITHERED"
         }
       },
@@ -318,12 +377,27 @@
     },
     {
       "file": "clear-aligner.glb",
-      "bytes": 252236,
-      "meshCount": 21,
+      "bytes": 618560,
+      "meshCount": 26,
       "objectNames": [
-        "Aligner | gingival arch reference",
+        "Aligner | enamel tooth 1",
+        "Aligner | enamel tooth 10",
+        "Aligner | enamel tooth 11",
+        "Aligner | enamel tooth 12",
+        "Aligner | enamel tooth 2",
+        "Aligner | enamel tooth 3",
+        "Aligner | enamel tooth 4",
+        "Aligner | enamel tooth 5",
+        "Aligner | enamel tooth 6",
+        "Aligner | enamel tooth 7",
+        "Aligner | enamel tooth 8",
+        "Aligner | enamel tooth 9",
+        "Aligner | polymer rim",
+        "Aligner | polymer rim.001",
         "Aligner | transparent fitted cap 1",
         "Aligner | transparent fitted cap 10",
+        "Aligner | transparent fitted cap 11",
+        "Aligner | transparent fitted cap 12",
         "Aligner | transparent fitted cap 2",
         "Aligner | transparent fitted cap 3",
         "Aligner | transparent fitted cap 4",
@@ -331,85 +405,92 @@
         "Aligner | transparent fitted cap 6",
         "Aligner | transparent fitted cap 7",
         "Aligner | transparent fitted cap 8",
-        "Aligner | transparent fitted cap 9",
-        "Aligner | underlying enamel tooth 1",
-        "Aligner | underlying enamel tooth 10",
-        "Aligner | underlying enamel tooth 2",
-        "Aligner | underlying enamel tooth 3",
-        "Aligner | underlying enamel tooth 4",
-        "Aligner | underlying enamel tooth 5",
-        "Aligner | underlying enamel tooth 6",
-        "Aligner | underlying enamel tooth 7",
-        "Aligner | underlying enamel tooth 8",
-        "Aligner | underlying enamel tooth 9"
+        "Aligner | transparent fitted cap 9"
       ],
       "dimensionsXYZ": [
-        3.57117,
-        0.92218,
-        0.84
+        3.53635,
+        2.15081,
+        0.80562
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Gingiva | muted rose.002": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.0,
-          "roughness": 0.4000000059604645,
-          "renderMethod": "DITHERED"
-        },
-        "Clear aligner | transparent polymer": {
-          "alpha": 0.30000001192092896,
-          "transmission": 0.2800000011920929,
-          "metallic": 0.0,
-          "roughness": 0.11999999731779099,
-          "renderMethod": "BLENDED"
-        },
-        "Porcelain | warm translucent enamel.006": {
+        "Porcelain | warm translucent enamel.003": {
           "alpha": 1.0,
           "transmission": 0.05000000074505806,
           "metallic": 0.0,
           "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
+        },
+        "Clear aligner | transparent polymer": {
+          "alpha": 0.47999998927116394,
+          "transmission": 0.2800000011920929,
+          "metallic": 0.0,
+          "roughness": 0.11999999731779099,
+          "renderMethod": "BLENDED"
         }
       },
       "animationActions": []
     },
     {
       "file": "complete-denture.glb",
-      "bytes": 403552,
-      "meshCount": 26,
+      "bytes": 1123348,
+      "meshCount": 50,
       "objectNames": [
-        "Denture | lower acrylic base",
-        "Denture | lower tooth 1",
-        "Denture | lower tooth 10",
-        "Denture | lower tooth 11",
-        "Denture | lower tooth 12",
-        "Denture | lower tooth 2",
-        "Denture | lower tooth 3",
-        "Denture | lower tooth 4",
-        "Denture | lower tooth 5",
-        "Denture | lower tooth 6",
-        "Denture | lower tooth 7",
-        "Denture | lower tooth 8",
-        "Denture | lower tooth 9",
-        "Denture | upper acrylic base",
-        "Denture | upper tooth 1",
-        "Denture | upper tooth 10",
-        "Denture | upper tooth 11",
-        "Denture | upper tooth 12",
-        "Denture | upper tooth 2",
-        "Denture | upper tooth 3",
-        "Denture | upper tooth 4",
-        "Denture | upper tooth 5",
-        "Denture | upper tooth 6",
-        "Denture | upper tooth 7",
-        "Denture | upper tooth 8",
-        "Denture | upper tooth 9"
+        "Denture | enamel tooth 1",
+        "Denture | enamel tooth 1.001",
+        "Denture | enamel tooth 10",
+        "Denture | enamel tooth 10.001",
+        "Denture | enamel tooth 11",
+        "Denture | enamel tooth 11.001",
+        "Denture | enamel tooth 12",
+        "Denture | enamel tooth 12.001",
+        "Denture | enamel tooth 2",
+        "Denture | enamel tooth 2.001",
+        "Denture | enamel tooth 3",
+        "Denture | enamel tooth 3.001",
+        "Denture | enamel tooth 4",
+        "Denture | enamel tooth 4.001",
+        "Denture | enamel tooth 5",
+        "Denture | enamel tooth 5.001",
+        "Denture | enamel tooth 6",
+        "Denture | enamel tooth 6.001",
+        "Denture | enamel tooth 7",
+        "Denture | enamel tooth 7.001",
+        "Denture | enamel tooth 8",
+        "Denture | enamel tooth 8.001",
+        "Denture | enamel tooth 9",
+        "Denture | enamel tooth 9.001",
+        "Denture | gingival base",
+        "Denture | gingival base.001",
+        "Denture | gingival margin",
+        "Denture | gingival margin.001",
+        "Denture | gingival margin.002",
+        "Denture | gingival margin.003",
+        "Denture | gingival margin.004",
+        "Denture | gingival margin.005",
+        "Denture | gingival margin.006",
+        "Denture | gingival margin.007",
+        "Denture | gingival margin.008",
+        "Denture | gingival margin.009",
+        "Denture | gingival margin.010",
+        "Denture | gingival margin.011",
+        "Denture | gingival margin.012",
+        "Denture | gingival margin.013",
+        "Denture | gingival margin.014",
+        "Denture | gingival margin.015",
+        "Denture | gingival margin.016",
+        "Denture | gingival margin.017",
+        "Denture | gingival margin.018",
+        "Denture | gingival margin.019",
+        "Denture | gingival margin.020",
+        "Denture | gingival margin.021",
+        "Denture | gingival margin.022",
+        "Denture | gingival margin.023"
       ],
       "dimensionsXYZ": [
-        3.87742,
-        0.7989,
-        2.12776
+        3.52771,
+        2.25411,
+        2.45846
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
@@ -420,7 +501,7 @@
           "roughness": 0.23000000417232513,
           "renderMethod": "DITHERED"
         },
-        "Porcelain | warm translucent enamel.007": {
+        "Porcelain | warm translucent enamel.004": {
           "alpha": 1.0,
           "transmission": 0.05000000074505806,
           "metallic": 0.0,
@@ -454,18 +535,18 @@
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Instrument | surgical stainless steel.002": {
+        "Porcelain | warm translucent enamel.005": {
+          "alpha": 1.0,
+          "transmission": 0.05000000074505806,
+          "metallic": 0.0,
+          "roughness": 0.18000000715255737,
+          "renderMethod": "DITHERED"
+        },
+        "Instrument | surgical stainless steel.003": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.9399999976158142,
           "roughness": 0.20999999344348907,
-          "renderMethod": "DITHERED"
-        },
-        "Implant | brushed titanium.003": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9200000166893005,
-          "roughness": 0.23999999463558197,
           "renderMethod": "DITHERED"
         },
         "Equipment | deep glass display": {
@@ -475,11 +556,11 @@
           "roughness": 0.14000000059604645,
           "renderMethod": "DITHERED"
         },
-        "Porcelain | warm translucent enamel.008": {
+        "Implant | brushed titanium.002": {
           "alpha": 1.0,
-          "transmission": 0.05000000074505806,
-          "metallic": 0.0,
-          "roughness": 0.18000000715255737,
+          "transmission": 0.0,
+          "metallic": 0.9200000166893005,
+          "roughness": 0.23999999463558197,
           "renderMethod": "DITHERED"
         },
         "Laser | cyan emitter": {
@@ -494,23 +575,23 @@
     },
     {
       "file": "pediatric-anatomy.glb",
-      "bytes": 63600,
+      "bytes": 401004,
       "meshCount": 5,
       "objectNames": [
         "Pediatric | dentin layer",
         "Pediatric | enamel shell",
-        "Pediatric | primary root 1",
-        "Pediatric | primary root 2",
-        "Pediatric | pulp chamber"
+        "Pediatric | pulp chamber",
+        "Pediatric | root canal and horn -1",
+        "Pediatric | root canal and horn 1"
       ],
       "dimensionsXYZ": [
-        1.03607,
-        0.57119,
-        1.55
+        2.22232,
+        0.91204,
+        2.17527
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Porcelain | warm translucent enamel.009": {
+        "Porcelain | warm translucent enamel.006": {
           "alpha": 1.0,
           "transmission": 0.05000000074505806,
           "metallic": 0.0,
@@ -536,7 +617,7 @@
     },
     {
       "file": "scaling-instruments.glb",
-      "bytes": 364324,
+      "bytes": 640088,
       "meshCount": 24,
       "objectNames": [
         "Cleaning | periodontal curette grip band 1",
@@ -565,69 +646,12 @@
         "Cleaning | ultrasonic scaler working tip"
       ],
       "dimensionsXYZ": [
-        3.35424,
-        0.40814,
+        3.3157,
+        0.32994,
         1.49874
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Instrument | surgical stainless steel.003": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9399999976158142,
-          "roughness": 0.20999999344348907,
-          "renderMethod": "DITHERED"
-        },
-        "Implant | brushed titanium.004": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9200000166893005,
-          "roughness": 0.23999999463558197,
-          "renderMethod": "DITHERED"
-        },
-        "Gingiva | muted rose.003": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.0,
-          "roughness": 0.4000000059604645,
-          "renderMethod": "DITHERED"
-        },
-        "Porcelain | warm translucent enamel.010": {
-          "alpha": 1.0,
-          "transmission": 0.05000000074505806,
-          "metallic": 0.0,
-          "roughness": 0.18000000715255737,
-          "renderMethod": "DITHERED"
-        }
-      },
-      "animationActions": []
-    },
-    {
-      "file": "teeth-whitening.glb",
-      "bytes": 91076,
-      "meshCount": 6,
-      "objectNames": [
-        "Whitening | articulated lamp arm",
-        "Whitening | comparison marker",
-        "Whitening | cool-light head",
-        "Whitening | light diffuser",
-        "Whitening | lighter illustrative reference",
-        "Whitening | warmer illustrative reference"
-      ],
-      "dimensionsXYZ": [
-        2.37865,
-        1.18246,
-        1.8117
-      ],
-      "normalsFiniteAndUnit": true,
-      "materials": {
-        "Porcelain | warm translucent enamel.011": {
-          "alpha": 1.0,
-          "transmission": 0.05000000074505806,
-          "metallic": 0.0,
-          "roughness": 0.18000000715255737,
-          "renderMethod": "DITHERED"
-        },
         "Instrument | surgical stainless steel.004": {
           "alpha": 1.0,
           "transmission": 0.0,
@@ -635,32 +659,87 @@
           "roughness": 0.20999999344348907,
           "renderMethod": "DITHERED"
         },
-        "Whitening | warm enamel reference": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.0,
-          "roughness": 0.23000000417232513,
-          "renderMethod": "DITHERED"
-        },
-        "Implant | brushed titanium.005": {
+        "Implant | brushed titanium.003": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.9200000166893005,
           "roughness": 0.23999999463558197,
           "renderMethod": "DITHERED"
         },
-        "Implant collar | champagne titanium.002": {
+        "Hero | warm ivory enamel.005": {
           "alpha": 1.0,
           "transmission": 0.0,
-          "metallic": 0.8199999928474426,
-          "roughness": 0.2199999988079071,
+          "metallic": 0.0,
+          "roughness": 0.3100000023841858,
           "renderMethod": "DITHERED"
         },
-        "Laser | cyan emitter.001": {
+        "Gingiva | muted rose.001": {
           "alpha": 1.0,
           "transmission": 0.0,
-          "metallic": 0.05999999865889549,
-          "roughness": 0.11999999731779099,
+          "metallic": 0.0,
+          "roughness": 0.4000000059604645,
+          "renderMethod": "DITHERED"
+        }
+      },
+      "animationActions": []
+    },
+    {
+      "file": "teeth-whitening.glb",
+      "bytes": 586140,
+      "meshCount": 25,
+      "objectNames": [
+        "Whitening | enamel tooth 1",
+        "Whitening | enamel tooth 10",
+        "Whitening | enamel tooth 11",
+        "Whitening | enamel tooth 12",
+        "Whitening | enamel tooth 2",
+        "Whitening | enamel tooth 3",
+        "Whitening | enamel tooth 4",
+        "Whitening | enamel tooth 5",
+        "Whitening | enamel tooth 6",
+        "Whitening | enamel tooth 7",
+        "Whitening | enamel tooth 8",
+        "Whitening | enamel tooth 9",
+        "Whitening | gingival base",
+        "Whitening | gingival margin",
+        "Whitening | gingival margin.001",
+        "Whitening | gingival margin.002",
+        "Whitening | gingival margin.003",
+        "Whitening | gingival margin.004",
+        "Whitening | gingival margin.005",
+        "Whitening | gingival margin.006",
+        "Whitening | gingival margin.007",
+        "Whitening | gingival margin.008",
+        "Whitening | gingival margin.009",
+        "Whitening | gingival margin.010",
+        "Whitening | gingival margin.011"
+      ],
+      "dimensionsXYZ": [
+        3.52771,
+        2.25411,
+        1.11385
+      ],
+      "normalsFiniteAndUnit": true,
+      "materials": {
+        "Gingiva | muted rose.002": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.0,
+          "roughness": 0.4000000059604645,
+          "renderMethod": "DITHERED"
+        },
+        "Porcelain | warm translucent enamel.007": {
+          "alpha": 1.0,
+          "transmission": 0.05000000074505806,
+          "metallic": 0.0,
+          "roughness": 0.18000000715255737,
+          "renderMethod": "DITHERED"
+        },
+        "Whitening | warm enamel reference": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.0,
+          "roughness": 0.23000000417232513,
           "renderMethod": "DITHERED"
         }
       },
@@ -694,14 +773,28 @@
       ],
       "normalsFiniteAndUnit": true,
       "materials": {
-        "Porcelain | warm translucent enamel.012": {
+        "Porcelain | warm translucent enamel.008": {
           "alpha": 1.0,
           "transmission": 0.05000000074505806,
           "metallic": 0.0,
           "roughness": 0.18000000715255737,
           "renderMethod": "DITHERED"
         },
-        "Laser | cyan emitter.002": {
+        "Implant | brushed titanium.004": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.9200000166893005,
+          "roughness": 0.23999999463558197,
+          "renderMethod": "DITHERED"
+        },
+        "Equipment | deep glass display.001": {
+          "alpha": 1.0,
+          "transmission": 0.0,
+          "metallic": 0.18000000715255737,
+          "roughness": 0.14000000059604645,
+          "renderMethod": "DITHERED"
+        },
+        "Laser | cyan emitter.001": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.05999999865889549,
@@ -720,20 +813,6 @@
           "transmission": 0.0,
           "metallic": 0.0,
           "roughness": 0.23000000417232513,
-          "renderMethod": "DITHERED"
-        },
-        "Equipment | deep glass display.001": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.18000000715255737,
-          "roughness": 0.14000000059604645,
-          "renderMethod": "DITHERED"
-        },
-        "Implant | brushed titanium.006": {
-          "alpha": 1.0,
-          "transmission": 0.0,
-          "metallic": 0.9200000166893005,
-          "roughness": 0.23999999463558197,
           "renderMethod": "DITHERED"
         }
       },
@@ -779,14 +858,14 @@
           "roughness": 0.20999999344348907,
           "renderMethod": "DITHERED"
         },
-        "Implant | brushed titanium.007": {
+        "Implant | brushed titanium.005": {
           "alpha": 1.0,
           "transmission": 0.0,
           "metallic": 0.9200000166893005,
           "roughness": 0.23999999463558197,
           "renderMethod": "DITHERED"
         },
-        "Porcelain | warm translucent enamel.013": {
+        "Porcelain | warm translucent enamel.009": {
           "alpha": 1.0,
           "transmission": 0.05000000074505806,
           "metallic": 0.0,

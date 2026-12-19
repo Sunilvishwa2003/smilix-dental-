@@ -1,5 +1,7 @@
 # Master feature checklist
 
+Treatment illustrations refreshed on 2026-12-18. Eleven models re-imported and nine available treatment routes checked. Clinical and client approval remain open. No status changes.
+
 Homepage hero refreshed and checked at five widths on 2026-12-18. See the molar section in TESTING_REPORT.md. Clinical and client review remain pending. No status changes.
 
 Atlas content import verified in TESTING_REPORT.md. The 57 unpublished records await review. Hosted administrator setup, clinical and client approvals remain open. No requirement status changed.

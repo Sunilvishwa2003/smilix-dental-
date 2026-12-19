@@ -1,5 +1,11 @@
 # Testing report
 
+## Treatment model revisions — 2026-12-18
+
+- Blender 5.0.1 rebuilt eleven treatment GLBs and rendered 1024 px transparent WebPs. Re-import confirmed finite unit normals and matching sizes. See artifacts/dental_asset_reimport_report.json and artifacts/treatment-models.jpg.
+- Local Chrome via Playwright checked all nine listing images at 320, 390, 768, 1024 and 1440 px and ten main images across the nine available detail pages at 390 and 1440 px. Images decoded, used contain sizing and document width matched viewport width. See artifacts/treatment-grid-390.jpg and artifacts/treatment-grid-1440.jpg.
+- The harness initially changed lazy-loading attributes before hydration. Rechecking with unchanged markup eliminated the warning. Dentures and scaling were previewed directly because their routes were absent from the listing. The clear shell remains subtle over white enamel. Clinical and client review pending.
+
 ## Homepage molar and hero — 2026-12-18
 
 - PASS — Blender 5.0.1 re-imported the rebuilt hero GLB as one mesh with finite unit normals. See artifacts/dental_asset_reimport_report.json. Regenerated both WebP sizes.

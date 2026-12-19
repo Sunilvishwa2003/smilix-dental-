@@ -39,6 +39,19 @@ scene.render.resolution_x = 1024
 scene.render.resolution_y = 1024
 
 selected = set(sys.argv[sys.argv.index('--')+1:]) if '--' in sys.argv else set()
+views = {
+    # Camera tilt and azimuth, in radians. Look down on the chewing surface
+    # for restorations and nearly straight at the section plane for anatomy.
+    'dental-implant': (1.22,.38), 'tooth-anatomy': (1.47,.27),
+    'pediatric-anatomy': (1.39,-.39), 'crowns-bridges': (.78,.38),
+    'tooth-filling': (.64,.32), 'tooth-extraction': (1.17,.15),
+    'dental-braces': (1.22,.29), 'clear-aligner': (.68,-.32),
+    'complete-denture': (1.37,.38), 'teeth-whitening': (1.29,.05),
+    'scaling-instruments': (1.23,.15),
+}
+studio = [(light,light.rotation_euler.copy(),light.data.energy,light.data.color[:])
+          for light in scene.objects if light.type=='LIGHT']
+engine = scene.render.engine
 for collection_name, basename in ASSETS:
     if selected and basename not in selected:
         continue
@@ -55,6 +68,18 @@ for collection_name, basename in ASSETS:
     if not coords:
         raise RuntimeError("Empty asset collection: " + collection_name)
     camera.rotation_euler = rotation.to_euler()
+    if basename in views:
+        tilt,azimuth=views[basename]
+        camera.rotation_euler=(tilt,0,azimuth)
+        scene.render.engine='CYCLES'
+        scene.cycles.samples=6
+        scene.cycles.use_denoising=True
+        scene.cycles.max_bounces=5
+        coords=[]
+        bpy.context.view_layer.update()
+        for obj in target.all_objects:
+            points = (v.co for v in obj.data.vertices) if obj.type=='MESH' else map(Vector,obj.bound_box)
+            coords.extend(obj.matrix_world @ v for v in points)
     if basename == "hero-tooth":
         camera.rotation_euler = (1.25, 0, .16)
         coords = [obj.matrix_world @ v.co for obj in target.all_objects if obj.type == 'MESH' for v in obj.data.vertices]
@@ -67,6 +92,17 @@ for collection_name, basename in ASSETS:
         (min(p.z for p in projected) + max(p.z for p in projected)) / 2,
     ))
     center = camera.rotation_euler.to_matrix() @ projected_center
+    if basename in views:
+        for light,_,power,_ in studio:
+            light.rotation_euler=(center-light.location).to_track_quat('-Z','Y').to_euler()
+            light.data.energy=power*.65
+            if light.name.startswith('Fill'):
+                light.data.color=(.58,.83,1)
+        bpy.ops.object.light_add(type='AREA',location=center+Vector((-2,-4,-1.2)))
+        bounce=bpy.context.object
+        bounce.rotation_euler=(center-bounce.location).to_track_quat('-Z','Y').to_euler()
+        bounce.data.energy=205
+        bounce.data.size=3
     if basename == "hero-tooth":
         bpy.ops.object.light_add(type='AREA', location=center + Vector((-1,-4,-2)))
         fill = bpy.context.object
@@ -82,6 +118,13 @@ for collection_name, basename in ASSETS:
     camera.location = center + view_direction * 8
     scene.render.filepath = os.path.join(OUT, basename + ".webp")
     bpy.ops.render.render(write_still=True)
+    if basename in views:
+        bpy.data.objects.remove(bounce,do_unlink=True)
+        for light,rot,power,color in studio:
+            light.rotation_euler=rot
+            light.data.energy=power
+            light.data.color=color
+        scene.render.engine=engine
     print("DENTAL_FALLBACK_RENDER", basename, scene.render.filepath, scene.render.resolution_x, scene.render.resolution_y)
 
     if basename == "hero-tooth":

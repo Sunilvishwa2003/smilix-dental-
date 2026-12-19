@@ -48,9 +48,9 @@ gum = mat('Gingiva | muted rose', (0.65, 0.24, 0.28), roughness=0.4, coat=0.1)
 titanium = mat('Implant | brushed titanium', (0.40, 0.54, 0.58), metallic=0.92, roughness=0.24, coat=0.18)
 gold = mat('Implant collar | champagne titanium', (0.62, 0.43, 0.21), metallic=0.82, roughness=0.22)
 clear = mat('Clear aligner | transparent polymer', (0.48, 0.86, 0.86), roughness=0.12, coat=0.5, transmission=0.28)
-clear.diffuse_color=(.48,.86,.86,.30)
+clear.diffuse_color=(.48,.86,.86,.48)
 clear.surface_render_method='BLENDED'
-next(node for node in clear.node_tree.nodes if node.type=='BSDF_PRINCIPLED').inputs['Alpha'].default_value=.30
+next(node for node in clear.node_tree.nodes if node.type=='BSDF_PRINCIPLED').inputs['Alpha'].default_value=.48
 composite = mat('Composite | polished restorative resin', (0.88, 0.90, 0.82), roughness=0.19, coat=0.45)
 caries = mat('Cavity | prepared tooth reference', (0.23, 0.11, 0.08), roughness=0.5, coat=0.02)
 steel = mat('Instrument | surgical stainless steel', (0.60, 0.70, 0.72), metallic=0.94, roughness=0.21, coat=0.12)
@@ -98,14 +98,6 @@ def loft(name, profile, material, col, segments=64, sector=None, lobes=0.0, smoo
         for face in mesh.polygons: face.use_smooth=True
     return obj
 
-def crown_profile(zbase=0):
-    return [(zbase,0.34,0.29,0,0),(zbase+.08,.43,.35,0,0),(zbase+.28,.51,.40,0,0),(zbase+.64,.57,.44,0,0),(zbase+.98,.54,.43,0,0),(zbase+1.22,.43,.36,0,0),(zbase+1.40,.25,.24,0,0),(zbase+1.46,.08,.10,0,0)]
-
-def roots(col, prefix, material, scale=1.0):
-    for idx, (cx, cy, tilt) in enumerate([(-.18,0,-.08),(.18,.02,.07),(0,.12,0)]):
-        prof=[(-1.30*scale,.025,.03,cx+tilt,-.02+cy),(-1.12*scale,.09,.10,cx+tilt*.8,-.01+cy),(-.82*scale,.15,.15,cx+tilt*.5,cy),(-.50*scale,.21,.19,cx,cy),(-.20*scale,.27,.23,cx*.5,cy), (0,.34,.29,0,0)]
-        loft(f'{prefix} | root {idx+1}', prof, material, col, segments=40)
-
 def cylinder(name, radius, depth, location, material, col, vertices=64, bevel=0.035):
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=depth, location=location)
     obj=bpy.context.object; obj.name=name; move_to(obj,col)
@@ -114,19 +106,6 @@ def cylinder(name, radius, depth, location, material, col, vertices=64, bevel=0.
     if bevel:
         mod=obj.modifiers.new('Micro bevels','BEVEL'); mod.width=bevel; mod.segments=3
         obj.modifiers.new('Weighted corner normals','WEIGHTED_NORMAL')
-    return obj
-
-def helix(name, radius, z0, z1, pitch, material, col, tube=0.045):
-    coords=[]; steps=max(40,int((z1-z0)/pitch*32))
-    for i in range(steps+1):
-        t=i/steps; a=t*(z1-z0)/pitch*math.tau
-        r=radius*(1-0.16*t)
-        coords.append((r*math.cos(a), r*math.sin(a), z0+(z1-z0)*t))
-    curve=bpy.data.curves.new(name+' | thread','CURVE'); curve.dimensions='3D'; curve.resolution_u=2
-    spline=curve.splines.new('POLY'); spline.points.add(len(coords)-1)
-    for p, co in zip(spline.points,coords): p.co=(*co,1)
-    curve.bevel_depth=tube; curve.bevel_resolution=3
-    obj=bpy.data.objects.new(name,curve); col.objects.link(obj); obj.data.materials.append(material)
     return obj
 
 def rounded_box(name, location, size, material, col, bevel=0.08):
@@ -153,17 +132,6 @@ def tube(name, points, radius, material, col, resolution=4):
     curve.bevel_depth=radius; curve.bevel_resolution=resolution
     obj=bpy.data.objects.new(name,curve); col.objects.link(obj); obj.data.materials.append(material)
     return obj
-
-def arch_crown(name, col, x, y, z, sx=.47, sy=.62, sz=.5, material=porcelain, lobes=.12):
-    profile=[(z+(ring[0]-z)*sz,ring[1]*sx,ring[2]*sy,x,y) for ring in crown_profile(z)]
-    return loft(name,profile,material,col,segments=40,lobes=lobes)
-
-def arch_points(count=10, spacing=.34, y_scale=.13):
-    points=[]
-    for i in range(count):
-        x=(i-(count-1)/2)*spacing
-        points.append((x,abs(x)**1.7*y_scale))
-    return points
 
 # 01 — standalone hero molar: anatomically recognizable crown, two tapered roots.
 hero=collection('01 | Hero porcelain tooth')
@@ -236,50 +204,126 @@ def hero_molar(col):
     for face in obj.data.polygons: face.use_smooth=True
 hero_molar(hero)
 
-# 02 — exploded dental implant, independently named parts with animation-ready origins.
+import bmesh
+
+def section(obj, normal, offset):
+    bm=bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+        plane_co=Vector(normal)*offset,plane_no=normal,dist=.00001,clear_inner=True)
+    cut=bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary])
+    for f in cut['faces']: f.smooth=False
+    bmesh.ops.triangulate(bm,faces=list(cut['faces']))
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+
+def molar(col,name,scale=1,location=(0,0,0),crown=False):
+    obj=bpy.data.objects.new(name,hero.objects[0].data.copy())
+    col.objects.link(obj)
+    obj.scale=(scale,)*3
+    obj.location=location
+    if crown: section(obj,(0,0,1),.015)
+    return obj
+
+# 02 ? The crown sits above a tapered abutment and threaded fixture.
 implant=collection('02 | Dental implant explorer')
-loft('Implant | ceramic crown',crown_profile(.50),porcelain,implant,lobes=.10)
-cylinder('Implant | abutment',.19,.34,(0,0,.34),titanium,implant,bevel=.025)
-cylinder('Implant | gold collar',.27,.12,(0,0,.10),gold,implant,bevel=.025)
-cylinder('Implant | fixture core',.22,1.02,(0,0,-.48),titanium,implant,bevel=.035)
-helix('Implant | helical thread',.255,-.97,.03,.16,titanium,implant,tube=.043)
-cylinder('Implant | apical tip',.10,.18,(0,0,-1.08),titanium,implant,vertices=48,bevel=.045)
+molar(implant,'Implant | ceramic crown',.71,(0,0,.55),True)
+loft('Implant | abutment',[(.12,.28,.28,0,0),(.21,.32,.32,0,0),(.25,.25,.25,0,0),
+    (.54,.19,.19,0,0),(.63,.18,.18,0,0)],titanium,implant)
+cylinder('Implant | gold collar',.29,.048,(0,0,.13),gold,implant,bevel=.012)
+cylinder('Implant | polished neck',.26,.17,(0,0,.032),steel,implant,bevel=.016)
+for i in range(4):
+    cylinder('Implant | cervical microthread',.27,.016,(0,0,.07-i*.034),titanium,implant,bevel=.005)
+loft('Implant | fixture core',[(-1.21,.105,.105,0,0),(-1.12,.155,.155,0,0),
+    (-.83,.19,.19,0,0),(-.05,.22,.22,0,0)],titanium,implant)
+sphere('Implant | apical tip',(0,0,-1.19),(.123,.123,.075),titanium,implant)
+# Triangular thread flanks with a narrow rounded crest.
+verts,faces=[],[]
+for i in range(577):
+    t=i/576
+    angle=math.tau*9*t
+    r=.155+.065*t**.54
+    for dr,dz in [(-.025,-.053),(.066,-.007),(.067,.004),(-.025,.046)]:
+        verts.append(((r+dr)*math.cos(angle),(r+dr)*math.sin(angle),-1.14+1.04*t+dz))
+    if i:
+        for j in range(3):
+            k=4*i+j
+            faces.append((k-4,k,k+1,k-3))
+mesh=bpy.data.meshes.new('Tapered screw')
+mesh.from_pydata(verts,[],faces)
+mesh.materials.append(titanium)
+implant.objects.link(bpy.data.objects.new('Implant | helical thread',mesh))
+for f in mesh.polygons: f.use_smooth=True
 
-# 03 — front-open educational cross-section: enamel shell, dentin and pulp/root canal.
+# 03 / 11 ? section actual molar geometry through the roots and pulp chamber.
+def cutaway(col,label,primary=False):
+    for layer,material in [('enamel shell',porcelain),('dentin layer',dentin)]:
+        obj=molar(col,label+' | '+layer)
+        obj.data.materials[0]=material
+        section(obj,(0,1,0),.0)
+        for vertex in obj.data.vertices:
+            p=vertex.co
+            t=max(0,-p.z/1.5)
+            if layer=='dentin layer':
+                p.x*=1-(.105 if primary else .16)*max(0,min(1,(p.z+.18)*3))
+                p.z*=.84 if p.z>0 else .99
+                p.y=p.y*.72-.009
+            if primary:
+                p.x*=1+.32*t
+                p.z*=.72 if p.z>0 else .94
+        obj.data.update()
+    w=.36 if primary else .29
+    sphere(label+' | pulp chamber',(0,-.019,.25),(w+.07,.056,.225),pulp,col)
+    for side in (-1,1):
+        tip=1.24 if side<0 else 1.13
+        # A continuous taper through the chamber avoids disconnected cut ends.
+        path=[(side*(.9 if primary else .65)+.05,-.021,-tip*(.72 if primary else 1)),
+              (side*(.56 if primary else .51),-.026,-.54),
+              (side*.345,-.026,-.045),(side*.245,-.022,.254),
+              (side*.33,-.023,.415),(side*.46,-.02,.56 if primary else .66)]
+        canal=tube(label+' | root canal and horn '+str(side),path,.075,pulp,col)
+        for point,radius in zip(canal.data.splines[0].bezier_points,[.09,.52,.84,1.36,.95,.035]):
+            point.radius=radius
 anatomy=collection('03 | Tooth anatomy cross section')
-sector=(0,math.pi)  # open toward the camera at negative Y
-outer=[(-1.15,.025,.02,0,0),(-.90,.10,.11,0,0),(-.58,.18,.17,0,0),(-.24,.25,.22,0,0),(0,.34,.29,0,0),(.10,.44,.35,0,0),(.35,.52,.41,0,0),(.72,.56,.43,0,0),(1.02,.49,.39,0,0),(1.27,.33,.29,0,0),(1.39,.09,.10,0,0)]
-inner=[(-1.04,.018,.016,0,0),(-.77,.075,.079,0,0),(-.48,.14,.13,0,0),(-.15,.21,.18,0,0),(.08,.29,.23,0,0),(.27,.39,.29,0,0),(.59,.43,.33,0,0),(.89,.37,.30,0,0),(1.10,.24,.21,0,0),(1.17,.06,.06,0,0)]
-canal=[(-.96,.018,.018,0,0),(-.70,.038,.04,0,0),(-.40,.058,.052,0,0),(-.08,.075,.068,0,0),(.20,.095,.075,0,0),(.46,.10,.075,0,0),(.70,.07,.06,0,0),(.88,.02,.02,0,0)]
-loft('Anatomy | enamel outer shell',outer,porcelain,anatomy,sector=sector)
-loft('Anatomy | dentin layer',inner,dentin,anatomy,sector=sector)
-loft('Anatomy | pulp chamber and canals',canal,pulp,anatomy,segments=48,sector=sector)
-loft('Anatomy | gingival reference',[(0,.52,.16,0,0),(.07,.56,.17,0,0),(.13,.49,.15,0,0)],gum,anatomy,segments=64)
+cutaway(anatomy,'Anatomy')
 
-# 04 — restorative comparison: two supporting crowns, a pontic and a discreet connector.
+# 04 ? three connected, individually rotated posterior crowns.
 restorative=collection('04 | Crowns and bridge')
-for label, x in [('Bridge | abutment crown left',-.78),('Bridge | pontic',0),('Bridge | abutment crown right',.78)]:
-    loft(label,[(z,rx,ry,x,cy) for z,rx,ry,cx,cy in crown_profile()],porcelain,restorative,lobes=.13)
-for label, start, end in [('Bridge | connector left',(-.57,0,.58),(-.29,0,.58)),('Bridge | connector right',(.29,0,.58),(.57,0,.58))]:
-    curve=bpy.data.curves.new(label+' | ceramic connector','CURVE'); curve.dimensions='3D'; curve.bevel_depth=.105; curve.bevel_resolution=4
-    spline=curve.splines.new('BEZIER'); spline.bezier_points.add(1)
-    for point,co in zip(spline.bezier_points,[start,end]): point.co=co; point.handle_left_type='AUTO'; point.handle_right_type='AUTO'
-    obj=bpy.data.objects.new(label,curve); restorative.objects.link(obj); obj.data.materials.append(porcelain)
+for label,x,s in [('abutment crown left',-1.13,.55),('pontic',0,.62),('abutment crown right',1.22,.66)]:
+    obj=molar(restorative,'Bridge | '+label,s,(x,.14*x*x,0),True)
+    obj.rotation_euler.z=.2*x
+for x in [-.55,.59]:
+    sphere('Bridge | connector',(x,.08,.34),(.26,.27,.205),porcelain,restorative)
 
-# 05 — illustrative prepared cavity with a polished, tooth-colored composite restoration.
+# 05 ? inlay follows the occlusal fissures.
 filling=collection('05 | Tooth filling')
-loft('Filling | tooth crown cutaway',crown_profile(0),porcelain,filling,sector=(0,math.pi),lobes=.12)
-roots(filling,'Filling | tooth',porcelain)
-bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, location=(0,-.345,.88))
-cavity=bpy.context.object; cavity.name='Filling | prepared cavity'; move_to(cavity,filling); cavity.scale=(.205,.075,.13); cavity.data.materials.append(caries)
-for face in cavity.data.polygons: face.use_smooth=True
-bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, location=(0,-.398,.90))
-restoration=bpy.context.object; restoration.name='Filling | composite restoration'; move_to(restoration,filling); restoration.scale=(.16,.045,.085); restoration.data.materials.append(composite)
-for face in restoration.data.polygons: face.use_smooth=True
+tooth=molar(filling,'Filling | tooth crown and roots')
+# Sample the cusp surface along a smooth lobed boundary.
+verts,faces=[],[]
+for row in range(1,17):
+    r=row/16
+    for k in range(80):
+        a=k*math.tau/80
+        x=.58*r*math.cos(a)*(1+.20*math.cos(4*a))
+        y=.35*r*math.sin(a)*(1+.34*math.cos(4*a))-.038*math.sin(8*x)
+        hit,pt,_,_=tooth.ray_cast(Vector((x,y,2)),Vector((0,0,-1)))
+        assert hit
+        verts.append((x,y,pt.z+.003+.035*(1-r*r)))
+        if row>1:
+            i=len(verts)-1
+            j=i+1 if k<79 else i-79
+            faces.append((i-80,i,j,j-80))
+faces.append(tuple(range(80)))
+inlay=bpy.data.meshes.new('Contoured composite')
+inlay.from_pydata(verts,[],faces)
+inlay.materials.append(composite)
+for face in inlay.polygons: face.use_smooth=True
+filling.objects.link(bpy.data.objects.new('Filling | composite restoration',inlay))
 
-# 06 — extraction illustration: tooth roots and stainless-steel forceps as a separate object.
+# 06 ? extraction forceps with textured grips.
 extraction=collection('06 | Tooth extraction education')
-loft('Extraction | molar crown',crown_profile(0),porcelain,extraction,lobes=.15); roots(extraction,'Extraction | molar',porcelain)
+molar(extraction,'Extraction | molar crown and roots',.82,(-.38,0,0))
 for side in [-1,1]:
     points=[(1.10+side*.30,0,-1.05),(1.10+side*.24,0,-.63),(1.10+side*.12,0,-.20),(1.10,side*.03,.12)]
     curve=bpy.data.curves.new('Extraction | forceps arm','CURVE'); curve.dimensions='3D'; curve.bevel_depth=.055; curve.bevel_resolution=5
@@ -287,39 +331,86 @@ for side in [-1,1]:
     for point,co in zip(spline.bezier_points,points): point.co=co; point.handle_left_type='AUTO'; point.handle_right_type='AUTO'
     obj=bpy.data.objects.new('Extraction | forceps arm '+str(side),curve); extraction.objects.link(obj); obj.data.materials.append(steel)
 
+    for band in range(10):
+        h=-.98+band*.032
+        cylinder('Extraction | grip ridge',.062,.014,(1.10+side*(.30-(h+1.05)*.14),0,h),titanium,extraction,vertices=24,bevel=.004)
     tube(f'Extraction | forceps beak {side}', [(1.10,side*.03,.12),(1.10+side*.12,0,.24),(1.10+side*.17,0,.43),(1.10+side*.11,0,.55)],.043,steel,extraction)
 hinge = cylinder('Extraction | forceps hinge',.096,.15,(1.10,0,.12),titanium,extraction,bevel=.01)
 hinge.rotation_euler.x = math.pi/2
 
-# 07 — fixed orthodontic braces with a contoured arch, brackets and continuous wire.
+# 07?09 / 13 ? follow the curve of the jaw, orienting each facial surface outwards.
+def dental_arch(col,label,z=0,upper=False):
+    arch=[]
+    for side in [-1,1]:
+        angle=0
+        for i,width in enumerate([.49,.403,.422,.41,.425,.55]):
+            a=side*(angle+width/2)/1.45
+            angle+=width
+            arch.append((a,i,width))
+    arch.sort()
+    def pos(a,r,h):
+        return (r*math.sin(a),1.45-r*math.cos(a),z+(-h if upper else h))
+    align=label=='Aligner'
+    if not align:
+        tube(label+' | gingival base',[pos(a,1.45,-.147) for a,i,w in arch],.31,
+            gum_acrylic if label=='Denture' else gum,col,5)
+    wire=[]
+    for n,(a,i,width) in enumerate(arch):
+        height=[.66,.57,.65,.55,.52,.49][i]
+        depth=[.175,.17,.205,.23,.24,.255][i]
+        shade=warm_porcelain if label=='Whitening' and a<0 else porcelain
+        if not align:
+            papilla=sphere(label+' | gingival margin',pos(a,1.45,-.10),(width*.63,.323,.235),gum_acrylic if label=='Denture' else gum,col,24)
+            papilla.rotation_euler.z=a
+        for cover in ([False,True] if align else [False]):
+            name=label+(' | transparent fitted cap ' if cover else ' | enamel tooth ')+str(n+1)
+            w=width*(.54 if cover else .505)
+            d=depth+(.039 if cover else 0)
+            if i>=3:
+                obj=molar(col,name,1,pos(a,1.48,0),True)
+                obj.scale=(w,d/.8,height*.84)
+                # Reduce posterior meshes for the full-arch assets.
+                obj.modifiers.new('Arch detail','DECIMATE').ratio=.22
+            else:
+                rings=[(-.15,.5,.5),(0,.77,.91),(.18,.88,.99),(.44,.965,1),(.7,1,.82),(.89,.99,.57),(.965,.94,.35),(1,.78,.16),(1.007,.03,.01)]
+                obj=loft(name,[(h*height,w*rx,d*ry,0,-d*.64*h*h) for h,rx,ry in rings],shade,col,segments=40)
+                for v in obj.data.vertices:
+                    p=v.co
+                    h=max(0,p.z/height)
+                    p.x*=1+.32*(1-abs(p.x)/w)
+                    if i==2: p.z-=.112*(p.x/w)**2*h*h
+                    else: p.z-=.018*(p.x/w)**4*h
+                obj.location=pos(a,1.48,0)
+            obj.rotation_euler=(math.pi if upper else 0,0,a)
+            if upper:
+                for v in obj.data.vertices: v.co.y*=-1
+                obj.data.flip_normals()
+            obj.data.materials[0]=clear if cover else shade
+            if cover:
+                obj.scale.z*=1.055
+        if label=='Braces':
+            center=1.48+depth+.012
+            def bracket(part,rad,h,offset,size):
+                x,y,zz=pos(a,rad,h)
+                block=rounded_box('Braces | '+part,(x+offset*math.cos(a),y+offset*math.sin(a),zz),size,steel,col,.012)
+                block.rotation_euler.z=a
+            bracket('bonding pad',center,.34,0,(.229,.045,.215))
+            for u in [-.054,.054]:
+                for h in [.284,.396]:
+                    bracket('bracket wing',center+.051,h,u,(.081,.089,.073))
+            wire.append(pos(a,center+.068,.34))
+    if wire: tube('Braces | continuous archwire',wire,.018,steel,col,3)
+    if align:
+        for r in [1.68,1.275]:
+            tube('Aligner | polymer rim',[pos(a,r,.022) for a,i,w in arch],.021,clear,col,3)
+
 braces=collection('07 | Fixed orthodontic braces')
-brace_arch=arch_points(10,.34,.13)
-tube('Braces | gingival arch',[(x,y,.04) for x,y in brace_arch],.075,gum,braces)
-wire=[]
-for i,(x,y) in enumerate(brace_arch):
-    width=.44 if 2<=i<=7 else .40
-    arch_crown(f'Braces | enamel tooth {i+1}',braces,x,y,.06,sx=width,sy=.58,sz=.48)
-    rounded_box(f'Braces | stainless bracket {i+1}',(x,y-.255,.36),(.16,.11,.17),titanium,braces,.035)
-    wire.append((x,y-.34,.40))
-tube('Braces | continuous archwire',wire,.027,steel,braces,3)
-for i,(x,y) in enumerate(brace_arch): sphere(f'Braces | ligature {i+1}',(x,y-.326,.40),(.045,.025,.045),gold,braces,24)
-
-# 08 — clear aligner tray with a transparent fitted shell around each upper tooth.
+dental_arch(braces,'Braces')
 aligner=collection('08 | Transparent clear aligner')
-align_arch=arch_points(10,.34,.13)
-tube('Aligner | gingival arch reference',[(x,y,.04) for x,y in align_arch],.075,gum,aligner)
-for i,(x,y) in enumerate(align_arch):
-    width=.44 if 2<=i<=7 else .40
-    arch_crown(f'Aligner | underlying enamel tooth {i+1}',aligner,x,y,.06,sx=width,sy=.58,sz=.48)
-    arch_crown(f'Aligner | transparent fitted cap {i+1}',aligner,x,y-.052,.075,sx=width*1.075,sy=.72,sz=.50,material=clear,lobes=.10)
-
-# 09 — complete upper and lower dentures with acrylic bases and porcelain teeth.
+dental_arch(aligner,'Aligner')
 denture=collection('09 | Complete dentures')
-for arch_name,z in [('Upper',.55),('Lower',-.90)]:
-    pts=arch_points(12,.31,.13)
-    tube(f'Denture | {arch_name.lower()} acrylic base',[(x,y,z) for x,y in pts],.145,gum_acrylic,denture,5)
-    for i,(x,y) in enumerate(pts):
-        arch_crown(f'Denture | {arch_name.lower()} tooth {i+1}',denture,x,y-.01,z+.04,sx=.39,sy=.52,sz=.34,material=porcelain,lobes=.12)
+dental_arch(denture,'Denture',.78,True)
+dental_arch(denture,'Denture',-.78)
 
 # 10 — diode laser console, handpiece, flexible cable and ceramic tip.
 laser=collection('10 | Dental laser equipment')
@@ -336,14 +427,7 @@ cylinder('Laser | ceramic handpiece tip',.035,.17,(.08,-.79,.75),porcelain,laser
 
 # 11 — primary molar cross-section with broad crown, short roots and pulp chamber.
 pediatric=collection('11 | Pediatric tooth anatomy')
-p_outer=[(-.80,.04,.04,0,0),(-.65,.13,.10,0,0),(-.42,.21,.16,0,0),(-.20,.25,.21,0,0),(0,.37,.29,0,0),(.10,.47,.36,0,0),(.32,.49,.37,0,0),(.55,.41,.33,0,0),(.70,.25,.22,0,0),(.73,.06,.06,0,0)]
-p_inner=[(-.68,.03,.03,0,0),(-.52,.10,.08,0,0),(-.32,.16,.13,0,0),(-.10,.20,.17,0,0),(.10,.31,.23,0,0),(.30,.34,.25,0,0),(.48,.27,.21,0,0),(.58,.06,.05,0,0)]
-p_pulp=[(-.61,.025,.02,0,0),(-.42,.05,.04,0,0),(-.18,.07,.055,0,0),(.08,.10,.07,0,0),(.28,.08,.06,0,0),(.42,.02,.02,0,0)]
-loft('Pediatric | enamel shell',p_outer,porcelain,pediatric,sector=(0,math.pi),lobes=.08)
-loft('Pediatric | dentin layer',p_inner,dentin,pediatric,sector=(0,math.pi))
-loft('Pediatric | pulp chamber',p_pulp,pulp,pediatric,segments=40,sector=(0,math.pi))
-for i,(x,y) in enumerate([(-.14,0),(.14,.03)]):
-    loft(f'Pediatric | primary root {i+1}',[(-.82,.025,.025,x,y),(-.66,.09,.08,x*.9,y),(-.42,.14,.12,x*.55,y),(0,.21,.18,0,0)],dentin,pediatric,segments=36)
+cutaway(pediatric,'Pediatric',True)
 
 # 12 — three ergonomic cleaning/scaling tools with polished working ends.
 cleaning=collection('12 | Cleaning and scaling tools')
@@ -356,16 +440,11 @@ for i,(x,label) in enumerate([(-.98,'sickle scaler'),(0,'periodontal curette'),(
 
 tube('Cleaning | tooth segment base',[(-1.97,.1,.14),(-1.76,.06,.16),(-1.54,.04,.14)],.13,gum,cleaning)
 for index, x in enumerate([-1.91,-1.61]):
-    arch_crown(f'Cleaning | tooth segment {index+1}',cleaning,x,.08,.16,sx=.34,sy=.44,sz=.27)
+    molar(cleaning,f'Cleaning | tooth segment {index+1}',.17,(x,.08,.19),True)
 
-# 13 — illustrative shade comparison and a cool-light whitening handpiece.
+# 13 — illustrative shade comparison across a single dental arch.
 whitening=collection('13 | Teeth whitening visualization')
-arch_crown('Whitening | warmer illustrative reference',whitening,-.72,0,0,sx=.78,sy=.90,sz=.82,material=warm_porcelain,lobes=.13)
-arch_crown('Whitening | lighter illustrative reference',whitening,.72,0,0,sx=.78,sy=.90,sz=.82,material=porcelain,lobes=.13)
-rounded_box('Whitening | comparison marker',(0,-.10,.72),(.035,.035,.28),gold,whitening,.01)
-rounded_box('Whitening | cool-light head',(0,-.62,1.57),(.84,.22,.20),titanium,whitening,.08)
-rounded_box('Whitening | light diffuser',(0,-.745,1.56),(.66,.035,.11),laser_light,whitening,.025)
-tube('Whitening | articulated lamp arm',[(.40,.04,1.55),(.70,.05,1.75),(.58,-.12,1.70)],.055,steel,whitening)
+dental_arch(whitening,'Whitening')
 
 # 14 — modern treatment chair with headrest, footrest, arms and examination lamp.
 chair=collection('14 | Modern dental treatment chair')
