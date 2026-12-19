@@ -152,3 +152,6 @@ body:has(.booking-workspace) .contact-float a[href="/appointment"]{display:none}
 .smile-art .tooth-fallback img{position:absolute;width:158%;height:89%;left:-29%;top:4%;transform:rotate(9deg);filter:none;max-width:none}
 @media(max-width:980px){.smile-hero{grid-template-columns:53% 47%;padding-inline:5%}.smile-actions{gap:16px}.smile-copy p{max-width:95%}}
 @media(max-width:699px){.smile-hero{grid-template-columns:1fr;padding:32px 6% 16px;text-align:center;background:linear-gradient(#f7fdfd,#d6f4f3)}.smile-hero:before{background-image:var(--hero-image-mobile,var(--hero-image,none))}.smile-eyebrow,.smile-actions{justify-content:center}.smile-copy h1{font-size:clamp(44px,11.6vw,67px);margin:16px 0}.smile-copy h1 br:nth-of-type(2){display:none}.smile-copy p{font-size:15px;line-height:1.55;margin:0 auto 21px}.smile-art{width:min(82vw,365px);margin-top:18px}.smile-art .tooth-fallback img{width:94%;height:94%;left:3%;top:1%}.smile-actions .button{min-height:48px}.smile-actions .text-link{font-size:13px}}
+
+/* Keep expanded staff navigation usable on shorter screens. */
+.staff-sidebar{overflow-y:auto}
