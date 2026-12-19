@@ -1,4 +1,5 @@
 import { runtimeApiUrl } from '../runtime-api.mjs';
+import { resolveVideoSource } from './video-source.mjs';
 export const API = process.env.NEXT_PUBLIC_VERCEL_SERVICES==='true'||typeof window!=='undefined'&&process.env.NEXT_PUBLIC_SAME_ORIGIN_API==='true'?'':(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/,'');
 // Called from server components at request time; never resolve a binding in
 // next.config, proxy/middleware, static generation or browser code.
@@ -55,4 +56,4 @@ export async function adminFetch(input: string, init?: RequestInit) {
   return response;
 }
 
-export function validVideoUrl(value?:string|null){try{if(!value||value.length>2000)return false;const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password)return false;if(/\.mp4$/i.test(u.pathname))return true;const id=/^[A-Za-z0-9_-]{11}$/;if(u.hostname==='youtu.be')return id.test(u.pathname.slice(1));if(['youtube.com','www.youtube.com'].includes(u.hostname))return u.pathname==='/watch'?id.test(u.searchParams.get('v')||''):/^\/(embed|shorts)\/[A-Za-z0-9_-]{11}$/.test(u.pathname);return ['vimeo.com','www.vimeo.com'].includes(u.hostname)&&/^\/\d+$/.test(u.pathname)}catch{return false}}
+export function validVideoUrl(value?:string|null){return resolveVideoSource(value)!==null}

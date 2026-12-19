@@ -762,3 +762,18 @@ Authenticated Playwright verification used the disposable `smilix_screenshot_tes
 A separate read-only count check of local `smilix_development` returned doctors=8, treatments=13, gallery=0, testimonials=0 and siteContent=10. These do not match the collection counts visible in the supplied database screenshot, so that screenshot appears to reference a different database/environment. No remote database was inspected or modified during this admin navigation fix.
 
 Evidence: `.playwright-mcp/page-2026-12-19T17-11-59-197Z.yml`, `.playwright-mcp/page-2026-12-19T17-12-27-689Z.yml`, `.playwright-mcp/page-2026-12-19T17-12-37-037Z.yml`, plus the local 390px Playwright check.
+
+## Video playback improvement and internship repository cleanup - 19 December 2026
+
+The reported blank video area had two causes: the local records contain no valid video URLs or approved thumbnails, so the public API correctly filters them; and the previous public component linked to YouTube/Vimeo instead of embedding an inline player. Updated the player to embed allowlisted YouTube (privacy-enhanced host) and Vimeo sources, retained native MP4 playback, expanded the CSP frame allowlist, and added a private CMS preview that explains when a draft source or thumbnail is missing. The public section now explains that videos appear only after a valid source and approved thumbnail are available. API publication checks and draft privacy rules were not relaxed.
+
+| Evidence | Result |
+|---|---|
+| Local data inspection | Four local video entries; zero approved, zero with a valid source, zero eligible for public playback. No record was modified and no source or thumbnail was invented. |
+| Automated source tests | 4 new tests pass for HTTPS MP4, YouTube forms, Vimeo, and rejection of insecure/invalid/untrusted URLs. Existing API URL validation tests remain passing. |
+| Playwright | Local Next development page at 3030 displayed the new approval-aware “No approved videos” state. Backend API at the expected local port was unavailable, so the page also displayed its recoverable temporary-unavailable notice. A real approved media player could not be exercised without an approved video URL and thumbnail. |
+| Test/build checks | Root `npm test`: 24 API + 12 web tests pass. Root `npm run typecheck`: API and web pass. Root `npm run build`: API and web production builds pass using synthetic `.invalid` origins. No lint script is configured. |
+| Cleanup | Removed generated, ignored Next build/cache outputs (`apps/web/.next`, `.next-asset-check`, `.next-demo`, `.next-demo-build`), API `apps/api/dist`, and `apps/web/tsconfig.tsbuildinfo`. No source, assets, documentation, tests, env files, demo data, or user files were deleted. |
+| Retained for review | `apps/api/data/demo/` contains local synthetic demo configuration; `.playwright-mcp/` contains browser evidence referenced by project reports; tracked `apps/web/.next-treatment-cards/` was retained despite its generated-output name; ignored local env files remain private. No stale tracked logs/temp/backup/database exports were found. |
+
+Updated `.gitignore` to exclude coverage output, common package-manager logs, and OS metadata. `next-env.d.ts` was restored after Next.js rewrote generated type references during the build (the repository was clean before verification). No requirement was promoted; OPS-06 remains PARTIAL and the existing verified count remains 69/93. Remaining video acceptance: enter an authorized video URL and approved thumbnail through CMS, approve the entry, and verify actual playback on the public page. The already-running process on port 3000 was left untouched. No commit, push, or deployment was performed.

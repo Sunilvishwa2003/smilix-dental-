@@ -18,7 +18,7 @@ export async function PatientJourney(){
 }
 export async function VideoGallery(){
  const items=(await getPublic<Content[]>('/api/site-content',[])).filter(x=>x.kind==='video'&&validVideoUrl(x.videoUrl)&&x.image);
- return <section className="section" aria-label="Video gallery"><h2>Video gallery</h2>{items.length?<div className="content-grid">{items.map(x=><EducationalVideo key={x._id} title={x.title} image={x.image||''} alt={x.alt||x.title} source={x.videoUrl||''}/>)}</div>:<p className="muted" role="status">Approved educational videos will appear when available.</p>}</section>;
+ return <section className="section" aria-label="Video gallery"><h2>Video gallery</h2>{items.length?<div className="content-grid">{items.map(x=><EducationalVideo key={x._id} title={x.title} image={x.image||''} alt={x.alt||x.title} source={x.videoUrl||''}/>)}</div>:<p className="muted" role="status">No approved videos are available yet. Staff can add a valid HTTPS video source and an approved thumbnail in Page sections.</p>}</section>;
 }
 
 type Clinic={address?:string;phone?:string;whatsapp?:string;openingHours?:string;timezone?:string;tagline?:string;facebookUrl?:string;instagramUrl?:string;youtubeUrl?:string};

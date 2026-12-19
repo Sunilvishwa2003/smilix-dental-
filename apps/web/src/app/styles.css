@@ -155,3 +155,5 @@ body:has(.booking-workspace) .contact-float a[href="/appointment"]{display:none}
 
 /* Keep expanded staff navigation usable on shorter screens. */
 .staff-sidebar{overflow-y:auto}
+
+.educational-video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#071b22}
