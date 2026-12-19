@@ -23,6 +23,15 @@ export function publicOrigin(value:string|undefined,key:string,production:boolea
     return u.origin;
   }catch{throw new Error(`${key} must be an absolute ${production?'non-local HTTPS':'HTTP(S)'} origin without credentials, paths or query strings`)}
 }
+export function allowedWebOrigins(env:Environment,primaryOrigin:string,production:boolean){
+  const configured=env.WEB_ORIGINS;
+  if(configured===undefined||configured.trim()==='')return [primaryOrigin];
+  const additional=configured.split(',').map(value=>{
+    if(!value.trim())throw new Error('WEB_ORIGINS must be a comma-separated list of exact origins');
+    return publicOrigin(value.trim(),'WEB_ORIGINS',production);
+  });
+  return [...new Set([primaryOrigin,...additional])];
+}
 export function smtpConfig(env:Environment):SmtpConfig|null{
   const keys=['SMTP_HOST','SMTP_FROM','SMTP_USER','SMTP_PASSWORD'] as const;
   if(!keys.some(k=>env[k]))return null;
@@ -55,6 +64,7 @@ export function readApiConfig(env:Environment){
   databaseUri(env);
   if(production&&(/^(replace|change|your-|example)/i.test(secret)||new Set(secret).size<8))throw new Error('Production JWT_SECRET must be a unique random secret');
   const origin=publicOrigin(env.WEB_ORIGIN,'WEB_ORIGIN',production,'http://localhost:3000');
+  const origins=allowedWebOrigins(env,origin,production);
   const apiOrigin=publicOrigin(env.API_PUBLIC_URL,'API_PUBLIC_URL',production,'http://localhost:4000');
   if(production&&env.TRUST_PROXY_HOPS===undefined)throw new Error('TRUST_PROXY_HOPS must be explicitly configured in production');
   const proxyHops=Number(env.TRUST_PROXY_HOPS??0);if(!Number.isInteger(proxyHops)||proxyHops<0||proxyHops>5)throw new Error('TRUST_PROXY_HOPS must be an integer from 0 to 5');
@@ -65,7 +75,7 @@ export function readApiConfig(env:Environment){
   if(env.BOOKING_EMAIL_ENABLED!==undefined&&!['true','false'].includes(env.BOOKING_EMAIL_ENABLED))throw new Error('BOOKING_EMAIL_ENABLED must be true or false');
   const smtp=env.BOOKING_EMAIL_ENABLED==='false'?null:smtpConfig(env);
   const emailEnabled=env.BOOKING_EMAIL_ENABLED===undefined?!!smtp:env.BOOKING_EMAIL_ENABLED==='true';
-  return {production,secret,uri,origin,apiOrigin,proxyHops,mediaProvider,port,smtp,emailEnabled,demo};
+  return {production,secret,uri,origin,origins,apiOrigin,proxyHops,mediaProvider,port,smtp,emailEnabled,demo};
 }
 
 export function readNotificationWorkerConfig(env:Environment){

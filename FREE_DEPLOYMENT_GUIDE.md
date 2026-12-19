@@ -62,7 +62,8 @@ netlify.toml and conditional vercel.json supply the four fixed public demo flags
 | PORT | No | Render supplies it; do not force a local preview port. |
 | MONGODB_URI | **Yes** | Verified Atlas TLS URI selecting dedicated **smilix_internship** DB; API-specific least-privilege user, not local development/demo/production. |
 | JWT_SECRET | **Yes** | Fresh random demo-only secret of 32+ characters; never reuse exposed credentials. |
-| WEB_ORIGIN | No | Exact frontend HTTPS origin from NEXT_PUBLIC_SITE_URL. Browser Origin must survive gateway forwarding. No wildcard. |
+| WEB_ORIGIN | No | Exact primary frontend HTTPS origin from NEXT_PUBLIC_SITE_URL. Browser Origin must survive gateway forwarding. No wildcard. |
+| WEB_ORIGINS | No | Optional comma-separated exact additional HTTPS origins, such as one explicitly selected preview URL. Never use wildcard domains. A 403 from login means the browser Origin must be added here or made the primary WEB_ORIGIN, then the API redeployed. |
 | API_PUBLIC_URL | No | Exact Render API HTTPS origin from NEXT_PUBLIC_API_URL. |
 | TRUST_PROXY_HOPS | No | Explicit reviewed proxy-hop count, accounting for frontend gateway and Render edge. Verify actual X-Forwarded-For/IP handling after authorized deploy; do not blindly trust arbitrary forwarded headers. |
 | MEDIA_STORAGE_PROVIDER | No | cloudinary. Production refuses local filesystem provider. |

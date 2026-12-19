@@ -23,7 +23,7 @@ const config = readApiConfig(process.env);
 const app = express();
 // Only clearly labelled synthetic clinicians opt into the isolated demonstration.
 const doctorPublication = config.demo ? {active:true,approved:true,$or:[{sample:false},{sample:true,seedBatch:DEMO_BATCH,seedKey:/^clinician-/}]} : {active:true,approved:true,sample:false};
-const {origin, secret, mediaProvider, proxyHops} = config;
+const {origin,origins, secret, mediaProvider, proxyHops} = config;
 if (!['local','cloudinary'].includes(mediaProvider)) throw new Error('MEDIA_STORAGE_PROVIDER must be local or cloudinary');
 const cloudinaryFolder = process.env.CLOUDINARY_FOLDER || 'smilix-media';
 if (!/^[A-Za-z0-9_-]{1,64}$/.test(cloudinaryFolder)) throw new Error('CLOUDINARY_FOLDER must be a single alphanumeric folder name');
@@ -38,7 +38,7 @@ if (mediaProvider === 'cloudinary' && !cloudinaryReady) throw new Error('Cloudin
 app.set('trust proxy', proxyHops);
 app.disable('x-powered-by');
 app.use(helmet({ strictTransportSecurity: process.env.NODE_ENV === 'production' ? undefined : false }));
-app.use(cors({ origin, credentials: true }));
+app.use(cors({ origin:origins, credentials: true }));
 app.use(express.json({ limit: '32kb' }));
 app.use(cookieParser());
 function noStore(_req: Request, res: Response, next: NextFunction) { res.setHeader('Cache-Control', 'private, no-store'); next(); }
@@ -65,7 +65,7 @@ async function schedule(date: string, doctorId?: string) {
   return { approved: settings?.approved === true, times: allowedDays.includes(day) && doctorDays.includes(day) ? allowedSlots.filter(time => validSlot(date, time, allowedSlots)) : [] };
 }
 function sameOrigin(req: Request, _res: Response, next: NextFunction) {
-  if (req.headers.origin !== origin) return next(fail(403, 'Invalid origin'));
+  if (!origins.includes(req.headers.origin||'')) return next(fail(403, 'Invalid origin'));
   next();
 }
 async function admin(req: Request, _res: Response, next: NextFunction) {

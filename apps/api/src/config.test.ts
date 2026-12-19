@@ -37,3 +37,10 @@ test('HTTPS staging uses Render PORT and matching secure cross-origin cookie opt
  assert.equal(readApiConfig({...production,WEB_ORIGIN:'https://smilix-staging.example.invalid'}).origin,'https://smilix-staging.example.invalid');
  assert.throws(()=>readApiConfig({...production,WEB_ORIGIN:'https://*.vercel.app'}));
 });
+test('web origin allowlist accepts only exact validated origins',()=>{
+ const config=readApiConfig({...production,WEB_ORIGINS:'https://smilix-preview.example.invalid, https://smilix.example.invalid'});
+ assert.deepEqual(config.origins,['https://smilix.example.invalid','https://smilix-preview.example.invalid']);
+ assert.throws(()=>readApiConfig({...production,WEB_ORIGINS:'https://*.vercel.app'}));
+ assert.throws(()=>readApiConfig({...production,WEB_ORIGINS:'https://preview.example.invalid/path'}));
+ assert.throws(()=>readApiConfig({...production,WEB_ORIGINS:'https://preview.example.invalid,'}));
+});

@@ -11,7 +11,7 @@ import mongoose from 'mongoose';
 const dbName=`smilix_system_${Date.now()}`;
 const uri=`mongodb://127.0.0.1:27017/${dbName}`;
 const mediaDir=`data/media-system-${Date.now()}`;
-const env={...process.env,MONGODB_URI:uri,PORT:'4041',WEB_ORIGIN:'http://localhost:3041',
+const env={...process.env,MONGODB_URI:uri,PORT:'4041',WEB_ORIGIN:'http://localhost:3041',WEB_ORIGINS:'https://smilix-preview.example.invalid',
   ADMIN_EMAIL:'qa-system@smilix.invalid',ADMIN_PASSWORD:randomBytes(24).toString('hex'),JWT_SECRET:randomBytes(48).toString('hex'),
   NODE_ENV:'development',MEDIA_STORAGE_PROVIDER:'local',MEDIA_DIR:mediaDir,
   CLOUDINARY_CLOUD_NAME:'',CLOUDINARY_API_KEY:'',CLOUDINARY_API_SECRET:'',
@@ -34,9 +34,14 @@ try{
   let healthy=false;
   for(let i=0;i<60;i++){if(api.exitCode!==null)throw Error('Fixture API startup failed');try{healthy=(await fetch('http://localhost:4041/api/health')).ok}catch{}if(healthy)break;await delay(250)}
   assert.ok(healthy,'Fixture API health timeout');
+  const loginBody=JSON.stringify({email:env.ADMIN_EMAIL,password:env.ADMIN_PASSWORD});
+  const previewLogin=await fetch('http://localhost:4041/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://smilix-preview.example.invalid'},body:loginBody});
+  assert.equal(previewLogin.status,200,'Explicitly configured preview origin should be allowed');
+  const foreignLogin=await fetch('http://localhost:4041/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://untrusted.invalid'},body:loginBody});
+  assert.equal(foreignLogin.status,403,'Unlisted origin must still be rejected');
   // Prove this listener has the freshly generated fixture password before the
   // legacy suite performs its public booking mutations.
-  const identity=await fetch('http://localhost:4041/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.WEB_ORIGIN},body:JSON.stringify({email:env.ADMIN_EMAIL,password:env.ADMIN_PASSWORD})});
+  const identity=await fetch('http://localhost:4041/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.WEB_ORIGIN},body:loginBody});
   assert.equal(identity.status,200,'Fixture API identity check failed');
   const output=await run('scripts/integration.mjs');
   assert.match(output,/API integration:/);

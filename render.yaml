@@ -26,6 +26,8 @@ services:
         sync: false
       - key: WEB_ORIGIN
         sync: false
+      - key: WEB_ORIGINS
+        sync: false
       - key: API_PUBLIC_URL
         sync: false
       - key: TRUST_PROXY_HOPS
